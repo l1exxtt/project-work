@@ -26,7 +26,7 @@ function brandCardHtml(brand, matchedModels = []) {
   const genCount = brand.models.reduce((n, m) => n + m.generations.length, 0);
   const matchedNames = matchedModels.filter((m) => !normalize(brand.name).includes(normalize(m.name))).map((m) => m.name);
   const extra = matchedNames.length ? `<div class="brand-card-match">${esc(matchedNames.slice(0, 3).join(', '))}${matchedNames.length > 3 ? ` +${matchedNames.length - 3}` : ''}</div>` : '';
-  return `<a class="brand-card" href="/catalog/${esc(brand.id)}" data-brand-card>
+  return `<a class="brand-card" href="#/catalog/${esc(brand.id)}" data-brand-card>
     ${brand.tier === 1 ? '<span class="chip chip-tier">популярная</span>' : ''}
     <span class="brand-mono">${esc(brandMonogram(brand.name))}</span>
     <span class="brand-card-name">${esc(brand.name)}</span>
@@ -58,7 +58,7 @@ function brandsHtml(query = '') {
       iconName: 'search',
       title: 'Ничего не нашлось',
       text: `Мы не нашли «${trimmed}» в каталоге. Попробуйте другое название или выберите авто вручную при записи.`,
-      actionHtml: `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px"><button class="btn btn-outline btn-sm" type="button" data-action="clear-search">Сбросить поиск</button><a class="btn btn-primary btn-sm" href="/booking">Записаться с другим авто</a></div>`,
+      actionHtml: `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px"><button class="btn btn-outline btn-sm" type="button" data-action="clear-search">Сбросить поиск</button><a class="btn btn-primary btn-sm" href="#/booking">Записаться с другим авто</a></div>`,
     });
   }
   return `
@@ -102,7 +102,7 @@ export function catalogPage() {
       <div id="catalog-results">${brandsHtml('')}</div>
       <div class="catalog-note" style="margin-top:34px">
         <span>${icon('info', 18)} Нет вашей марки или модели? Каталог постоянно пополняется — при записи выберите «Другое авто» и укажите название: мастер подберёт услуги и класс вручную.</span>
-        <a class="text-link" href="/booking" style="color:var(--teal)">Записаться с другим авто ${icon('arrowRight', 17)}</a>
+        <a class="text-link" href="#/booking" style="color:var(--teal)">Записаться с другим авто ${icon('arrowRight', 17)}</a>
       </div>
     </div>
   </section>`;

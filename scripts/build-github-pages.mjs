@@ -17,7 +17,12 @@ for (const name of ['catalog.json', 'prices.json', 'settings.json']) {
 const indexPath = path.join(docsDir, 'index.html');
 let index = fs.readFileSync(indexPath, 'utf8')
   .replace('http://localhost:3000', '')
-  .replace('/assets/hero.jpg', '/assets/lazur-logo.svg');
+  .replace('/assets/hero.jpg', './assets/lazur-logo.svg')
+  .replace('href="/assets/favicon.svg"', 'href="./assets/favicon.svg"')
+  .replace('href="/css/styles.css"', 'href="./css/styles.css"')
+  .replace('href="/css/premium-effects.css"', 'href="./css/premium-effects.css"')
+  .replace('href="/css/swiss-redesign.css"', 'href="./css/swiss-redesign.css"')
+  .replace('src="/js/app.js"', 'src="./js/app.js"');
 fs.writeFileSync(indexPath, index);
 fs.copyFileSync(indexPath, path.join(docsDir, '404.html'));
 
@@ -37,7 +42,101 @@ store = store
   .replaceAll('`/api/prices?t=${Date.now()}`', '`/data/prices.json?t=${Date.now()}`')
   .replaceAll('`/api/settings?t=${Date.now()}`', '`/data/settings.json?t=${Date.now()}`')
   .replaceAll("const res = await fetch(path, { headers: { Accept: 'application/json' } });", "const isStaticApi = path.startsWith('/api/');\n  if (isStaticApi) throw Object.assign(new Error('Сервер записи недоступен на статической публикации'), { status: 503 });\n  const res = await fetch(path, { headers: { Accept: 'application/json' } });");
+store = store
+  .replace("fetch(path, { headers: { Accept: 'application/json' } });", "fetch(path.startsWith('./') ? path : path, { headers: { Accept: 'application/json' } });")
+  .replaceAll("'/data/catalog.json'", "'./data/catalog.json'")
+  .replaceAll("'/data/prices.json'", "'./data/prices.json'")
+  .replaceAll("'/data/settings.json'", "'./data/settings.json'")
+  .replaceAll('`/data/prices.json?t=${Date.now()}`', '`./data/prices.json?t=${Date.now()}`')
+  .replaceAll('`/data/settings.json?t=${Date.now()}`', '`./data/settings.json?t=${Date.now()}`');
 fs.writeFileSync(storePath, store);
+
+const routerPath = path.join(docsDir, 'js', 'router.js');
+fs.writeFileSync(routerPath, `export function navigate(to, options = {}) {
+  const clean = String(to || '/').replace(/^\\/?/, '/');
+  const url = '#' + clean;
+  if (options.replace) location.replace(url); else location.hash = clean;
+}
+
+export function currentLocation() {
+  const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
+  const split = raw.indexOf('?');
+  const pathname = split >= 0 ? raw.slice(0, split) : raw;
+  const search = split >= 0 ? raw.slice(split) : '';
+  return { pathname, search, hash: split >= 0 ? '' : '' };
+}
+
+export function initRouter() {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || link.hasAttribute('download') || link.dataset.external !== undefined) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:') || href.startsWith('mailto:') || /^https?:/i.test(href)) return;
+    if (href.startsWith('#')) {
+      if (href.startsWith('#/')) return;
+      event.preventDefault();
+      const el = document.getElementById(href.slice(1));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (href.startsWith('/')) {
+      event.preventDefault();
+      navigate(href);
+      return;
+    }
+  });
+  window.addEventListener('hashchange', () => window.dispatchEvent(new CustomEvent('app:navigate')));
+}
+`);
+
+const appPath = path.join(docsDir, 'js', 'app.js');
+let app = fs.readFileSync(appPath, 'utf8');
+app = app
+  .replace("const loc = currentLocation();", "const loc = currentLocation();")
+  .replace("if (loc.pathname === '/')", "if (loc.pathname === '/' || loc.pathname === '')")
+  .replace('href="/"', 'href="#/"')
+  .replaceAll('href="/catalog', 'href="#/catalog')
+  .replaceAll('href="/prices', 'href="#/prices')
+  .replaceAll('href="/booking', 'href="#/booking')
+  .replaceAll('href="/zapis', 'href="#/zapis')
+  .replaceAll('href="/credits', 'href="#/credits')
+  .replaceAll('href="/privacy', 'href="#/privacy')
+  .replaceAll('href="/admin', 'href="#/admin')
+  .replaceAll('href="/\#', 'href="#');
+fs.writeFileSync(appPath, app);
+
+function walkAndPatch(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkAndPatch(file);
+    else if (/\.(html|js|css)$/.test(entry.name)) {
+      let text = fs.readFileSync(file, 'utf8');
+      text = text
+        .replaceAll('src="/assets/', 'src="./assets/')
+        .replaceAll('src="/js/', 'src="./js/')
+        .replaceAll('href="/css/', 'href="./css/')
+        .replaceAll('href="/assets/', 'href="./assets/')
+        .replaceAll('href="/"', 'href="#/"')
+        .replaceAll('href="/catalog', 'href="#/catalog')
+        .replaceAll('href="/prices', 'href="#/prices')
+        .replaceAll('href="/booking', 'href="#/booking')
+        .replaceAll('href="/zapis', 'href="#/zapis')
+        .replaceAll('href="/credits', 'href="#/credits')
+        .replaceAll('href="/privacy', 'href="#/privacy')
+        .replaceAll('href="/admin', 'href="#/admin')
+        .replaceAll('href="/#locations"', 'href="#locations"')
+        .replaceAll('href="/#faq"', 'href="#faq"')
+        .replaceAll('src="/${esc(', 'src="./${esc(')
+        .replaceAll('src="/`', 'src="./`')
+        .replaceAll('`/assets/', '`./assets/')
+        .replaceAll('`/data/', '`./data/');
+      fs.writeFileSync(file, text);
+    }
+  }
+}
+walkAndPatch(docsDir);
 
 const workflowDir = path.join(root, '.github', 'workflows');
 fs.mkdirSync(workflowDir, { recursive: true });

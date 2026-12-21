@@ -14,7 +14,7 @@ export const state = {
 export async function apiGet(path) {
   const isStaticApi = path.startsWith('/api/');
   if (isStaticApi) throw Object.assign(new Error('Сервер записи недоступен на статической публикации'), { status: 503 });
-  const res = await fetch(path, { headers: { Accept: 'application/json' } });
+  const res = await fetch(path.startsWith('./') ? path : path, { headers: { Accept: 'application/json' } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.error || 'Ошибка загрузки'), { status: res.status, data });
   return data;
@@ -33,9 +33,9 @@ export async function apiSend(method, path, body, token = '') {
 export async function loadCore(force = false) {
   if (state.catalog && state.prices && state.settings && !force) return;
   const [catalog, prices, settings] = await Promise.all([
-    apiGet('/data/catalog.json'),
-    apiGet('/data/prices.json'),
-    apiGet('/data/settings.json'),
+    apiGet('./data/catalog.json'),
+    apiGet('./data/prices.json'),
+    apiGet('./data/settings.json'),
   ]);
   state.catalog = catalog;
   state.prices = prices;
@@ -43,12 +43,12 @@ export async function loadCore(force = false) {
 }
 
 export async function refreshPrices() {
-  state.prices = await apiGet(`/data/prices.json?t=${Date.now()}`);
+  state.prices = await apiGet(`./data/prices.json?t=${Date.now()}`);
   return state.prices;
 }
 
 export async function refreshSettings() {
-  state.settings = await apiGet(`/data/settings.json?t=${Date.now()}`);
+  state.settings = await apiGet(`./data/settings.json?t=${Date.now()}`);
   return state.settings;
 }
 
@@ -131,7 +131,7 @@ export function modelImage(model, gen = null) {
   const photo = gen?.photo || model?.photo || null;
   if (photo?.src) return { src: photo.src, isPlaceholder: false, photo };
   const kind = bodyKind(gen?.body || model?.generations?.[0]?.body || 'седан');
-  return { src: `/assets/placeholders/${kind}.svg`, isPlaceholder: true, photo: null };
+  return { src: `./assets/placeholders/${kind}.svg`, isPlaceholder: true, photo: null };
 }
 
 export function brandMonogram(name = '') {

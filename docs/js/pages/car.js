@@ -77,15 +77,15 @@ function pricesCardHtml({ brand, model, groupId, gen = null, all = false }) {
     ${rows}
     <div class="car-prices-more">
       <span>${all ? 'Цены указаны «от» и зависят от состояния автомобиля.' : 'И ещё услуги: химчистка двигателя, озонирование, антидождь, полировка фар.'}</span>
-      <a class="text-link" href="/prices?group=${esc(groupId)}">Весь прайс ${icon('arrowUpRight', 16)}</a>
+      <a class="text-link" href="#/prices?group=${esc(groupId)}">Весь прайс ${icon('arrowUpRight', 16)}</a>
     </div>
   </div>`;
 }
 
 function otherBrandsHtml(excludeId) {
   const popular = (state.catalog?.brands || []).filter((b) => b.tier === 1 && b.id !== excludeId);
-  return `<div class="catalog-section-title" style="margin-top:44px"><h2>Детейлинг других марок</h2><span><a class="text-link" href="/catalog">Весь каталог ${icon('arrowUpRight', 16)}</a></span></div>
-    <div class="brand-strip-track">${popular.map((b) => `<a class="brand-pill" href="/catalog/${esc(b.id)}">${esc(b.name)} ${icon('arrowUpRight', 14)}</a>`).join('')}</div>`;
+  return `<div class="catalog-section-title" style="margin-top:44px"><h2>Детейлинг других марок</h2><span><a class="text-link" href="#/catalog">Весь каталог ${icon('arrowUpRight', 16)}</a></span></div>
+    <div class="brand-strip-track">${popular.map((b) => `<a class="brand-pill" href="#/catalog/${esc(b.id)}">${esc(b.name)} ${icon('arrowUpRight', 14)}</a>`).join('')}</div>`;
 }
 
 /* ------------------------------------------------------------------ brand */
@@ -173,7 +173,7 @@ function modelLevel(brand, model) {
         <div>
           <article class="car-single">
             <div class="car-media ${!photo ? 'is-placeholder' : ''}">
-              <img src="/${esc((photo?.src || `/assets/placeholders/${bodyKind(pop?.body || 'седан')}.svg`).replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name}${pop ? `, ${pop.name}` : ''}`)}">
+              <img src="./${esc((photo?.src || `./assets/placeholders/${bodyKind(pop?.body || 'седан')}.svg`).replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name}${pop ? `, ${pop.name}` : ''}`)}">
               ${imageBadge(photo)}
             </div>
             <div class="car-single-info">
@@ -230,7 +230,7 @@ function genLevel(brand, model, gen) {
         <div>
           <article class="car-single">
             <div class="car-media ${!photo ? 'is-placeholder' : ''}">
-              <img src="/${esc((photo?.src || `/assets/placeholders/${bodyKind(gen.body)}.svg`).replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name} ${gen.name}`)}">
+              <img src="./${esc((photo?.src || `./assets/placeholders/${bodyKind(gen.body)}.svg`).replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name} ${gen.name}`)}">
               ${imageBadge(photo)}
             </div>
             <div class="car-single-info">

@@ -63,7 +63,7 @@ function categoriesHtml(groupId) {
 
 function noteHtml(groupId) {
   const g = groupInfo(groupId);
-  return `${icon('info', 18)}<span>Показаны цены для группы <strong>«${esc(g.name)} — ${esc(g.title)}»</strong>: ${esc((g.description || '').toLowerCase())}. Если не уверены в группе своего авто — найдите его в <a href="/catalog" style="text-decoration:underline;font-weight:700">каталоге</a>, класс определится автоматически.</span>`;
+  return `${icon('info', 18)}<span>Показаны цены для группы <strong>«${esc(g.name)} — ${esc(g.title)}»</strong>: ${esc((g.description || '').toLowerCase())}. Если не уверены в группе своего авто — найдите его в <a href="#/catalog" style="text-decoration:underline;font-weight:700">каталоге</a>, класс определится автоматически.</span>`;
 }
 
 export function pricesPage() {
@@ -84,7 +84,7 @@ export function pricesPage() {
       <h1>Цены на детейлинг <em>без сюрпризов</em></h1>
       <p class="page-hero-lead">${state.prices?.note ? esc(state.prices.note) : 'Стоимость зависит от класса автомобиля. Выберите группу своего авто — увидите цены «от» на все услуги.'}</p>
       <div class="page-hero-actions">
-        <a class="btn btn-primary" href="/catalog">Найти своё авто в каталоге ${icon('arrowRight', 18)}</a>
+        <a class="btn btn-primary" href="#/catalog">Найти своё авто в каталоге ${icon('arrowRight', 18)}</a>
         <a class="btn btn-ghost" href="#price-list">Смотреть прайс ${icon('arrowDown', 17)}</a>
       </div>
     </div>
@@ -122,7 +122,7 @@ export function pricesPage() {
               <li>${icon('check', 17)}<span>Точную сумму мастер называет после осмотра — до начала работ.</span></li>
               <li>${icon('check', 17)}<span>Оплата в студии после выполнения работ, онлайн-оплаты нет.</span></li>
             </ul>
-            <a class="btn btn-primary btn-block" href="/booking">Записаться на осмотр ${icon('arrowRight', 18)}</a>
+            <a class="btn btn-primary btn-block" href="#/booking">Записаться на осмотр ${icon('arrowRight', 18)}</a>
           </div>
           ${interior ? `<div class="prices-aside-card" style="background:#fff;color:var(--light-text);border-color:var(--light-line)">
             <span class="eyebrow" style="color:var(--teal-deep)"><span class="eyebrow-line"></span>Чаще всего выбирают</span>

@@ -62,9 +62,9 @@ export function homePage() {
     const minimum = prices.length ? Math.min(...prices) : null;
     const galleryPhoto = featured[index % featured.length];
     const preview = galleryPhoto
-      ? `/assets/cars/${galleryPhoto.brand.id}-${galleryPhoto.model.id}.jpg`
+      ? `./assets/cars/${galleryPhoto.brand.id}-${galleryPhoto.model.id}.jpg`
       : '';
-    return `<a class="swiss-service-row reveal" href="/prices">
+    return `<a class="swiss-service-row reveal" href="#/prices">
       <span class="swiss-service-number">${number}</span>
       <div class="swiss-service-name">
         <h3>${esc(label)}</h3>
@@ -109,7 +109,7 @@ export function homePage() {
 
     <section class="swiss-hero" aria-labelledby="hero-title">
       <div class="swiss-hero-image" aria-hidden="true">
-        <img src="/assets/cars/mercedes-benz-s-class.jpg" alt="" fetchpriority="high">
+        <img src="./assets/cars/mercedes-benz-s-class.jpg" alt="" fetchpriority="high">
       </div>
       <div class="swiss-hero-shade"></div>
       <div class="swiss-hero-grid container">
@@ -122,7 +122,7 @@ export function homePage() {
           <p>Профессиональный детейлинг в Махачкале и Каспийске.</p>
           <div class="swiss-hero-actions">
             <a class="swiss-button swiss-button-light" href="#gallery">Посмотреть работы <span>↘</span></a>
-            <a class="swiss-link-light" href="/booking">Записаться <span>↗</span></a>
+            <a class="swiss-link-light" href="#/booking">Записаться <span>↗</span></a>
           </div>
         </div>
         <div class="swiss-hero-index">
@@ -140,7 +140,7 @@ export function homePage() {
         </div>
         <div class="swiss-intro-text reveal">
           <p>Мы считаем, что каждая поверхность требует точности, внимания и уважения. У каждого автомобиля есть свой характер. Наша задача — раскрыть его.</p>
-          <a class="swiss-text-link" href="/booking">Записаться на осмотр <span>↗</span></a>
+          <a class="swiss-text-link" href="#/booking">Записаться на осмотр <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -150,7 +150,7 @@ export function homePage() {
         <header class="swiss-section-head reveal">
           <div class="swiss-kicker"><span>Услуги</span><b>02</b></div>
           <h2>Точность в каждой<br>детали.</h2>
-          <a class="swiss-text-link" href="/prices">Все услуги и цены <span>↗</span></a>
+          <a class="swiss-text-link" href="#/prices">Все услуги и цены <span>↗</span></a>
         </header>
         <div class="swiss-service-list">${serviceRows}</div>
       </div>
@@ -194,7 +194,7 @@ export function homePage() {
           <div class="swiss-kicker"><span>Каталог</span><b>05</b></div>
           <h2>${stats.brands} марок.<br>${stats.models} моделей.</h2>
           <p>Выберите марку, модель и поколение. Система покажет актуальную ценовую группу и услуги.</p>
-          <a class="swiss-button swiss-button-dark" href="/catalog">Открыть каталог <span>↗</span></a>
+          <a class="swiss-button swiss-button-dark" href="#/catalog">Открыть каталог <span>↗</span></a>
         </div>
         <div class="swiss-catalog-picker reveal">
           ${carPickerHtml({ title: 'Подбор по автомобилю', text: 'Марка — модель — поколение', button: 'Показать стоимость', hint: 'Точная цена определяется после осмотра', variant: 'light' })}
@@ -223,12 +223,12 @@ export function homePage() {
     </section>
 
     <section class="swiss-final">
-      <div class="swiss-final-image" aria-hidden="true"><img src="/assets/cars/toyota-land-cruiser.png" alt="" loading="lazy"></div>
+      <div class="swiss-final-image" aria-hidden="true"><img src="./assets/cars/toyota-land-cruiser.png" alt="" loading="lazy"></div>
       <div class="swiss-final-shade"></div>
       <div class="container swiss-final-grid">
         <span>LAZUR DETAIL 05 / ЗАПИСЬ</span>
         <h2>Вашему автомобилю<br>нужна точность.</h2>
-        <a class="swiss-button swiss-button-light" href="/booking">Записаться <span>↗</span></a>
+        <a class="swiss-button swiss-button-light" href="#/booking">Записаться <span>↗</span></a>
       </div>
     </section>
   </div>`;

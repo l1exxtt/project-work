@@ -442,7 +442,7 @@ function stepContactsHtml() {
         <label class="consent-row">
           <input type="checkbox" id="bk-consent"${draft.consent ? ' checked' : ''}>
           <span class="consent-box">${icon('check', 14)}</span>
-          <span class="consent-text">Соглашаюсь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>. Данные нужны только для подтверждения записи.</span>
+          <span class="consent-text">Соглашаюсь на обработку персональных данных в соответствии с <a href="#/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>. Данные нужны только для подтверждения записи.</span>
         </label>
       </div>
       <div id="booking-error" class="booking-error"${draft.error ? '' : ' hidden'}>${esc(draft.error || '')}</div>
@@ -571,8 +571,8 @@ function doneHtml() {
       </div>
       <div class="booking-done-actions">
         <button class="btn btn-primary" type="button" data-action="new-booking">Записаться ещё раз ${icon('refresh', 17)}</button>
-        <a class="btn btn-outline" href="/catalog">В каталог авто</a>
-        <a class="btn btn-ghost" href="/">На главную</a>
+        <a class="btn btn-outline" href="#/catalog">В каталог авто</a>
+        <a class="btn btn-ghost" href="#/">На главную</a>
       </div>
       <p style="margin-top:18px;font-size:13px">Оплата — в студии после выполнения работ. Если планы изменились, просто сообщите администратору.</p>
     </div>

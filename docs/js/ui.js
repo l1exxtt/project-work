@@ -40,18 +40,18 @@ export function headerHtml(pathname = '/') {
   return `
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand brand-image" href="/" aria-label="${esc(brandName())} — на главную">
-        <img src="/assets/lazur-logo.svg" alt="LAZUR DETAIL 05" width="132" height="36">
+      <a class="brand brand-image" href="#/" aria-label="${esc(brandName())} — на главную">
+        <img src="./assets/lazur-logo.svg" alt="LAZUR DETAIL 05" width="132" height="36">
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="/prices" class="${isActive('/prices') ? 'is-active' : ''}">Услуги и цены</a>
-        <a href="/catalog" class="${isActive('/catalog') ? 'is-active' : ''}">Каталог авто</a>
-        <a href="/#locations">Студии</a>
-        <a href="/#faq">Вопросы</a>
+        <a href="#/prices" class="${isActive('/prices') ? 'is-active' : ''}">Услуги и цены</a>
+        <a href="#/catalog" class="${isActive('/catalog') ? 'is-active' : ''}">Каталог авто</a>
+        <a href="#locations">Студии</a>
+        <a href="#faq">Вопросы</a>
       </nav>
       <div class="header-actions">
         <span class="header-cities">${icon('pin', 15)} Махачкала · Каспийск</span>
-        <a class="btn btn-primary btn-sm header-cta" href="/booking">Записаться ${icon('arrowRight', 16)}</a>
+        <a class="btn btn-primary btn-sm header-cta" href="#/booking">Записаться ${icon('arrowRight', 16)}</a>
         <button class="burger" type="button" data-action="toggle-menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">${icon('menu', 24)}</button>
       </div>
     </div>
@@ -62,15 +62,15 @@ export function headerHtml(pathname = '/') {
       <button class="icon-btn" type="button" data-action="close-menu" aria-label="Закрыть меню">${icon('close', 24)}</button>
     </div>
     <nav class="mobile-nav" aria-label="Мобильная навигация">
-      <a href="/prices"><span>Услуги и цены</span>${icon('arrowUpRight', 20)}</a>
-      <a href="/catalog"><span>Каталог автомобилей</span>${icon('arrowUpRight', 20)}</a>
-      <a href="/booking"><span>Онлайн-запись</span>${icon('arrowUpRight', 20)}</a>
-      <a href="/#locations"><span>Студии</span>${icon('arrowUpRight', 20)}</a>
-      <a href="/#faq"><span>Вопросы</span>${icon('arrowUpRight', 20)}</a>
+      <a href="#/prices"><span>Услуги и цены</span>${icon('arrowUpRight', 20)}</a>
+      <a href="#/catalog"><span>Каталог автомобилей</span>${icon('arrowUpRight', 20)}</a>
+      <a href="#/booking"><span>Онлайн-запись</span>${icon('arrowUpRight', 20)}</a>
+      <a href="#locations"><span>Студии</span>${icon('arrowUpRight', 20)}</a>
+      <a href="#faq"><span>Вопросы</span>${icon('arrowUpRight', 20)}</a>
     </nav>
     <div class="mobile-menu-bottom">
       <div class="mobile-cities">${state.settings?.cities?.map((c) => `<span>${icon('pin', 15)} ${esc(c.name)}</span>`).join('') || ''}</div>
-      <a class="btn btn-primary btn-block" href="/booking">Записаться онлайн ${icon('arrowRight', 18)}</a>
+      <a class="btn btn-primary btn-block" href="#/booking">Записаться онлайн ${icon('arrowRight', 18)}</a>
     </div>
   </div>`;
 }
@@ -88,8 +88,8 @@ export function footerHtml() {
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand brand-image" href="/" aria-label="${esc(brandName())} — на главную">
-            <img src="/assets/lazur-logo.svg" alt="LAZUR DETAIL 05" width="154" height="42">
+          <a class="brand brand-image" href="#/" aria-label="${esc(brandName())} — на главную">
+            <img src="./assets/lazur-logo.svg" alt="LAZUR DETAIL 05" width="154" height="42">
           </a>
           <p class="footer-tagline">${esc(state.settings?.tagline || 'Детейлинг в Махачкале и Каспийске')}. Бережный уход за кузовом и салоном, понятные цены и удобная онлайн-запись.</p>
           <div class="footer-cities">${icon('pin', 16)}<span>${esc(cities)}</span></div>
@@ -98,28 +98,28 @@ export function footerHtml() {
         </div>
         <div class="footer-col">
           <h3>Услуги</h3>
-          <a href="/prices#wash">Мойка и экспресс-уход</a>
-          <a href="/prices#interior">Химчистка салона</a>
-          <a href="/prices#polish">Полировка и защита</a>
-          <a href="/prices#complex">Комплексные работы</a>
+          <a href="#/prices#wash">Мойка и экспресс-уход</a>
+          <a href="#/prices#interior">Химчистка салона</a>
+          <a href="#/prices#polish">Полировка и защита</a>
+          <a href="#/prices#complex">Комплексные работы</a>
         </div>
         <div class="footer-col">
           <h3>Каталог</h3>
-          <a href="/catalog">Подбор по автомобилю</a>
-          <a href="/catalog/toyota">Toyota</a>
-          <a href="/catalog/lada">LADA</a>
-          <a href="/catalog/bmw">BMW</a>
-          <a href="/catalog/lexus">Lexus</a>
-          <a href="/catalog/lixiang">LiXiang</a>
+          <a href="#/catalog">Подбор по автомобилю</a>
+          <a href="#/catalog/toyota">Toyota</a>
+          <a href="#/catalog/lada">LADA</a>
+          <a href="#/catalog/bmw">BMW</a>
+          <a href="#/catalog/lexus">Lexus</a>
+          <a href="#/catalog/lixiang">LiXiang</a>
         </div>
         <div class="footer-col">
           <h3>Студия</h3>
-          <a href="/booking">Онлайн-запись</a>
-          <a href="/#locations">Махачкала и Каспийск</a>
-          <a href="/#faq">Частые вопросы</a>
-          <a href="/credits">Источники фотографий</a>
-          <a href="/privacy">Политика конфиденциальности</a>
-          <a href="/admin">Админ-панель</a>
+          <a href="#/booking">Онлайн-запись</a>
+          <a href="#locations">Махачкала и Каспийск</a>
+          <a href="#faq">Частые вопросы</a>
+          <a href="#/credits">Источники фотографий</a>
+          <a href="#/privacy">Политика конфиденциальности</a>
+          <a href="#/admin">Админ-панель</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -318,10 +318,10 @@ export function photoCaption(photo) {
 
 export function carImageHtml({ brand, model, gen = null, className = '', showBadge = true }) {
   const photo = gen?.photo || model?.photo || null;
-  const src = photo?.src || `/assets/placeholders/${bodyKind(gen?.body || model?.generations?.[0]?.body || 'седан')}.svg`;
+  const src = photo?.src || `./assets/placeholders/${bodyKind(gen?.body || model?.generations?.[0]?.body || 'седан')}.svg`;
   const isPlaceholder = !photo;
   return `<div class="car-media ${className} ${isPlaceholder ? 'is-placeholder' : ''}">
-    <img src="/${esc(src.replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name}${gen ? `, ${gen.name}` : ''}`)}" loading="lazy" decoding="async">
+    <img src="./${esc(src.replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name}${gen ? `, ${gen.name}` : ''}`)}" loading="lazy" decoding="async">
     ${showBadge ? imageBadge(photo) : ''}
   </div>`;
 }

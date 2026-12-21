@@ -27,9 +27,9 @@ function notFoundPage() {
         <h1>Такой страницы нет</h1>
         <p>Возможно, ссылка устарела или в адресе опечатка. Загляните в каталог автомобилей или посмотрите услуги и цены.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-          <a class="btn btn-primary" href="/">На главную ${icon('arrowRight', 17)}</a>
-          <a class="btn btn-ghost" href="/catalog">Каталог авто</a>
-          <a class="btn btn-ghost" href="/prices">Услуги и цены</a>
+          <a class="btn btn-primary" href="#/">На главную ${icon('arrowRight', 17)}</a>
+          <a class="btn btn-ghost" href="#/catalog">Каталог авто</a>
+          <a class="btn btn-ghost" href="#/prices">Услуги и цены</a>
         </div>
       </div>
     </section>`,
@@ -165,7 +165,7 @@ function render() {
   initDefaultPickers(main);
   renderFooter();
   refreshReveals();
-  if (loc.pathname === '/') {
+  if (loc.pathname === '/' || loc.pathname === '') {
     requestAnimationFrame(() => initHeroLaser());
   }
 
