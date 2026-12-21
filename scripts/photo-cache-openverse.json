@@ -1,0 +1,22 @@
+{
+  "lada/samara": {
+    "src": "assets/cars/lada-samara.jpg",
+    "source": "https://www.flickr.com/photos/65517846@N03/6689734571",
+    "sourceLabel": "Openverse · flickr",
+    "author": "photobeppus",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "level": "model",
+    "note": "Открытое фото модели; конкретное поколение может отличаться"
+  },
+  "lada/2110": {
+    "src": "assets/cars/lada-2110.jpg",
+    "source": "https://www.flickr.com/photos/74862889@N06/8440445463",
+    "sourceLabel": "Openverse · flickr",
+    "author": "Petr Magera",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "level": "model",
+    "note": "Открытое фото модели; конкретное поколение может отличаться"
+  }
+}

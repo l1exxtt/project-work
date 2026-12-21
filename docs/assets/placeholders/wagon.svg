@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Универсал">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDE8E4"/>
+      <stop offset=".55" stop-color="#E9E4D8"/>
+      <stop offset="1" stop-color="#D6DCD5"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#263C3E"/>
+      <stop offset=".55" stop-color="#142224"/>
+      <stop offset="1" stop-color="#0B1112"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#52D6CC" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#52D6CC" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#27B3AA" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#27B3AA" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="wheelCut">
+      <rect width="800" height="500" fill="#fff"/>
+      <circle cx="210" cy="342" r="60" fill="#000"/>
+      <circle cx="602" cy="342" r="60" fill="#000"/>
+    </mask>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <ellipse cx="560" cy="250" rx="300" ry="180" fill="url(#halo)" filter="url(#blur)"/>
+  <text x="748" y="140" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="158" fill="#0B1112" opacity=".055">05</text>
+  <path d="M0 408 C170 384 300 430 470 406 C610 386 710 402 800 392 L800 500 L0 500 Z" fill="#0B1112" opacity=".06"/>
+  <ellipse cx="400" cy="404" rx="326" ry="14" fill="#0B1112" opacity=".22" filter="url(#blur)"/>
+  <g mask="url(#wheelCut)">
+    <path d="M70 340 C68 316 88 303 116 298 L210 288 C238 282 260 256 286 230 C302 214 324 208 354 208 L544 208 C608 210 652 248 678 296 L700 302 C720 308 730 320 730 340 L730 358 L70 358 Z" fill="url(#body)"/>
+    <path d="M88 334 C210 318 360 312 720 324" fill="none" stroke="url(#glow)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M242 284 C262 252 292 226 332 222 L386 222 L386 284 Z" fill="#CDE7E2" opacity=".5"/>
+    <path d="M400 222 L470 222 L470 284 L400 284 Z" fill="#CDE7E2" opacity=".5"/>
+    <path d="M484 222 L548 222 C578 224 602 240 620 268 L630 284 L484 284 Z" fill="#CDE7E2" opacity=".5"/>
+    <path d="M120 316 L704 308" fill="none" stroke="#E9DCC8" stroke-opacity=".22" stroke-width="2"/>
+  </g>
+  
+  
+  <g>
+    <circle cx="210" cy="342" r="51" fill="#0B1112"/>
+    <circle cx="210" cy="342" r="36" fill="#1E2D2F" stroke="#D6935A" stroke-opacity=".85" stroke-width="3"/>
+    <line x1="210" y1="342" x2="210.0" y2="310.4" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="342" x2="240.1" y2="332.2" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="342" x2="228.6" y2="367.6" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="342" x2="191.4" y2="367.6" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="210" y1="342" x2="179.9" y2="332.2" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="210" cy="342" r="7" fill="#D6935A"/>
+  </g>
+  <g>
+    <circle cx="602" cy="342" r="51" fill="#0B1112"/>
+    <circle cx="602" cy="342" r="36" fill="#1E2D2F" stroke="#D6935A" stroke-opacity=".85" stroke-width="3"/>
+    <line x1="602" y1="342" x2="602.0" y2="310.4" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="602" y1="342" x2="632.1" y2="332.2" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="602" y1="342" x2="620.6" y2="367.6" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="602" y1="342" x2="583.4" y2="367.6" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><line x1="602" y1="342" x2="571.9" y2="332.2" stroke="#E9DCC8" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="602" cy="342" r="7" fill="#D6935A"/>
+  </g>
+  <text x="40" y="464" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="3.5" fill="#0B1112" opacity=".45">LAZUR DETAIL · УНИВЕРСАЛ</text>
+  <rect x="684" y="449" width="76" height="22" rx="11" fill="#0B1112" opacity=".08"/>
+  <text x="722" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="1.5" fill="#0B1112" opacity=".55">ФОТО СКОРО</text>
+</svg>

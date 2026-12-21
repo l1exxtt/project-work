@@ -1,0 +1,30 @@
+{
+  "brandName": "Lazur Detail",
+  "brandLatin": "LAZUR DETAIL",
+  "tagline": "Детейлинг в Махачкале и Каспийске",
+  "siteUrl": "",
+  "phone": "",
+  "whatsapp": "",
+  "telegram": "",
+  "cities": [
+    {
+      "id": "makhachkala",
+      "name": "Махачкала",
+      "hours": "Ежедневно 09:00–21:00",
+      "note": "Студия детейлинга"
+    },
+    {
+      "id": "kaspiysk",
+      "name": "Каспийск",
+      "hours": "Ежедневно 09:00–21:00",
+      "note": "Студия детейлинга"
+    }
+  ],
+  "booking": {
+    "openTime": "09:00",
+    "closeTime": "21:00",
+    "slotStepMinutes": 60,
+    "capacityPerSlot": 2,
+    "daysAhead": 21
+  }
+}

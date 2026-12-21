@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" fill="none">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E4E50"/>
+      <stop offset=".45" stop-color="#15292B"/>
+      <stop offset="1" stop-color="#0A1314"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#52D6CC" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#52D6CC" stop-opacity=".9"/>
+      <stop offset=".68" stop-color="#A8EEE8" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#E8B083" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8EEE9" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#2B5A5C" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0E2426" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#52D6CC" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#52D6CC" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#E9DCC8" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#27B3AA" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#1C8C8C" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#1C8C8C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#C9FFF9" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#52D6CC" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#52D6CC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tail" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFC49A" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#D6935A" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#D6935A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurL" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="blurM" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+    <mask id="cut">
+      <rect width="1200" height="640" fill="#fff"/>
+      <circle cx="320" cy="470" r="92" fill="#000"/>
+      <circle cx="908" cy="470" r="92" fill="#000"/>
+    </mask>
+    <g id="wheel">
+      <circle r="76" fill="#070C0D"/>
+      <circle r="76" stroke="#1F3739" stroke-width="3"/>
+      <circle r="52" fill="#102123" stroke="#D6935A" stroke-opacity=".85" stroke-width="3.5"/>
+      <circle r="42" stroke="#E9DCC8" stroke-opacity=".18" stroke-width="2"/>
+      <g stroke="#E9DCC8" stroke-opacity=".6" stroke-width="7" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-44"/>
+        <line x1="0" y1="0" x2="41.8" y2="-13.6"/>
+        <line x1="0" y1="0" x2="25.9" y2="35.6"/>
+        <line x1="0" y1="0" x2="-25.9" y2="35.6"/>
+        <line x1="0" y1="0" x2="-41.8" y2="-13.6"/>
+      </g>
+      <circle r="10" fill="#D6935A"/>
+      <circle r="4" fill="#0B1112"/>
+    </g>
+  </defs>
+
+  <!-- atmosphere -->
+  <ellipse cx="800" cy="320" rx="470" ry="250" fill="url(#halo)" filter="url(#blurL)"/>
+
+  <!-- tide lines -->
+  <g stroke-linecap="round">
+    <path d="M-40 560 C 160 500 280 610 470 548 S 800 470 1010 536 S 1180 548 1260 512" stroke="url(#line)" stroke-width="2"/>
+    <path d="M-40 598 C 180 544 320 636 520 580 S 840 514 1040 568 S 1200 578 1260 552" stroke="#52D6CC" stroke-opacity=".16" stroke-width="2"/>
+    <path d="M-40 628 C 200 586 360 656 560 612 S 880 556 1080 600 S 1220 606 1260 590" stroke="#E9DCC8" stroke-opacity=".12" stroke-width="2"/>
+  </g>
+
+  <!-- ground shadow / reflection -->
+  <ellipse cx="610" cy="548" rx="520" ry="26" fill="#000" opacity=".6" filter="url(#blurM)"/>
+  <ellipse cx="620" cy="560" rx="420" ry="12" fill="url(#rim)" opacity=".35" filter="url(#blurM)"/>
+
+  <!-- car body (wheel wells cut out) -->
+  <g mask="url(#cut)">
+    <path d="M108 470
+             C 104 440 122 416 164 404
+             L 352 366
+             C 398 332 470 292 566 276
+             C 676 258 792 268 876 302
+             L 1018 346
+             C 1082 362 1112 392 1118 432
+             L 1120 470 Z" fill="url(#body)"/>
+    <!-- upper body sheen -->
+    <path d="M352 366 C 398 332 470 292 566 276 C 676 258 792 268 876 302 L 1018 346" stroke="url(#rim)" stroke-width="3" stroke-linecap="round"/>
+    <!-- shoulder line -->
+    <path d="M170 420 C 380 388 700 384 1100 418" stroke="url(#rim)" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M180 446 C 420 420 720 418 1090 446" stroke="#E9DCC8" stroke-opacity=".14" stroke-width="2" stroke-linecap="round"/>
+    <!-- lower skirt glow -->
+    <path d="M214 470 L 1090 470" stroke="#52D6CC" stroke-opacity=".22" stroke-width="2"/>
+    <!-- windows -->
+    <path d="M398 366 C 440 334 502 302 578 288 L 612 286 L 612 366 Z" fill="url(#glass)"/>
+    <path d="M632 286 L 700 282 C 760 286 816 308 862 340 L 872 366 L 632 366 Z" fill="url(#glass)"/>
+    <path d="M398 366 C 440 334 502 302 578 288" stroke="#C9FFF9" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M632 286 L 700 282 C 760 286 816 308 862 340" stroke="#C9FFF9" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+    <!-- door seams & handles -->
+    <path d="M618 290 L 622 452" stroke="#050A0B" stroke-opacity=".6" stroke-width="3"/>
+    <path d="M792 300 C 800 330 802 380 794 440" stroke="#050A0B" stroke-opacity=".5" stroke-width="3"/>
+    <rect x="662" y="378" width="52" height="9" rx="4.5" fill="#E9DCC8" fill-opacity=".5"/>
+    <rect x="822" y="374" width="48" height="9" rx="4.5" fill="#E9DCC8" fill-opacity=".4"/>
+    <!-- mirror -->
+    <path d="M614 346 C 632 338 654 340 664 352 L 656 366 L 622 366 Z" fill="#1B3133"/>
+    <!-- headlight -->
+    <path d="M1010 372 L 1090 392 C 1098 396 1096 408 1084 408 L 1000 392 Z" fill="#C9FFF9" fill-opacity=".85"/>
+    <!-- tail lamp -->
+    <path d="M110 424 L 150 410 L 150 436 L 110 446 Z" fill="#E8B083" fill-opacity=".8"/>
+    <!-- wheel arch trims -->
+    <path d="M226 470 A 94 94 0 0 1 414 470" stroke="#52D6CC" stroke-opacity=".3" stroke-width="3"/>
+    <path d="M814 470 A 94 94 0 0 1 1002 470" stroke="#52D6CC" stroke-opacity=".3" stroke-width="3"/>
+  </g>
+
+  <!-- headlight & tail glows -->
+  <ellipse cx="1054" cy="398" rx="120" ry="46" fill="url(#lamp)" filter="url(#blurM)" opacity=".85"/>
+  <ellipse cx="126" cy="430" rx="70" ry="30" fill="url(#tail)" filter="url(#blurM)" opacity=".7"/>
+
+  <!-- wheels -->
+  <use href="#wheel" transform="translate(320 470)"/>
+  <use href="#wheel" transform="translate(908 470)"/>
+
+  <!-- reflection streaks under car -->
+  <g opacity=".5" filter="url(#blurM)">
+    <rect x="380" y="560" width="460" height="10" rx="5" fill="#52D6CC" fill-opacity=".35"/>
+    <rect x="250" y="590" width="700" height="6" rx="3" fill="#E9DCC8" fill-opacity=".12"/>
+  </g>
+</svg>

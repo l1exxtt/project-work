@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 180" role="img" aria-labelledby="title">
+  <title id="title">LAZUR DETAIL 05</title>
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17191B"/><stop offset="1" stop-color="#3C5057"/>
+    </linearGradient>
+  </defs>
+  <g fill="#17191B">
+    <text x="34" y="112" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" letter-spacing="15">LAZUR</text>
+    <text x="38" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="13">DETAIL 05</text>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M35 128C73 72 124 40 188 40c70 0 120 36 155 84" stroke="url(#a)" stroke-width="7"/>
+    <path d="M74 132c46-24 90-24 133 0 38 21 79 21 123 0" stroke="#8BBBD0" stroke-width="3"/>
+  </g>
+</svg>
