@@ -17,6 +17,7 @@ for (const name of ['catalog.json', 'prices.json', 'settings.json']) {
 const indexPath = path.join(docsDir, 'index.html');
 let index = fs.readFileSync(indexPath, 'utf8')
   .replace('http://localhost:3000', '')
+  .replace('<head>', '<head>\n  <base href="./">')
   .replace('/assets/hero.jpg', './assets/lazur-logo.svg')
   .replace('href="/assets/favicon.svg"', 'href="./assets/favicon.svg"')
   .replace('href="/css/styles.css"', 'href="./css/styles.css"')
@@ -139,6 +140,7 @@ function walkAndPatch(dir) {
         .replaceAll('href="/zapis', 'href="#/zapis')
         .replaceAll('href="/credits', 'href="#/credits')
         .replaceAll('href="/privacy', 'href="#/privacy')
+        .replaceAll('src="./assets/projects/', 'src="assets/projects/')
         .replaceAll('href="/admin', 'href="#/admin')
         .replaceAll('href="/#locations"', 'href="#locations"')
         .replaceAll('href="/#faq"', 'href="#faq"')

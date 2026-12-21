@@ -175,9 +175,9 @@ export function homePage() {
         </header>
         <div class="swiss-ba-empty reveal">
           <div class="swiss-ba-frame swiss-ba-compare" role="group" aria-label="Сравнение процесса детейлинга">
-            <img class="swiss-ba-before" src="./assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="Процесс подготовки автомобиля — Wikimedia Commons">
+            <img class="swiss-ba-before" src="assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="Процесс подготовки автомобиля — Wikimedia Commons">
             <div class="swiss-ba-after" aria-hidden="true">
-              <img src="./assets/projects/asset-3-jpg.jpg" alt="">
+              <img src="assets/projects/asset-3-jpg.jpg" alt="">
             </div>
             <input class="swiss-ba-range" type="range" min="0" max="100" value="52" aria-label="Сравнить этапы обработки">
             <span class="swiss-ba-label swiss-ba-label-before">До</span>
