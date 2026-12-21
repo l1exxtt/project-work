@@ -15,9 +15,9 @@
 
 ### Windows: без установки Node.js
 
-В проекте уже лежит портативный Node.js (`runtime/node.exe`, лицензия MIT — `runtime/NODE-LICENSE.txt`).
+Для локального запуска нужен Node.js версии 18 или новее.
 
-1. Дважды щёлкните **`start-site.bat`**.
+1. Установите Node.js с официального сайта или запустите проект командой `npm start`.
 2. Откройте в браузере **http://localhost:3000/** (скрипт попробует открыть сам).
 3. Админ-панель: **http://localhost:3000/admin**, код доступа по умолчанию: **`lazur05`**.
 
@@ -94,7 +94,6 @@ node scripts/build-catalog.mjs       # пересобрать data/catalog.json 
 ```
 server.js              Node.js-сервер: статика, API, SEO-инъекции, sitemap, админ-авторизация
 start-site.bat         Запуск на Windows (использует runtime\node.exe, если Node.js не установлен)
-runtime/               Портативный Node.js для Windows (+ лицензия)
 package.json           Скрипты npm start / fetch:photos / build:*
 data/                  Каталог, цены, настройки, заявки
 public/
