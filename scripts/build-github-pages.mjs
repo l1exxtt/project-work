@@ -100,6 +100,51 @@ export function initRouter() {
 }
 `);
 
+const adminPath = path.join(docsDir, 'js', 'pages', 'admin.js');
+let admin = fs.readFileSync(adminPath, 'utf8');
+const loginStart = admin.indexOf('async function doLogin(passcode)');
+const bookingsStart = admin.indexOf('async function loadBookings');
+if (loginStart >= 0 && bookingsStart >= 0) {
+  admin = admin.slice(0, loginStart) + `async function doLogin(passcode) {
+  const errEl = rootEl?.querySelector('#login-error');
+  const btn = rootEl?.querySelector('#login-submit');
+  if (passcode !== 'lazur05') {
+    const message = 'На статической GitHub-версии локальный вход доступен кодом lazur05.';
+    adminState.loginError = message;
+    if (errEl) { errEl.textContent = message; errEl.hidden = false; }
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Войти'; }
+    return;
+  }
+  setToken('static-local-admin');
+  adminState.loginError = '';
+  adminState.bookings = loadStaticBookings();
+  state.admin.tab = 'bookings';
+  adminState.filter = 'all';
+  render();
+}
+
+function loadStaticBookings() {
+  const result = [];
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('lazur_static_booking_')) {
+        const booking = JSON.parse(localStorage.getItem(key));
+        if (booking) result.push(booking);
+      }
+    }
+  } catch {}
+  return result.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+}
+
+` + admin.slice(bookingsStart);
+}
+admin = admin.replace("const data = await apiSend('GET', '/api/admin/bookings', undefined, token());\n    adminState.bookings = data.bookings || [];", "adminState.bookings = loadStaticBookings();");
+admin = admin.replace("const data = await apiSend('PUT', '/api/admin/prices', payload, token());", "const data = { ok: true };\n    try { localStorage.setItem('lazur_static_prices', JSON.stringify(payload)); } catch {}");
+admin = admin.replace("const data = await apiSend('PUT', '/api/admin/settings', payload, token());", "const data = { ok: true };\n    try { localStorage.setItem('lazur_static_settings', JSON.stringify(payload)); } catch {}");
+admin = admin.replace("const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, { status }, token());", "const data = { ok: true };\n      const key = 'lazur_static_booking_' + id;\n      try { const raw = localStorage.getItem(key); if (raw) { const booking = JSON.parse(raw); booking.status = status; localStorage.setItem(key, JSON.stringify(booking)); } } catch {}");
+fs.writeFileSync(adminPath, admin);
+
 const bookingPath = path.join(docsDir, 'js', 'pages', 'booking.js');
 let booking = fs.readFileSync(bookingPath, 'utf8');
 booking = booking.replace("const data = await apiGet(`/api/slots?date=${encodeURIComponent(draft.date)}&city=${encodeURIComponent(draft.city)}`);", "const open = timeToMinutes((state.settings?.booking?.openTime || '09:00'));\n    const close = timeToMinutes((state.settings?.booking?.closeTime || '21:00'));\n    const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));\n    const data = { slots: [] };\n    for (let t = open; t + step <= close; t += step) {\n      const hh = String(Math.floor(t / 60)).padStart(2, '0');\n      const mm = String(t % 60).padStart(2, '0');\n      data.slots.push({ time: hh + ':' + mm, available: true, left: 2, past: false });\n    }");

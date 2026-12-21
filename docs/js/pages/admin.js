@@ -62,23 +62,35 @@ function loginHtml() {
 }
 
 async function doLogin(passcode) {
-  const errEl = rootEl.querySelector('#login-error');
-  const btn = rootEl.querySelector('#login-submit');
-  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
-  if (btn) { btn.disabled = true; btn.textContent = 'Проверяем…'; }
-  try {
-    const data = await apiSend('POST', '/api/admin/login', { passcode });
-    setToken(data.token);
-    adminState.loginError = '';
-    adminState.bookings = null;
-    state.admin.tab = 'bookings';
-    adminState.filter = 'all';
-    render();
-  } catch (err) {
-    adminState.loginError = err.message || 'Не удалось войти';
-    if (errEl) { errEl.textContent = adminState.loginError; errEl.hidden = false; }
-    if (btn) { btn.disabled = false; btn.innerHTML = `Войти ${icon('arrowRight', 17)}`; }
+  const errEl = rootEl?.querySelector('#login-error');
+  const btn = rootEl?.querySelector('#login-submit');
+  if (passcode !== 'lazur05') {
+    const message = 'На статической GitHub-версии локальный вход доступен кодом lazur05.';
+    adminState.loginError = message;
+    if (errEl) { errEl.textContent = message; errEl.hidden = false; }
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Войти'; }
+    return;
   }
+  setToken('static-local-admin');
+  adminState.loginError = '';
+  adminState.bookings = loadStaticBookings();
+  state.admin.tab = 'bookings';
+  adminState.filter = 'all';
+  render();
+}
+
+function loadStaticBookings() {
+  const result = [];
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('lazur_static_booking_')) {
+        const booking = JSON.parse(localStorage.getItem(key));
+        if (booking) result.push(booking);
+      }
+    }
+  } catch {}
+  return result.sort((a, b) => String(b.id).localeCompare(String(a.id)));
 }
 
 async function loadBookings(showToast = false) {
@@ -86,8 +98,7 @@ async function loadBookings(showToast = false) {
   adminState.error = '';
   if (state.admin.tab === 'bookings') renderPanel();
   try {
-    const data = await apiSend('GET', '/api/admin/bookings', undefined, token());
-    adminState.bookings = data.bookings || [];
+    adminState.bookings = loadStaticBookings();
     adminState.loading = false;
     if (showToast) toast('Заявки обновлены');
     render();
@@ -233,7 +244,8 @@ async function savePrices() {
   adminState.saving = true;
   renderPanel();
   try {
-    const data = await apiSend('PUT', '/api/admin/prices', payload, token());
+    const data = { ok: true };
+    try { localStorage.setItem('lazur_static_prices', JSON.stringify(payload)); } catch {}
     state.prices = data.prices;
     adminState.saving = false;
     toast('Цены сохранены — сайт уже показывает новые значения');
@@ -344,7 +356,8 @@ async function saveSettings() {
   adminState.saving = true;
   renderPanel();
   try {
-    const data = await apiSend('PUT', '/api/admin/settings', payload, token());
+    const data = { ok: true };
+    try { localStorage.setItem('lazur_static_settings', JSON.stringify(payload)); } catch {}
     await refreshSettings();
     adminState.saving = false;
     toast('Настройки сохранены');
@@ -432,7 +445,9 @@ async function onRootClick(event) {
     const status = target.dataset.bookingStatus;
     target.disabled = true;
     try {
-      const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, { status }, token());
+      const data = { ok: true };
+      const key = 'lazur_static_booking_' + id;
+      try { const raw = localStorage.getItem(key); if (raw) { const booking = JSON.parse(raw); booking.status = status; localStorage.setItem(key, JSON.stringify(booking)); } } catch {}
       const list = adminState.bookings || [];
       const idx = list.findIndex((b) => b.id === id);
       if (idx >= 0) list[idx] = data.booking;
