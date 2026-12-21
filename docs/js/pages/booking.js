@@ -332,7 +332,15 @@ async function loadSlots({ autoAdvance = false } = {}) {
   draft.slotsError = '';
   updateSlotsArea();
   try {
-    const data = await apiGet(`/api/slots?date=${encodeURIComponent(draft.date)}&city=${encodeURIComponent(draft.city)}`);
+    const open = timeToMinutes((state.settings?.booking?.openTime || '09:00'));
+    const close = timeToMinutes((state.settings?.booking?.closeTime || '21:00'));
+    const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));
+    const data = { slots: [] };
+    for (let t = open; t + step <= close; t += step) {
+      const hh = String(Math.floor(t / 60)).padStart(2, '0');
+      const mm = String(t % 60).padStart(2, '0');
+      data.slots.push({ time: hh + ':' + mm, available: true, left: 2, past: false });
+    }
     if (reqId !== slotsReqId) return;
     draft.slots = data.slots || [];
     draft.slotsLoading = false;
@@ -530,7 +538,8 @@ async function submitBooking() {
   if (car) body.car = { brandId: car.brand.id, modelId: car.model.id, genId: car.gen.id };
   else body.customCar = draft.customCar.trim();
   try {
-    const data = await apiSend('POST', '/api/bookings', body);
+    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom: state.prices ? null : null } };
+    try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}
     draft.submitting = false;
     draft.done = true;
     draft.result = data.booking;

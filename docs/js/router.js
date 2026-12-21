@@ -5,6 +5,11 @@ export function navigate(to, options = {}) {
 }
 
 export function currentLocation() {
+  const hash = location.hash || '';
+  if (hash.startsWith('#locations') || hash.startsWith('#faq') || hash.startsWith('#before-after') || hash.startsWith('#gallery')) {
+    const id = hash.slice(1).split('?')[0];
+    return { pathname: '/', search: '', hash: '#' + id };
+  }
   const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
   const split = raw.indexOf('?');
   const pathname = split >= 0 ? raw.slice(0, split) : raw;
@@ -23,8 +28,11 @@ export function initRouter() {
     if (href.startsWith('#')) {
       if (href.startsWith('#/')) return;
       event.preventDefault();
-      const el = document.getElementById(href.slice(1));
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (location.hash !== '#/') location.hash = '#/';
+      requestAnimationFrame(() => {
+        const el = document.getElementById(href.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       return;
     }
     if (href.startsWith('/')) {

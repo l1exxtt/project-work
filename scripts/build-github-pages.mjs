@@ -59,6 +59,11 @@ fs.writeFileSync(routerPath, `export function navigate(to, options = {}) {
 }
 
 export function currentLocation() {
+  const hash = location.hash || '';
+  if (hash.startsWith('#locations') || hash.startsWith('#faq') || hash.startsWith('#before-after') || hash.startsWith('#gallery')) {
+    const id = hash.slice(1).split('?')[0];
+    return { pathname: '/', search: '', hash: '#' + id };
+  }
   const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
   const split = raw.indexOf('?');
   const pathname = split >= 0 ? raw.slice(0, split) : raw;
@@ -77,8 +82,11 @@ export function initRouter() {
     if (href.startsWith('#')) {
       if (href.startsWith('#/')) return;
       event.preventDefault();
-      const el = document.getElementById(href.slice(1));
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (location.hash !== '#/') location.hash = '#/';
+      requestAnimationFrame(() => {
+        const el = document.getElementById(href.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       return;
     }
     if (href.startsWith('/')) {
@@ -90,6 +98,12 @@ export function initRouter() {
   window.addEventListener('hashchange', () => window.dispatchEvent(new CustomEvent('app:navigate')));
 }
 `);
+
+const bookingPath = path.join(docsDir, 'js', 'pages', 'booking.js');
+let booking = fs.readFileSync(bookingPath, 'utf8');
+booking = booking.replace("const data = await apiGet(`/api/slots?date=${encodeURIComponent(draft.date)}&city=${encodeURIComponent(draft.city)}`);", "const open = timeToMinutes((state.settings?.booking?.openTime || '09:00'));\n    const close = timeToMinutes((state.settings?.booking?.closeTime || '21:00'));\n    const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));\n    const data = { slots: [] };\n    for (let t = open; t + step <= close; t += step) {\n      const hh = String(Math.floor(t / 60)).padStart(2, '0');\n      const mm = String(t % 60).padStart(2, '0');\n      data.slots.push({ time: hh + ':' + mm, available: true, left: 2, past: false });\n    }");
+booking = booking.replace("const data = await apiSend('POST', '/api/bookings', body);", "const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom: state.prices ? null : null } };\n    try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}");
+fs.writeFileSync(bookingPath, booking);
 
 const appPath = path.join(docsDir, 'js', 'app.js');
 let app = fs.readFileSync(appPath, 'utf8');

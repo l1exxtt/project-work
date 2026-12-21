@@ -174,15 +174,19 @@ export function homePage() {
           <h2>Результат должен<br>быть виден.</h2>
         </header>
         <div class="swiss-ba-empty reveal">
-          <div class="swiss-ba-frame">
-            <div class="swiss-ba-placeholder">
-              <span>До</span>
-              <span>После</span>
+          <div class="swiss-ba-frame swiss-ba-compare" role="group" aria-label="Сравнение процесса детейлинга">
+            <img class="swiss-ba-before" src="/assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="Процесс подготовки автомобиля — Wikimedia Commons">
+            <div class="swiss-ba-after" aria-hidden="true">
+              <img src="/assets/projects/asset-3-jpg.jpg" alt="">
             </div>
+            <input class="swiss-ba-range" type="range" min="0" max="100" value="52" aria-label="Сравнить этапы обработки">
+            <span class="swiss-ba-label swiss-ba-label-before">До</span>
+            <span class="swiss-ba-label swiss-ba-label-after">После</span>
           </div>
           <div class="swiss-ba-copy">
-            <span>Подготовлено к публикации</span>
-            <p>Интерактивное сравнение появится после предоставления реальных фотографий до и после обработки одного автомобиля.</p>
+            <span>Процесс ухода</span>
+            <p>Переместите ползунок, чтобы сравнить этап подготовки и завершающий результат. Фото взяты из открытого каталога Wikimedia Commons.</p>
+            <a class="swiss-text-link" href="/credits">Источники фото <span>↗</span></a>
           </div>
         </div>
       </div>
@@ -233,8 +237,24 @@ export function homePage() {
     </section>
   </div>`;
 
+  function mount(root) {
+    const compare = root.querySelector('.swiss-ba-compare');
+    if (!compare) return;
+    const range = compare.querySelector('.swiss-ba-range');
+    const after = compare.querySelector('.swiss-ba-after');
+    const update = () => {
+      if (!range || !after) return;
+      const value = Number(range.value);
+      after.style.width = `${value}%`;
+      compare.style.setProperty('--compare-pos', `${value}%`);
+    };
+    range?.addEventListener('input', update);
+    update();
+  }
+
   return {
     html,
+    mount,
     title: `${state.settings?.brandName || 'LAZUR DETAIL 05'} — профессиональный детейлинг в Махачкале и Каспийске`,
     description: 'Коррекция лака, керамическое покрытие, химчистка салона и комплексный уход за автомобилем в Махачкале и Каспийске.',
   };

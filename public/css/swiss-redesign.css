@@ -105,6 +105,15 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
 .swiss-ba-placeholder span { position:absolute; top:20px; z-index:2; font-size:10px; letter-spacing:.15em; text-transform:uppercase; }
 .swiss-ba-placeholder span:first-child { left:20px; }
 .swiss-ba-placeholder span:last-child { right:20px; }
+.swiss-ba-compare { --compare-pos:52%; position:relative; }
+.swiss-ba-compare > img,.swiss-ba-after img { width:100%; height:100%; object-fit:cover; }
+.swiss-ba-before { position:absolute; inset:0; }
+.swiss-ba-after { position:absolute; inset:0 auto 0 0; width:52%; overflow:hidden; border-right:1px solid #fff; }
+.swiss-ba-after img { width:clamp(360px,48vw,620px); max-width:none; }
+.swiss-ba-range { position:absolute; z-index:5; left:0; right:0; bottom:18px; width:calc(100% - 40px); margin:0 20px; accent-color:#fff; opacity:.92; }
+.swiss-ba-label { position:absolute; z-index:4; top:20px; color:#fff; background:rgba(23,25,27,.72); padding:7px 9px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.swiss-ba-label-before { left:20px; }
+.swiss-ba-label-after { right:20px; }
 .swiss-ba-copy span { color:var(--lazur); text-transform:uppercase; font-size:10px; letter-spacing:.12em; }
 .swiss-ba-copy p { margin:16px 0 0; color:#B4B7B4; line-height:1.55; }
 
