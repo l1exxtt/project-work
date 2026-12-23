@@ -170,7 +170,10 @@ function render() {
   }
 
   if (loc.hash) scrollToHash(loc.hash);
-  else window.scrollTo({ top: 0, left: 0 });
+  else if (loc.search.startsWith('?anchor=')) {
+    const anchor = decodeURIComponent(loc.search.slice(8));
+    requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  } else window.scrollTo({ top: 0, left: 0 });
   onScroll();
 }
 

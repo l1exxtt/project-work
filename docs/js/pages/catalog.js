@@ -97,7 +97,7 @@ export function catalogPage() {
           <input type="search" id="catalog-search" placeholder="Марка или модель — например, Camry" aria-label="Поиск по каталогу" autocomplete="off">
           <button class="search-clear" type="button" data-action="clear-search" aria-label="Очистить поиск" hidden>${icon('close', 18)}</button>
         </div>
-        <div class="catalog-stats-line">В каталоге: <strong>${stats.brands} марок</strong> · <strong>${stats.models} моделей</strong> · <strong>${stats.generations} поколений</strong></div>
+        <div class="catalog-stats-line">В каталоге: <strong>${stats.brands} ${plural(stats.brands, 'марка', 'марки', 'марок')}</strong> · <strong>${stats.models} ${plural(stats.models, 'модель', 'модели', 'моделей')}</strong> · <strong>${stats.generations} ${plural(stats.generations, 'поколение', 'поколения', 'поколений')}</strong></div>
       </div>
       <div id="catalog-results">${brandsHtml('')}</div>
       <div class="catalog-note" style="margin-top:34px">

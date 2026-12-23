@@ -134,7 +134,7 @@ function stepCarHtml() {
     <p class="booking-body-lead">Найдите своё авто в каталоге — мы подставим цены для его класса. Если модели нет в списке, укажите её вручную.</p>
     <form id="step-car-form" novalidate>
       <div class="booking-block">
-        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">50 марок · 600+ поколений</span></div>
+        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">50 марок · 619 поколений</span></div>
         <div class="booking-fields">
           <label class="field">
             <span class="field-label">Марка</span>

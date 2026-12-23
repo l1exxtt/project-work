@@ -23,7 +23,7 @@ function setToken(value) {
 
 function logout(message = '') {
   const t = token();
-  if (t) apiSend('POST', '/api/admin/logout', undefined, t).catch(() => {});
+  if (t && t !== 'static-local-admin') apiSend('POST', '/api/admin/logout', undefined, t).catch(() => {});
   setToken('');
   adminState.bookings = null;
   adminState.loginError = message;
@@ -47,7 +47,7 @@ function loginHtml() {
     <div class="admin-login">
       <span class="admin-login-icon">${icon('lock', 24)}</span>
       <h1>Админ-панель</h1>
-      <p>Введите код доступа, чтобы управлять заявками, ценами и настройками сайта.</p>
+      <p>Демо-вход: изменения и заявки хранятся только в этом браузере. Это не защищённая рабочая админка.</p>
       <form data-form="login" novalidate>
         <label class="field">
           <span class="field-label">Код доступа</span>
@@ -244,7 +244,7 @@ async function savePrices() {
   adminState.saving = true;
   renderPanel();
   try {
-    const data = { ok: true };
+    const data = { prices: payload };
     try { localStorage.setItem('lazur_static_prices', JSON.stringify(payload)); } catch {}
     state.prices = data.prices;
     adminState.saving = false;
@@ -445,9 +445,10 @@ async function onRootClick(event) {
     const status = target.dataset.bookingStatus;
     target.disabled = true;
     try {
-      const data = { ok: true };
       const key = 'lazur_static_booking_' + id;
-      try { const raw = localStorage.getItem(key); if (raw) { const booking = JSON.parse(raw); booking.status = status; localStorage.setItem(key, JSON.stringify(booking)); } } catch {}
+      let booking = { id, status };
+      try { const raw = localStorage.getItem(key); if (raw) booking = { ...JSON.parse(raw), status }; localStorage.setItem(key, JSON.stringify(booking)); } catch {}
+      const data = { booking };
       const list = adminState.bookings || [];
       const idx = list.findIndex((b) => b.id === id);
       if (idx >= 0) list[idx] = data.booking;
@@ -464,8 +465,8 @@ async function onRootClick(event) {
   if (action === 'logout') logout();
   else if (action === 'refresh-bookings') loadBookings(true);
   else if (action === 'save-prices') savePrices();
-  else if (action === 'reset-prices') { try { await refreshPrices(); } catch { /* ignore */ } toast('Цены сброшены к сохранённым'); renderPanel(); }
-  else if (action === 'reset-settings') { try { await refreshSettings(); } catch { /* ignore */ } toast('Настройки сброшены к сохранённым'); render(); }
+  else if (action === 'reset-prices') { try { localStorage.removeItem('lazur_static_prices'); await refreshPrices(); } catch { /* ignore */ } toast('Цены сброшены к сохранённым'); renderPanel(); }
+  else if (action === 'reset-settings') { try { localStorage.removeItem('lazur_static_settings'); await refreshSettings(); } catch { /* ignore */ } toast('Настройки сброшены к сохранённым'); render(); }
 }
 
 function onRootSubmit(event) {

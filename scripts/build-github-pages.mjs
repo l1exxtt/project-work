@@ -44,12 +44,20 @@ store = store
   .replaceAll('`/api/settings?t=${Date.now()}`', '`/data/settings.json?t=${Date.now()}`')
   .replaceAll("const res = await fetch(path, { headers: { Accept: 'application/json' } });", "const isStaticApi = path.startsWith('/api/');\n  if (isStaticApi) throw Object.assign(new Error('Сервер записи недоступен на статической публикации'), { status: 503 });\n  const res = await fetch(path, { headers: { Accept: 'application/json' } });");
 store = store
-  .replace("fetch(path, { headers: { Accept: 'application/json' } });", "fetch(path.startsWith('./') ? path : path, { headers: { Accept: 'application/json' } });")
   .replaceAll("'/data/catalog.json'", "'./data/catalog.json'")
   .replaceAll("'/data/prices.json'", "'./data/prices.json'")
   .replaceAll("'/data/settings.json'", "'./data/settings.json'")
   .replaceAll('`/data/prices.json?t=${Date.now()}`', '`./data/prices.json?t=${Date.now()}`')
-  .replaceAll('`/data/settings.json?t=${Date.now()}`', '`./data/settings.json?t=${Date.now()}`');
+  .replaceAll('`/data/settings.json?t=${Date.now()}`', '`./data/settings.json?t=${Date.now()}`')
+  .replace('export async function loadCore(force = false) {', `function readStaticOverride(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+}
+
+export async function loadCore(force = false) {`)
+  .replace("export async function apiSend(method, path, body, token = '') {", "export async function apiSend(method, path, body, token = '') {\n  if (path.startsWith('/api/')) throw Object.assign(new Error('API недоступен в статическом демо-режиме'), { status: 503 });")
+  .replace('state.prices = prices;\n  state.settings = settings;', "state.prices = readStaticOverride('lazur_static_prices', prices);\n  state.settings = readStaticOverride('lazur_static_settings', settings);")
+  .replace('state.prices = await apiGet(`./data/prices.json?t=${Date.now()}`);', "state.prices = readStaticOverride('lazur_static_prices', null) || await apiGet(`./data/prices.json?t=${Date.now()}`);")
+  .replace('state.settings = await apiGet(`./data/settings.json?t=${Date.now()}`);', "state.settings = readStaticOverride('lazur_static_settings', null) || await apiGet(`./data/settings.json?t=${Date.now()}`);");
 fs.writeFileSync(storePath, store);
 
 const routerPath = path.join(docsDir, 'js', 'router.js');
@@ -83,11 +91,12 @@ export function initRouter() {
     if (href.startsWith('#')) {
       if (href.startsWith('#/')) return;
       event.preventDefault();
-      if (location.hash !== '#/') location.hash = '#/';
-      requestAnimationFrame(() => {
-        const el = document.getElementById(href.slice(1));
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      const id = href.slice(1).split('?')[0];
+      if (currentLocation().pathname !== '/') {
+        location.hash = '#/?anchor=' + encodeURIComponent(id);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     if (href.startsWith('/')) {
@@ -139,16 +148,22 @@ function loadStaticBookings() {
 
 ` + admin.slice(bookingsStart);
 }
-admin = admin.replace("const data = await apiSend('GET', '/api/admin/bookings', undefined, token());\n    adminState.bookings = data.bookings || [];", "adminState.bookings = loadStaticBookings();");
-admin = admin.replace("const data = await apiSend('PUT', '/api/admin/prices', payload, token());", "const data = { ok: true };\n    try { localStorage.setItem('lazur_static_prices', JSON.stringify(payload)); } catch {}");
-admin = admin.replace("const data = await apiSend('PUT', '/api/admin/settings', payload, token());", "const data = { ok: true };\n    try { localStorage.setItem('lazur_static_settings', JSON.stringify(payload)); } catch {}");
-admin = admin.replace("const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, { status }, token());", "const data = { ok: true };\n      const key = 'lazur_static_booking_' + id;\n      try { const raw = localStorage.getItem(key); if (raw) { const booking = JSON.parse(raw); booking.status = status; localStorage.setItem(key, JSON.stringify(booking)); } } catch {}");
+admin = admin
+  .replace("if (t) apiSend('POST', '/api/admin/logout', undefined, t).catch(() => {});", "if (t && t !== 'static-local-admin') apiSend('POST', '/api/admin/logout', undefined, t).catch(() => {});")
+  .replace("const data = await apiSend('GET', '/api/admin/bookings', undefined, token());\n    adminState.bookings = data.bookings || [];", "adminState.bookings = loadStaticBookings();")
+  .replace("const data = await apiSend('PUT', '/api/admin/prices', payload, token());", "const data = { prices: payload };\n    try { localStorage.setItem('lazur_static_prices', JSON.stringify(payload)); } catch {}")
+  .replace("const data = await apiSend('PUT', '/api/admin/settings', payload, token());", "const data = { ok: true };\n    try { localStorage.setItem('lazur_static_settings', JSON.stringify(payload)); } catch {}")
+  .replace("const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, { status }, token());", "const key = 'lazur_static_booking_' + id;\n      let booking = { id, status };\n      try { const raw = localStorage.getItem(key); if (raw) booking = { ...JSON.parse(raw), status }; localStorage.setItem(key, JSON.stringify(booking)); } catch {}\n      const data = { booking };")
+  .replace("else if (action === 'reset-prices') { try { await refreshPrices(); } catch { /* ignore */ }", "else if (action === 'reset-prices') { try { localStorage.removeItem('lazur_static_prices'); await refreshPrices(); } catch { /* ignore */ }")
+  .replace("else if (action === 'reset-settings') { try { await refreshSettings(); } catch { /* ignore */ }", "else if (action === 'reset-settings') { try { localStorage.removeItem('lazur_static_settings'); await refreshSettings(); } catch { /* ignore */ }");
+admin = admin.replace('Введите код доступа, чтобы управлять заявками, ценами и настройками сайта.', 'Демо-вход: изменения и заявки хранятся только в этом браузере. Это не защищённая рабочая админка.');
 fs.writeFileSync(adminPath, admin);
 
 const bookingPath = path.join(docsDir, 'js', 'pages', 'booking.js');
 let booking = fs.readFileSync(bookingPath, 'utf8');
-booking = booking.replace("const data = await apiGet(`/api/slots?date=${encodeURIComponent(draft.date)}&city=${encodeURIComponent(draft.city)}`);", "const open = timeToMinutes((state.settings?.booking?.openTime || '09:00'));\n    const close = timeToMinutes((state.settings?.booking?.closeTime || '21:00'));\n    const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));\n    const data = { slots: [] };\n    for (let t = open; t + step <= close; t += step) {\n      const hh = String(Math.floor(t / 60)).padStart(2, '0');\n      const mm = String(t % 60).padStart(2, '0');\n      data.slots.push({ time: hh + ':' + mm, available: true, left: 2, past: false });\n    }");
-booking = booking.replace("const data = await apiSend('POST', '/api/bookings', body);", "const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom: state.prices ? null : null } };\n    try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}");
+booking = booking.replace("const data = await apiGet(`/api/slots?date=${encodeURIComponent(draft.date)}&city=${encodeURIComponent(draft.city)}`);", "const toMinutes = (value) => { const [hh, mm] = String(value).split(':').map(Number); return hh * 60 + (mm || 0); };\n    const open = toMinutes(state.settings?.booking?.openTime || '09:00');\n    const close = toMinutes(state.settings?.booking?.closeTime || '21:00');\n    const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));\n    const capacity = Math.max(1, Number(state.settings?.booking?.capacityPerSlot || 2));\n    const booked = [];\n    try { for (let i = 0; i < localStorage.length; i += 1) { const key = localStorage.key(i); if (!key?.startsWith('lazur_static_booking_')) continue; const item = JSON.parse(localStorage.getItem(key)); if (item?.city === draft.city && item?.date === draft.date && ['new', 'confirmed'].includes(item.status)) booked.push(item); } } catch {}\n    const today = isoDate(new Date());\n    const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();\n    const data = { slots: [] };\n    for (let t = open; t + step <= close; t += step) {\n      const hh = String(Math.floor(t / 60)).padStart(2, '0');\n      const mm = String(t % 60).padStart(2, '0');\n      const time = hh + ':' + mm;\n      const taken = booked.filter((item) => item.time === time).length;\n      const past = draft.date === today && t <= nowMinutes + 30;\n      data.slots.push({ time, available: !past && taken < capacity, left: Math.max(0, capacity - taken), past });\n    }");
+booking = booking.replace("const data = await apiSend('POST', '/api/bookings', body);", "const car = selectedCar();\n    const services = (body.services || []).map((id) => { const service = findService(id); return service ? { id: service.id, name: service.name, price: car ? Number(service.price?.[car.group] || 0) : null } : null; }).filter(Boolean);\n    const totalFrom = car ? services.reduce((sum, service) => sum + Number(service.price || 0), 0) : null;\n    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, services, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom } };\n    try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}");
+booking = booking.replace('администратор подтвердит время и пришлёт точный адрес.</p>', 'администратор подтвердит время и пришлёт точный адрес.</p>\n    <div class="price-group-note" role="note" style="margin-top:12px">Демо-режим: запись и занятость времени сохраняются только в этом браузере.</div>');
 fs.writeFileSync(bookingPath, booking);
 
 const appPath = path.join(docsDir, 'js', 'app.js');
@@ -156,6 +171,7 @@ let app = fs.readFileSync(appPath, 'utf8');
 app = app
   .replace("const loc = currentLocation();", "const loc = currentLocation();")
   .replace("if (loc.pathname === '/')", "if (loc.pathname === '/' || loc.pathname === '')")
+  .replace("if (loc.hash) scrollToHash(loc.hash);\n  else window.scrollTo({ top: 0, left: 0 });", "if (loc.hash) scrollToHash(loc.hash);\n  else if (loc.search.startsWith('?anchor=')) {\n    const anchor = decodeURIComponent(loc.search.slice(8));\n    requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));\n  } else window.scrollTo({ top: 0, left: 0 });")
   .replace('href="/"', 'href="#/"')
   .replaceAll('href="/catalog', 'href="#/catalog')
   .replaceAll('href="/prices', 'href="#/prices')

@@ -53,11 +53,13 @@ export function homePage() {
     ['05', 'Комплексная мойка', 'Ручная мойка, сушка и бережная уборка — основа безупречного ухода.'],
   ];
 
-  const priceServiceIds = ['polish-body', 'ceramic', 'predsale', 'interior-detailing', 'wash-complex'];
+  const priceServiceIds = ['polish-body', 'ceramic', null, 'interior-detailing', 'wash-complex'];
   const serviceRows = serviceLabels.map(([number, label, description], index) => {
-    const service = state.prices?.categories
-      ?.flatMap((category) => category.services || [])
-      ?.find((item) => item.id === priceServiceIds[index]);
+    const service = priceServiceIds[index]
+      ? state.prices?.categories
+        ?.flatMap((category) => category.services || [])
+        ?.find((item) => item.id === priceServiceIds[index])
+      : null;
     const prices = service?.price ? Object.values(service.price).filter((n) => Number.isFinite(n)) : [];
     const minimum = prices.length ? Math.min(...prices) : null;
     const galleryPhoto = featured[index % featured.length];
@@ -109,13 +111,13 @@ export function homePage() {
 
     <section class="swiss-hero" aria-labelledby="hero-title">
       <div class="swiss-hero-image" aria-hidden="true">
-        <img src="/assets/cars/mercedes-benz-s-class.jpg" alt="" fetchpriority="high">
+        <img src="/assets/projects/asset-3-jpg.jpg" alt="" fetchpriority="high">
       </div>
       <div class="swiss-hero-shade"></div>
       <div class="swiss-hero-grid container">
         <div class="swiss-hero-label">
           <span>LAZUR DETAIL 05</span>
-          <span>MAKHACHKALA / KASPISK</span>
+          <span>МАХАЧКАЛА / КАСПИЙСК</span>
         </div>
         <div class="swiss-hero-content">
           <h1 id="hero-title">Уход —<br><em>это искусство.</em></h1>
@@ -167,25 +169,24 @@ export function homePage() {
       </div>
     </section>
 
-    <section class="swiss-before-after" id="before-after">
+    <section class="swiss-before-after" id="process">
       <div class="container">
         <header class="swiss-ba-head reveal">
-          <div class="swiss-kicker"><span>До и после</span><b>04</b></div>
-          <h2>Результат должен<br>быть виден.</h2>
+          <div class="swiss-kicker"><span>В деталях</span><b>04</b></div>
+          <h2>Точность —<br>это процесс.</h2>
         </header>
-        <div class="swiss-ba-empty reveal">
-          <div class="swiss-ba-frame swiss-ba-compare" role="group" aria-label="Сравнение процесса детейлинга">
-            <img class="swiss-ba-before" src="/assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="Процесс подготовки автомобиля — Wikimedia Commons">
-            <div class="swiss-ba-after" aria-hidden="true">
-              <img src="/assets/projects/asset-3-jpg.jpg" alt="">
-            </div>
-            <input class="swiss-ba-range" type="range" min="0" max="100" value="52" aria-label="Сравнить этапы обработки">
-            <span class="swiss-ba-label swiss-ba-label-before">До</span>
-            <span class="swiss-ba-label swiss-ba-label-after">После</span>
-          </div>
+        <div class="swiss-process-grid reveal">
+          <figure class="swiss-process-item">
+            <div class="swiss-process-media"><img src="/assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="Мастер бережно моет автомобиль вручную" loading="lazy"></div>
+            <figcaption><span>01 / ПОДГОТОВКА</span><strong>Бережная мойка кузова</strong></figcaption>
+          </figure>
+          <figure class="swiss-process-item">
+            <div class="swiss-process-media"><img src="/assets/projects/asset-3-jpg.jpg" alt="Мастер обрабатывает кузов автомобиля в зоне фар" loading="lazy"></div>
+            <figcaption><span>02 / ОБРАБОТКА</span><strong>Работа с поверхностью</strong></figcaption>
+          </figure>
           <div class="swiss-ba-copy">
-            <span>Процесс ухода</span>
-            <p>Переместите ползунок, чтобы сравнить этап подготовки и завершающий результат. Фото взяты из открытого каталога Wikimedia Commons.</p>
+            <span>Иллюстрации процесса</span>
+            <p>Это фотографии из открытых источников, а не работы студии и не сравнение одного автомобиля до и после.</p>
             <a class="swiss-text-link" href="/credits">Источники фото <span>↗</span></a>
           </div>
         </div>
@@ -196,7 +197,7 @@ export function homePage() {
       <div class="container swiss-catalog-grid">
         <div class="swiss-catalog-copy reveal">
           <div class="swiss-kicker"><span>Каталог</span><b>05</b></div>
-          <h2>${stats.brands} марок.<br>${stats.models} моделей.</h2>
+          <h2>${stats.brands} марок.<br>${stats.models} модели.</h2>
           <p>Выберите марку, модель и поколение. Система покажет актуальную ценовую группу и услуги.</p>
           <a class="swiss-button swiss-button-dark" href="/catalog">Открыть каталог <span>↗</span></a>
         </div>
@@ -227,7 +228,7 @@ export function homePage() {
     </section>
 
     <section class="swiss-final">
-      <div class="swiss-final-image" aria-hidden="true"><img src="/assets/cars/toyota-land-cruiser.png" alt="" loading="lazy"></div>
+      <div class="swiss-final-image" aria-hidden="true"><img src="/assets/projects/mobile-wash-partner-washing-a-car-jpg.jpg" alt="" loading="lazy"></div>
       <div class="swiss-final-shade"></div>
       <div class="container swiss-final-grid">
         <span>LAZUR DETAIL 05 / ЗАПИСЬ</span>
@@ -237,24 +238,8 @@ export function homePage() {
     </section>
   </div>`;
 
-  function mount(root) {
-    const compare = root.querySelector('.swiss-ba-compare');
-    if (!compare) return;
-    const range = compare.querySelector('.swiss-ba-range');
-    const after = compare.querySelector('.swiss-ba-after');
-    const update = () => {
-      if (!range || !after) return;
-      const value = Number(range.value);
-      after.style.width = `${value}%`;
-      compare.style.setProperty('--compare-pos', `${value}%`);
-    };
-    range?.addEventListener('input', update);
-    update();
-  }
-
   return {
     html,
-    mount,
     title: `${state.settings?.brandName || 'LAZUR DETAIL 05'} — профессиональный детейлинг в Махачкале и Каспийске`,
     description: 'Коррекция лака, керамическое покрытие, химчистка салона и комплексный уход за автомобилем в Махачкале и Каспийске.',
   };

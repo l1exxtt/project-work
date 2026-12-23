@@ -14,13 +14,14 @@ export const state = {
 export async function apiGet(path) {
   const isStaticApi = path.startsWith('/api/');
   if (isStaticApi) throw Object.assign(new Error('Сервер записи недоступен на статической публикации'), { status: 503 });
-  const res = await fetch(path.startsWith('./') ? path : path, { headers: { Accept: 'application/json' } });
+  const res = await fetch(path, { headers: { Accept: 'application/json' } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.error || 'Ошибка загрузки'), { status: res.status, data });
   return data;
 }
 
 export async function apiSend(method, path, body, token = '') {
+  if (path.startsWith('/api/')) throw Object.assign(new Error('API недоступен в статическом демо-режиме'), { status: 503 });
   const headers = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -28,6 +29,10 @@ export async function apiSend(method, path, body, token = '') {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.error || 'Ошибка запроса'), { status: res.status, data });
   return data;
+}
+
+function readStaticOverride(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
 }
 
 export async function loadCore(force = false) {
@@ -38,17 +43,17 @@ export async function loadCore(force = false) {
     apiGet('./data/settings.json'),
   ]);
   state.catalog = catalog;
-  state.prices = prices;
-  state.settings = settings;
+  state.prices = readStaticOverride('lazur_static_prices', prices);
+  state.settings = readStaticOverride('lazur_static_settings', settings);
 }
 
 export async function refreshPrices() {
-  state.prices = await apiGet(`./data/prices.json?t=${Date.now()}`);
+  state.prices = readStaticOverride('lazur_static_prices', null) || await apiGet(`./data/prices.json?t=${Date.now()}`);
   return state.prices;
 }
 
 export async function refreshSettings() {
-  state.settings = await apiGet(`./data/settings.json?t=${Date.now()}`);
+  state.settings = readStaticOverride('lazur_static_settings', null) || await apiGet(`./data/settings.json?t=${Date.now()}`);
   return state.settings;
 }
 

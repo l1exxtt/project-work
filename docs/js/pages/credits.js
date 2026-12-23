@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { state, esc, catalogStats } from '../store.js';
+import { state, esc, catalogStats, plural } from '../store.js';
 import { breadcrumbsHtml } from '../ui.js';
 
 export function creditsPage() {
@@ -27,6 +27,14 @@ export function creditsPage() {
       </div>
     </section>`).join('');
 
+  const projectCredits = `<section class="credits-brand">
+      <h2>Иллюстрации процесса <span>2 фото</span></h2>
+      <div class="credits-list">
+        <div class="credit-item"><strong>Мойка автомобиля вручную</strong><span>Автор: Juanacosta84 · Лицензия: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Источник: <a href="https://commons.wikimedia.org/wiki/File:Mobile_Wash_partner_washing_a_car.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></span><span>Иллюстрация процесса мойки; не проект студии.</span></div>
+        <div class="credit-item"><strong>Обработка кузова автомобиля</strong><span>Автор: AZ Auto Detailing Scottsdale · Лицензия: <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · Источник: <a href="https://commons.wikimedia.org/wiki/File:Asset_3.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></span><span>Иллюстрация процесса полировки; не проект студии.</span></div>
+      </div>
+    </section>`;
+
   const html = `
   <div class="doc-page">
     <section class="page-hero" style="padding-bottom:20px">
@@ -34,11 +42,11 @@ export function creditsPage() {
         ${breadcrumbsHtml([{ label: 'Главная', href: '/' }, { label: 'Источники фотографий' }])}
         <span class="eyebrow eyebrow-light" style="margin-top:20px"><span class="eyebrow-line"></span>Открытые лицензии</span>
         <h1>Источники <em>фотографий</em></h1>
-        <p class="page-hero-lead">В каталоге используются только изображения с открытыми лицензиями из Wikimedia Commons и Википедии. Для каждой фотографии указаны автор, лицензия и ссылка на источник. Если проверенного фото нет — показываем нейтральный силуэт типа кузова.</p>
+        <p class="page-hero-lead">В каталоге и иллюстрациях используются изображения с открытыми лицензиями из Wikimedia Commons и Википедии. Для фотографий указаны автор, лицензия и ссылка на источник. Если проверенного фото модели нет — показываем нейтральный силуэт типа кузова.</p>
         <div class="credits-stats">
-          <span class="chip chip-teal">${photoCount} ${photoCount === 1 ? 'фотография' : 'фотографий'}</span>
-          <span class="chip chip-sand">${brandsWithPhotos} ${brandsWithPhotos === 1 ? 'марка' : 'марок'} с фото</span>
-          <span class="chip chip-sand">${stats.models - photoCount} ${stats.models - photoCount === 1 ? 'модель' : 'моделей'} с силуэтом</span>
+          <span class="chip chip-teal">${photoCount} ${plural(photoCount, 'фотография', 'фотографии', 'фотографий')}</span>
+          <span class="chip chip-sand">${brandsWithPhotos} ${plural(brandsWithPhotos, 'марка', 'марки', 'марок')} с фото</span>
+          <span class="chip chip-sand">${stats.models - photoCount} ${plural(stats.models - photoCount, 'модель', 'модели', 'моделей')} с силуэтом</span>
         </div>
       </div>
     </section>
@@ -53,6 +61,7 @@ export function creditsPage() {
       </div>
 
       ${brandBlocks || `<div class="doc-card"><div class="doc-body"><p>На момент сборки каталога фотографии ещё не подключены — все модели показаны с силуэтами типа кузова. Список источников появится здесь автоматически после загрузки фотографий.</p></div></div>`}
+      ${projectCredits}
 
       ${photoCount ? `<div class="doc-card"><div class="doc-body">
         <h2 style="margin-top:0">Как мы оформляем атрибуцию</h2>

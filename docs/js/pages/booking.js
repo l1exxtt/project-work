@@ -134,7 +134,7 @@ function stepCarHtml() {
     <p class="booking-body-lead">Найдите своё авто в каталоге — мы подставим цены для его класса. Если модели нет в списке, укажите её вручную.</p>
     <form id="step-car-form" novalidate>
       <div class="booking-block">
-        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">50 марок · 600+ поколений</span></div>
+        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">50 марок · 619 поколений</span></div>
         <div class="booking-fields">
           <label class="field">
             <span class="field-label">Марка</span>
@@ -332,14 +332,23 @@ async function loadSlots({ autoAdvance = false } = {}) {
   draft.slotsError = '';
   updateSlotsArea();
   try {
-    const open = timeToMinutes((state.settings?.booking?.openTime || '09:00'));
-    const close = timeToMinutes((state.settings?.booking?.closeTime || '21:00'));
+    const toMinutes = (value) => { const [hh, mm] = String(value).split(':').map(Number); return hh * 60 + (mm || 0); };
+    const open = toMinutes(state.settings?.booking?.openTime || '09:00');
+    const close = toMinutes(state.settings?.booking?.closeTime || '21:00');
     const step = Math.max(15, Number(state.settings?.booking?.slotStepMinutes || 60));
+    const capacity = Math.max(1, Number(state.settings?.booking?.capacityPerSlot || 2));
+    const booked = [];
+    try { for (let i = 0; i < localStorage.length; i += 1) { const key = localStorage.key(i); if (!key?.startsWith('lazur_static_booking_')) continue; const item = JSON.parse(localStorage.getItem(key)); if (item?.city === draft.city && item?.date === draft.date && ['new', 'confirmed'].includes(item.status)) booked.push(item); } } catch {}
+    const today = isoDate(new Date());
+    const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
     const data = { slots: [] };
     for (let t = open; t + step <= close; t += step) {
       const hh = String(Math.floor(t / 60)).padStart(2, '0');
       const mm = String(t % 60).padStart(2, '0');
-      data.slots.push({ time: hh + ':' + mm, available: true, left: 2, past: false });
+      const time = hh + ':' + mm;
+      const taken = booked.filter((item) => item.time === time).length;
+      const past = draft.date === today && t <= nowMinutes + 30;
+      data.slots.push({ time, available: !past && taken < capacity, left: Math.max(0, capacity - taken), past });
     }
     if (reqId !== slotsReqId) return;
     draft.slots = data.slots || [];
@@ -385,6 +394,7 @@ function stepDateTimeHtml() {
   return `<div class="booking-body">
     <h2>Шаг 3. Город, дата и время</h2>
     <p class="booking-body-lead">Выберите удобную студию и свободный слот. Мы работаем по записи — администратор подтвердит время и пришлёт точный адрес.</p>
+    <div class="price-group-note" role="note" style="margin-top:12px">Демо-режим: запись и занятость времени сохраняются только в этом браузере.</div>
     <div class="booking-block">
       <div class="booking-block-title"><span>Город</span></div>
       <div class="city-options">${cityButtons}</div>
@@ -538,7 +548,10 @@ async function submitBooking() {
   if (car) body.car = { brandId: car.brand.id, modelId: car.model.id, genId: car.gen.id };
   else body.customCar = draft.customCar.trim();
   try {
-    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom: state.prices ? null : null } };
+    const car = selectedCar();
+    const services = (body.services || []).map((id) => { const service = findService(id); return service ? { id: service.id, name: service.name, price: car ? Number(service.price?.[car.group] || 0) : null } : null; }).filter(Boolean);
+    const totalFrom = car ? services.reduce((sum, service) => sum + Number(service.price || 0), 0) : null;
+    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, services, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom } };
     try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}
     draft.submitting = false;
     draft.done = true;

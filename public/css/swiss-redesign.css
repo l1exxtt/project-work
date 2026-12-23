@@ -116,6 +116,15 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
 .swiss-ba-label-after { right:20px; }
 .swiss-ba-copy span { color:var(--lazur); text-transform:uppercase; font-size:10px; letter-spacing:.12em; }
 .swiss-ba-copy p { margin:16px 0 0; color:#B4B7B4; line-height:1.55; }
+.swiss-process-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 240px; gap:clamp(16px,2.4vw,36px); align-items:end; }
+.swiss-process-item { min-width:0; margin:0; }
+.swiss-process-media { height:clamp(300px,38vw,520px); overflow:hidden; background:#282b2d; }
+.swiss-process-media img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.75,.2,1); }
+.swiss-process-item:hover .swiss-process-media img { transform:scale(1.025); }
+.swiss-process-item figcaption { display:flex; flex-direction:column; gap:10px; padding:13px 0 0; border-top:1px solid rgba(255,255,255,.35); }
+.swiss-process-item figcaption span { font-size:9px; letter-spacing:.14em; color:var(--lazur); }
+.swiss-process-item figcaption strong { font-size:clamp(16px,1.5vw,21px); font-weight:500; }
+.swiss-process-grid .swiss-ba-copy { padding-bottom:4px; }
 
 .swiss-catalog { padding:clamp(90px,11vw,160px) 0; background:var(--lazur); }
 .swiss-catalog-grid { display:grid; grid-template-columns:1fr 480px; gap:clamp(40px,8vw,120px); align-items:end; }
@@ -186,8 +195,9 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
   .swiss-hero { min-height:calc(100svh - 64px); }
   .swiss-hero-image img { object-position:67% center; }
   .swiss-hero-shade { background:linear-gradient(90deg,rgba(23,25,27,.78),rgba(23,25,27,.12)),linear-gradient(0deg,rgba(23,25,27,.82),transparent 62%); }
-  .swiss-hero-grid { min-height:calc(100svh - 64px); grid-template-columns:1fr 34px; padding-bottom:28px; }
-  .swiss-hero-label { height:46px; }
+  .swiss-hero-grid { min-height:calc(100svh - 64px); grid-template-columns:minmax(0,1fr) 28px; padding-bottom:28px; }
+  .swiss-hero-grid > * { min-width:0; }
+  .swiss-hero-label { height:46px; min-width:0; max-width:100%; }
   .swiss-hero-label span:last-child { display:none; }
   .swiss-hero-content { grid-column:1; align-self:end; }
   .swiss-hero-content h1 { font-size:clamp(49px,15vw,74px); line-height:.86; margin-bottom:18px; }
@@ -230,6 +240,9 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
   .swiss-ba-empty { grid-template-columns:1fr; }
   .swiss-ba-frame { height:360px; }
   .swiss-ba-copy { max-width:360px; }
+  .swiss-process-grid { grid-template-columns:1fr; gap:28px; }
+  .swiss-process-media { height:clamp(260px,72vw,380px); }
+  .swiss-process-grid .swiss-ba-copy { max-width:420px; }
 
   .swiss-catalog-grid { grid-template-columns:1fr; }
   .swiss-catalog-copy h2 { font-size:48px; }

@@ -4,6 +4,7 @@
 @media (hover: none), (prefers-reduced-motion: reduce) { .hero-laser-canvas { display: none; } }
 .brand-image { padding: 0; border: 0; background: transparent; overflow: visible; }
 .brand-image img { width: 132px; height: 36px; object-fit: contain; object-position: left center; border-radius: 0; box-shadow: none; }
+body:not(:has(.swiss-home)) .brand-image img { filter: brightness(0) invert(1); }
 .brand-image::after { display: none; }
 .site-footer .brand-image img { width: 154px; height: 42px; }
 @media (max-width: 559px) { .brand-image img { width: 112px; height: 31px; } }

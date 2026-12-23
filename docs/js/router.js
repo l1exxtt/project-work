@@ -28,11 +28,12 @@ export function initRouter() {
     if (href.startsWith('#')) {
       if (href.startsWith('#/')) return;
       event.preventDefault();
-      if (location.hash !== '#/') location.hash = '#/';
-      requestAnimationFrame(() => {
-        const el = document.getElementById(href.slice(1));
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      const id = href.slice(1).split('?')[0];
+      if (currentLocation().pathname !== '/') {
+        location.hash = '#/?anchor=' + encodeURIComponent(id);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     if (href.startsWith('/')) {
