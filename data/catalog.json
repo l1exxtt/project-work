@@ -63,7 +63,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-vesta.jpg",
+            "src": "assets/cars/lada-vesta.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Lada_Vesta_sedan_white_front.jpg",
             "sourceLabel": "Wikipedia: Lada Vesta",
             "author": "Throwawayacc222",
@@ -97,7 +97,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-granta.jpg",
+            "src": "assets/cars/lada-granta.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Lada_Granta_(2018_facelift)_in_Tomsk_01_(cropped).jpg",
             "sourceLabel": "Wikipedia: Lada Granta",
             "author": "Ilya Plekhanov",
@@ -131,7 +131,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-priora.jpg",
+            "src": "assets/cars/lada-priora.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Lada_Priora_2018.jpg",
             "sourceLabel": "Wikipedia: Lada Priora",
             "author": "Rifter0666",
@@ -157,7 +157,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-samara.jpg",
+            "src": "assets/cars/lada-samara.webp",
             "source": "https://www.flickr.com/photos/65517846@N03/6689734571",
             "sourceLabel": "Openverse · flickr",
             "author": "photobeppus",
@@ -191,7 +191,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-2110.jpg",
+            "src": "assets/cars/lada-2110.webp",
             "source": "https://www.flickr.com/photos/74862889@N06/8440445463",
             "sourceLabel": "Openverse · flickr",
             "author": "Petr Magera",
@@ -225,7 +225,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-kalina.jpg",
+            "src": "assets/cars/lada-kalina.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Lada_Kalina_II_(VAZ-2194)_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Autos.ua",
@@ -259,7 +259,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-largus.jpg",
+            "src": "assets/cars/lada-largus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Lada_Largus_white_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Throwawayacc222",
@@ -285,7 +285,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-xray.jpg",
+            "src": "assets/cars/lada-xray.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Lada_XRAY_GAB110_(XTA)_red_front.jpg",
             "sourceLabel": "Wikipedia: Lada Xray",
             "author": "Throwawayacc222",
@@ -319,7 +319,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-niva-legend.jpg",
+            "src": "assets/cars/lada-niva-legend.webp",
             "source": "https://commons.wikimedia.org/wiki/File:1987_Lada_Niva_1600.jpg",
             "sourceLabel": "Wikipedia: Lada Niva",
             "author": "TTTNIS",
@@ -353,7 +353,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-niva-travel.jpg",
+            "src": "assets/cars/lada-niva-travel.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2025_Lada_Niva_Travel_black_front.jpg",
             "sourceLabel": "Wikipedia: Lada Niva Travel",
             "author": "Throwawayacc222",
@@ -379,7 +379,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lada-aura.jpg",
+            "src": "assets/cars/lada-aura.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Lada_Aura_black_front.jpg",
             "sourceLabel": "Wikipedia: Lada Aura",
             "author": "gleb",
@@ -445,7 +445,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-camry.jpg",
+            "src": "assets/cars/toyota-camry.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg",
             "sourceLabel": "Wikipedia: Toyota Camry",
             "author": "EurovisionNim",
@@ -495,7 +495,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-corolla.jpg",
+            "src": "assets/cars/toyota-corolla.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg",
             "sourceLabel": "Wikipedia: Toyota Corolla",
             "author": "Alexander Migl",
@@ -537,7 +537,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-land-cruiser.png",
+            "src": "assets/cars/toyota-land-cruiser.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Land_Cruiser_300_3.4_ZX_(Colombia)_front_view_04.png",
             "sourceLabel": "Wikipedia: Toyota Land Cruiser",
             "author": "Autosdeprimera",
@@ -579,7 +579,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-land-cruiser-prado.jpg",
+            "src": "assets/cars/toyota-land-cruiser-prado.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Land_Cruiser_250_VX_in_Platinum_White_Pearl_Mica,_front_left.jpg",
             "sourceLabel": "Wikipedia: Toyota Land Cruiser Prado",
             "author": "Mr.choppers",
@@ -621,7 +621,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-rav4.jpg",
+            "src": "assets/cars/toyota-rav4.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg",
             "sourceLabel": "Wikipedia: Toyota RAV4",
             "author": "Mr.choppers",
@@ -663,7 +663,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-highlander.jpg",
+            "src": "assets/cars/toyota-highlander.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Toyota_Highlander_Hybrid_(XU70)_1X7A6356.jpg",
             "sourceLabel": "Wikipedia: Toyota Highlander",
             "author": "Alexander Migl",
@@ -705,7 +705,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-alphard.jpg",
+            "src": "assets/cars/toyota-alphard.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018-2023_Toyota_Alphard_X.jpg",
             "sourceLabel": "Wikipedia: Toyota Alphard",
             "author": "TTTNIS",
@@ -739,7 +739,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-hilux.jpg",
+            "src": "assets/cars/toyota-hilux.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
             "sourceLabel": "Wikipedia: Toyota Hilux",
             "author": "Vauxford",
@@ -773,7 +773,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-c-hr.jpg",
+            "src": "assets/cars/toyota-c-hr.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Toyota_C-HR_Hybrid_(AX20)_DSC_7239.jpg",
             "sourceLabel": "Wikipedia: Toyota C-HR",
             "author": "Alexander Migl",
@@ -807,7 +807,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/toyota-supra.png",
+            "src": "assets/cars/toyota-supra.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Toyota_GR_Supra_(United_States).png",
             "sourceLabel": "Wikipedia: Toyota Supra",
             "author": "Gold Pony",
@@ -849,7 +849,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-rio.jpg",
+            "src": "assets/cars/kia-rio.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Kia_Rio_3_MHEV_facelift_1.0.jpg",
             "sourceLabel": "Wikipedia: Kia Rio",
             "author": "Vauxford",
@@ -891,7 +891,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-sportage.jpg",
+            "src": "assets/cars/kia-sportage.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg",
             "sourceLabel": "Wikipedia: Kia Sportage",
             "author": "LuvsMG481",
@@ -933,7 +933,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-ceed.jpg",
+            "src": "assets/cars/kia-ceed.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Kia_Ceed_First_Edition_1.4_Front.jpg",
             "sourceLabel": "Wikipedia: Kia Ceed",
             "author": "Vauxford",
@@ -975,7 +975,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-cerato.jpg",
+            "src": "assets/cars/kia-cerato.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Cerato_S_hatchback_front.jpg",
             "sourceLabel": "Wikipedia: Kia Cerato",
             "author": "LuvsMG481",
@@ -1017,7 +1017,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-k5.jpg",
+            "src": "assets/cars/kia-k5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg",
             "sourceLabel": "Wikipedia: Kia K5",
             "author": "Elise240SX",
@@ -1059,7 +1059,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-sorento.jpg",
+            "src": "assets/cars/kia-sorento.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Kia_Sorento_X-Line_SX_Prestige_(facelift),_front_12.20.24.jpg",
             "sourceLabel": "Wikipedia: Kia Sorento",
             "author": "Kevauto",
@@ -1101,7 +1101,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-soul.jpg",
+            "src": "assets/cars/kia-soul.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Kia_Soul_GT-Line_(facelift),_front_12.11.22.jpg",
             "sourceLabel": "Wikipedia: Kia Soul",
             "author": "Kevauto",
@@ -1135,7 +1135,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-carnival.jpg",
+            "src": "assets/cars/kia-carnival.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2025_Kia_Carnival_Hybrid_EX,_front_right,_10-12-2025.jpg",
             "sourceLabel": "Wikipedia: Kia Carnival",
             "author": "MercurySable99",
@@ -1161,7 +1161,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/kia-seltos.jpg",
+            "src": "assets/cars/kia-seltos.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_SP2_PE_Snow_White_Pearl_(17)_(cropped).jpg",
             "sourceLabel": "Wikipedia: Kia Seltos",
             "author": "Damian B Oh",
@@ -1203,7 +1203,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-solaris.jpg",
+            "src": "assets/cars/hyundai-solaris.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Accent_1.6L,_front_10.8.19.jpg",
             "sourceLabel": "Wikipedia: Hyundai Accent",
             "author": "Kevauto",
@@ -1237,7 +1237,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-creta.png",
+            "src": "assets/cars/hyundai-creta.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",
             "sourceLabel": "Wikipedia: Hyundai Creta",
             "author": "CARS WORLD Kannada",
@@ -1279,7 +1279,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-tucson.jpg",
+            "src": "assets/cars/hyundai-tucson.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_%E2%80%93_f_05072025.jpg",
             "sourceLabel": "Wikipedia: Hyundai Tucson",
             "author": "© M 93",
@@ -1321,7 +1321,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-santa-fe.jpg",
+            "src": "assets/cars/hyundai-santa-fe.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg",
             "sourceLabel": "Wikipedia: Hyundai Santa Fe",
             "author": "Elise240SX",
@@ -1363,7 +1363,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-sonata.jpg",
+            "src": "assets/cars/hyundai-sonata.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL,_front_right.jpg",
             "sourceLabel": "Wikipedia: Hyundai Sonata",
             "author": "MercurySable99",
@@ -1405,7 +1405,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-elantra.jpg",
+            "src": "assets/cars/hyundai-elantra.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg",
             "sourceLabel": "Wikipedia: Hyundai Elantra",
             "author": "Cutlass",
@@ -1439,7 +1439,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-i30.jpg",
+            "src": "assets/cars/hyundai-i30.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Hyundai_i30_SE_Nav_T-GDi_1.3_Front.jpg",
             "sourceLabel": "Wikipedia: Hyundai i30",
             "author": "Vauxford",
@@ -1473,7 +1473,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-palisade.jpg",
+            "src": "assets/cars/hyundai-palisade.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Palisade_2.5T_Calligraphy_LX3_Creamy_White_Pearl_(46)_(cropped).jpg",
             "sourceLabel": "Wikipedia: Hyundai Palisade",
             "author": "Damian B Oh",
@@ -1499,7 +1499,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hyundai-staria.jpg",
+            "src": "assets/cars/hyundai-staria.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_1X7A0321.jpg",
             "sourceLabel": "Wikipedia: Hyundai Staria",
             "author": "Alexander Migl",
@@ -1565,7 +1565,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-accord.jpg",
+            "src": "assets/cars/honda-accord.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_LX,_front_left,_07-13-2023.jpg",
             "sourceLabel": "Wikipedia: Honda Accord",
             "author": "MercurySable99",
@@ -1623,7 +1623,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-civic.jpg",
+            "src": "assets/cars/honda-civic.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Honda_Civic_e-HEV_Sport_(XI)_%E2%80%93_f_30062024.jpg",
             "sourceLabel": "Wikipedia: Honda Civic",
             "author": "© M 93",
@@ -1681,7 +1681,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-cr-v.jpg",
+            "src": "assets/cars/honda-cr-v.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_e-HEV_Elegance_AWD_(VI)_%E2%80%93_f_14072024.jpg",
             "sourceLabel": "Wikipedia: Honda CR-V",
             "author": "© M 93",
@@ -1723,7 +1723,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-pilot.jpg",
+            "src": "assets/cars/honda-pilot.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2025_Honda_Pilot.jpg",
             "sourceLabel": "Wikipedia: Honda Pilot",
             "author": "SIGSauerP365XL",
@@ -1765,7 +1765,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-fit.jpg",
+            "src": "assets/cars/honda-fit.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Honda_Jazz_Hybrid_Executive_(IV)_%E2%80%93_f_18102020.jpg",
             "sourceLabel": "Wikipedia: Honda Fit",
             "author": "© M 93",
@@ -1799,7 +1799,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-hr-v.jpg",
+            "src": "assets/cars/honda-hr-v.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Honda_HR-V_Advance_i-MMD_CVT_1.5.jpg",
             "sourceLabel": "Wikipedia: Honda HR-V",
             "author": "Vauxford",
@@ -1841,7 +1841,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/honda-odyssey.jpg",
+            "src": "assets/cars/honda-odyssey.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Honda_Odyssey_Touring_3.5L,_front_8.18.19.jpg",
             "sourceLabel": "Wikipedia: Honda Odyssey (North America)",
             "author": "Kevauto",
@@ -1899,7 +1899,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-3-series.jpg",
+            "src": "assets/cars/bmw-3-series.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_G20_(2022)_IMG_7316_(2).jpg",
             "sourceLabel": "Wikipedia: BMW 3 Series",
             "author": "Alexander-93",
@@ -1957,7 +1957,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-5-series.jpg",
+            "src": "assets/cars/bmw-5-series.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_G60_520i_1X7A2443.jpg",
             "sourceLabel": "Wikipedia: BMW 5 Series",
             "author": "Alexander-93",
@@ -2015,7 +2015,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-7-series.jpg",
+            "src": "assets/cars/bmw-7-series.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_730d_(G11,_Facelift)_%E2%80%93_f_16012021.jpg",
             "sourceLabel": "Wikipedia: BMW 7 Series",
             "author": "© M 93",
@@ -2057,7 +2057,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-x1.jpg",
+            "src": "assets/cars/bmw-x1.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_U11_1X7A6826.jpg",
             "sourceLabel": "Wikipedia: BMW X1",
             "author": "Alexander-93",
@@ -2099,7 +2099,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-x3.jpg",
+            "src": "assets/cars/bmw-x3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_G45_20_IMG_3794.jpg",
             "sourceLabel": "Wikipedia: BMW X3",
             "author": "Alexander-93",
@@ -2149,7 +2149,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-x5.jpg",
+            "src": "assets/cars/bmw-x5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
             "sourceLabel": "Wikipedia: BMW X5",
             "author": "Vauxford",
@@ -2191,7 +2191,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-x6.jpg",
+            "src": "assets/cars/bmw-x6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_G06_IMG_3142.jpg",
             "sourceLabel": "Wikipedia: BMW X6",
             "author": "Alexander Migl",
@@ -2225,7 +2225,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/bmw-x7.jpg",
+            "src": "assets/cars/bmw-x7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BMW_G07_1X7A1696.jpg",
             "sourceLabel": "Wikipedia: BMW X7",
             "author": "Alexander-93",
@@ -2267,7 +2267,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-a-class.jpg",
+            "src": "assets/cars/mercedes-benz-a-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_A200_AMG_Line_Premium_Automatic_1.3_Front.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz A-Class",
             "author": "Vauxford",
@@ -2317,7 +2317,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-c-class.jpg",
+            "src": "assets/cars/mercedes-benz-c-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W206_IMG_6380.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz C-Class",
             "author": "Alexander Migl",
@@ -2375,7 +2375,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-e-class.jpg",
+            "src": "assets/cars/mercedes-benz-e-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_1X7A1841.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz E-Class",
             "author": "Alexander-93",
@@ -2425,7 +2425,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-s-class.jpg",
+            "src": "assets/cars/mercedes-benz-s-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2026_Mercedes-Benz_V223_IMG_7632.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz S-Class",
             "author": "Alexander Migl",
@@ -2467,7 +2467,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-gle.jpg",
+            "src": "assets/cars/mercedes-benz-gle.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_350_d_4MATIC_AMG_Line_(V_167)_%E2%80%93_f_18042021.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz GLE",
             "author": "© M 93",
@@ -2501,7 +2501,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-glc.jpg",
+            "src": "assets/cars/mercedes-benz-glc.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X254_1X7A6343.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz GLC",
             "author": "Alexander Migl",
@@ -2535,7 +2535,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-gls.jpg",
+            "src": "assets/cars/mercedes-benz-gls.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X167_IMG_5259.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz GLS",
             "author": "Alexander Migl",
@@ -2569,7 +2569,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-g-class.jpg",
+            "src": "assets/cars/mercedes-benz-g-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz G-Class",
             "author": "Julian Herzog ( Website )",
@@ -2595,7 +2595,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mercedes-benz-v-class.jpg",
+            "src": "assets/cars/mercedes-benz-v-class.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V_250_d_Exclusive_AMG_Line_Lang_(V_447)_%E2%80%93_Frontansicht,_29._Juni_2016,_D%C3%BCsseldorf.jpg",
             "sourceLabel": "Wikipedia: Mercedes-Benz Vito",
             "author": "© M 93",
@@ -2645,7 +2645,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-a3.jpg",
+            "src": "assets/cars/audi-a3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Audi_A3_8Y_Sedan_IMG_5936.jpg",
             "sourceLabel": "Wikipedia: Audi A3",
             "author": "Alexander Migl",
@@ -2695,7 +2695,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-a4.jpg",
+            "src": "assets/cars/audi-a4.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_B9_sedans_(FL)_1X7A2441.jpg",
             "sourceLabel": "Wikipedia: Audi A4",
             "author": "Alexander-93",
@@ -2745,7 +2745,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-a6.jpg",
+            "src": "assets/cars/audi-a6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
             "sourceLabel": "Wikipedia: Audi A6",
             "author": "Alexander-93",
@@ -2795,7 +2795,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-a8.jpg",
+            "src": "assets/cars/audi-a8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_A8_50_TDi_Quattro_Automatic_3.0.jpg",
             "sourceLabel": "Wikipedia: Audi A8",
             "author": "Vauxford",
@@ -2829,7 +2829,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-q5.jpg",
+            "src": "assets/cars/audi-q5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Audi_Q5_2.0_TDI_quattro_S_line_(GU)_%E2%80%93_f_13102025.jpg",
             "sourceLabel": "Wikipedia: Audi Q5",
             "author": "© M 93",
@@ -2863,7 +2863,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-q7.jpg",
+            "src": "assets/cars/audi-q7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_(cropped).jpg",
             "sourceLabel": "Wikipedia: Audi Q7",
             "author": "Ethan Llamas",
@@ -2897,7 +2897,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-q8.jpg",
+            "src": "assets/cars/audi-q8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q8_S_Line_50_TDi_Quattro_3.0_Front.jpg",
             "sourceLabel": "Wikipedia: Audi Q8",
             "author": "Vauxford",
@@ -2939,7 +2939,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/audi-tt.jpg",
+            "src": "assets/cars/audi-tt.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Audi_TT_Sport_40_TFSi_S-A_2.0_Front.jpg",
             "sourceLabel": "Wikipedia: Audi TT",
             "author": "Vauxford",
@@ -2997,7 +2997,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-rx.jpg",
+            "src": "assets/cars/lexus-rx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Lexus_RX_500h_F_SPORT%2B_(V)_%E2%80%93_f_14072024.jpg",
             "sourceLabel": "Wikipedia: Lexus RX",
             "author": "© M 93",
@@ -3039,7 +3039,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-lx.jpg",
+            "src": "assets/cars/lexus-lx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Lexus_LX_570_(facelift),_front_3.24.23.jpg",
             "sourceLabel": "Wikipedia: Lexus LX",
             "author": "Kevauto",
@@ -3089,7 +3089,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-es.jpg",
+            "src": "assets/cars/lexus-es.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Lexus_ES_350_(GSZ10)_IMG_4332.jpg",
             "sourceLabel": "Wikipedia: Lexus ES",
             "author": "Alexander Migl",
@@ -3123,7 +3123,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-nx.jpg",
+            "src": "assets/cars/lexus-nx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Lexus_NX_450h,_front_4.5.23.jpg",
             "sourceLabel": "Wikipedia: Lexus NX",
             "author": "Kevauto",
@@ -3165,7 +3165,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-gx.jpg",
+            "src": "assets/cars/lexus-gx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Lexus_GX_550_Luxury%2B,_front_12.8.24.jpg",
             "sourceLabel": "Wikipedia: Lexus GX",
             "author": "Kevauto",
@@ -3199,7 +3199,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-is.jpg",
+            "src": "assets/cars/lexus-is.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Lexus_IS300_F-Sport,_Front_Left,_10-10-2021.jpg",
             "sourceLabel": "Wikipedia: Lexus IS",
             "author": "Elise240SX",
@@ -3233,7 +3233,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lexus-ls.jpg",
+            "src": "assets/cars/lexus-ls.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Lexus_LS_500_AWD_beige,_front_Hagerty_6.1.19.jpg",
             "sourceLabel": "Wikipedia: Lexus LS",
             "author": "Kevauto",
@@ -3283,7 +3283,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-polo.jpg",
+            "src": "assets/cars/volkswagen-polo.webp",
             "source": "https://commons.wikimedia.org/wiki/File:VW_Polo_beats_(VI)_%E2%80%93_f_03032019.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Polo",
             "author": "© M 93",
@@ -3333,7 +3333,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-golf.jpg",
+            "src": "assets/cars/volkswagen-golf.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Front.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Golf",
             "author": "Vauxford",
@@ -3383,7 +3383,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-passat.jpg",
+            "src": "assets/cars/volkswagen-passat.webp",
             "source": "https://commons.wikimedia.org/wiki/File:VW_Passat_Variant_Elegance_(B9)_%E2%80%93_f_18052025.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Passat",
             "author": "© M 93",
@@ -3425,7 +3425,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-tiguan.jpg",
+            "src": "assets/cars/volkswagen-tiguan.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Tiguan_III_IMG_8823_(cropped).jpg",
             "sourceLabel": "Wikipedia: Volkswagen Tiguan",
             "author": "Alexander-93",
@@ -3467,7 +3467,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-touareg.jpg",
+            "src": "assets/cars/volkswagen-touareg.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Touareg_(2023)_IMG_2080.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Touareg",
             "author": "Alexander-93",
@@ -3501,7 +3501,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-teramont.jpg",
+            "src": "assets/cars/volkswagen-teramont.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Volkswagen_Atlas_IMG_2146.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Atlas",
             "author": "Alexander-93",
@@ -3535,7 +3535,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-jetta.jpg",
+            "src": "assets/cars/volkswagen-jetta.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2025_Volkswagen_Jetta_SEL,_front_3.28.25.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Jetta",
             "author": "Kevauto",
@@ -3577,7 +3577,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-multivan.jpg",
+            "src": "assets/cars/volkswagen-multivan.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Transporter_BlueMotion.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Transporter",
             "author": "Vauxford",
@@ -3611,7 +3611,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volkswagen-arteon.jpg",
+            "src": "assets/cars/volkswagen-arteon.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Arteon_2.0.jpg",
             "sourceLabel": "Wikipedia: Volkswagen Arteon",
             "author": "Vauxford",
@@ -3661,7 +3661,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-qashqai.jpg",
+            "src": "assets/cars/nissan-qashqai.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Qashqai_e-Power_IMG_2187.jpg",
             "sourceLabel": "Wikipedia: Nissan Qashqai",
             "author": "Alexander-93",
@@ -3703,7 +3703,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-x-trail.jpg",
+            "src": "assets/cars/nissan-x-trail.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Nissan_X-Trail_Ti_front.jpg",
             "sourceLabel": "Wikipedia: Nissan X-Trail",
             "author": "LuvsMG481",
@@ -3737,7 +3737,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-almera.jpg",
+            "src": "assets/cars/nissan-almera.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Nissan_Almera_N18_1.0_VL_Turbo_Gun_Metallic.jpg",
             "sourceLabel": "Wikipedia: Nissan Almera",
             "author": "Ethan Llamas",
@@ -3779,7 +3779,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-teana.jpg",
+            "src": "assets/cars/nissan-teana.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2008_Nissan_Teana_01.JPG",
             "sourceLabel": "Wikipedia: Nissan Teana",
             "author": "Hatsukari715",
@@ -3821,7 +3821,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-murano.jpg",
+            "src": "assets/cars/nissan-murano.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Murano_SL_(facelift),_front_11.29.24.jpg",
             "sourceLabel": "Wikipedia: Nissan Murano",
             "author": "Kevauto",
@@ -3855,7 +3855,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-patrol.jpg",
+            "src": "assets/cars/nissan-patrol.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2016_Nissan_Patrol_(Y62)_Ti-L_wagon_(2018-09-17)_01.jpg",
             "sourceLabel": "Wikipedia: Nissan Patrol",
             "author": "EurovisionNim",
@@ -3897,7 +3897,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-note.jpg",
+            "src": "assets/cars/nissan-note.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020-2024_Nissan_Note_S.jpg",
             "sourceLabel": "Wikipedia: Nissan Note",
             "author": "TTTNIS",
@@ -3923,7 +3923,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/nissan-gt-r.jpg",
+            "src": "assets/cars/nissan-gt-r.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2009-2010_Nissan_GT-R_(R35)_coupe_01.jpg",
             "sourceLabel": "Wikipedia: Nissan GT-R",
             "author": "OSX",
@@ -3973,7 +3973,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-logan.jpg",
+            "src": "assets/cars/renault-logan.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Dacia_Logan_2023_Front_2_(cropped).jpg",
             "sourceLabel": "Wikipedia: Dacia Logan",
             "author": "Mihnea Lazăr",
@@ -4015,7 +4015,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-duster.jpg",
+            "src": "assets/cars/renault-duster.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Dacia_Duster_TCe_130_Extreme_(III)_%E2%80%93_f_13102024.jpg",
             "sourceLabel": "Wikipedia: Dacia Duster",
             "author": "© M 93",
@@ -4057,7 +4057,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-sandero.jpg",
+            "src": "assets/cars/renault-sandero.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Dacia_Sandero_III_DSC_6012.jpg",
             "sourceLabel": "Wikipedia: Dacia Sandero",
             "author": "Alexander-93",
@@ -4091,7 +4091,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-kaptur.jpg",
+            "src": "assets/cars/renault-kaptur.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Renault_Captur_II_Automesse_Ludwigsburg_2024_IMG_1506.jpg",
             "sourceLabel": "Wikipedia: Renault Captur",
             "author": "Alexander-93",
@@ -4117,7 +4117,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-arkana.jpg",
+            "src": "assets/cars/renault-arkana.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Renault_Arkana_(CMF-B)_Facelift_IMG_9961.jpg",
             "sourceLabel": "Wikipedia: Renault Arkana",
             "author": "Alexander-93",
@@ -4159,7 +4159,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-megane.jpg",
+            "src": "assets/cars/renault-megane.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Renault_Megane_Dynamique_S_NAV_DC_1.5_Front.jpg",
             "sourceLabel": "Wikipedia: Renault Mégane",
             "author": "Vauxford",
@@ -4193,7 +4193,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/renault-koleos.jpg",
+            "src": "assets/cars/renault-koleos.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Renault_Koleos_Initiale_Paris_DCi_4X4_2.0_Front.jpg",
             "sourceLabel": "Wikipedia: Renault Koleos",
             "author": "Vauxford",
@@ -4243,7 +4243,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-outlander.png",
+            "src": "assets/cars/mitsubishi-outlander.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Mitsubishi_Outlander_SE_Launch_Edition_(United_States)_front_view_04.png",
             "sourceLabel": "Wikipedia: Mitsubishi Outlander",
             "author": "Gold Pony",
@@ -4277,7 +4277,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-lancer.jpg",
+            "src": "assets/cars/mitsubishi-lancer.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2012_Mitsubishi_Lancer_SE_sedan_--_02-04-2012_2.jpg",
             "sourceLabel": "Wikipedia: Mitsubishi Lancer",
             "author": "IFCAR",
@@ -4311,7 +4311,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-galant.jpg",
+            "src": "assets/cars/mitsubishi-galant.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2009_Mitsubishi_Galant.jpg",
             "sourceLabel": "Wikipedia: Mitsubishi Galant",
             "author": "IFCAR",
@@ -4345,7 +4345,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-pajero.jpg",
+            "src": "assets/cars/mitsubishi-pajero.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_V98_Pajero_Long_Body_Super_Exceed_3200_DI-D.JPG",
             "sourceLabel": "Wikipedia: Mitsubishi Pajero",
             "author": "DY5W-sport",
@@ -4379,7 +4379,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-pajero-sport.jpg",
+            "src": "assets/cars/mitsubishi-pajero-sport.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Pajero_Sport_(3rd_generation)_1X7A0409.jpg",
             "sourceLabel": "Wikipedia: Mitsubishi Pajero Sport",
             "author": "Alexander Migl",
@@ -4413,7 +4413,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-asx.jpg",
+            "src": "assets/cars/mitsubishi-asx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_ASX_(2019)_IMG_6615.jpg",
             "sourceLabel": "Wikipedia: Mitsubishi ASX",
             "author": "Alexander Migl",
@@ -4447,7 +4447,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mitsubishi-eclipse-cross.jpg",
+            "src": "assets/cars/mitsubishi-eclipse-cross.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Mitsubishi_Eclipse_Cross_SEL_Touring,_front_left.jpg",
             "sourceLabel": "Wikipedia: Mitsubishi Eclipse Cross",
             "author": "MercurySable99",
@@ -4481,7 +4481,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-l6.jpg",
+            "src": "assets/cars/lixiang-l6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_L6_II_001.jpg",
             "sourceLabel": "Wikipedia: Li L6",
             "author": "JustAnotherCarDesigner",
@@ -4507,7 +4507,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-l7.jpg",
+            "src": "assets/cars/lixiang-l7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_L7_008.jpg",
             "sourceLabel": "Wikipedia: Li L7",
             "author": "Quzhouliulian",
@@ -4533,7 +4533,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-l8.jpg",
+            "src": "assets/cars/lixiang-l8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_L8_010.jpg",
             "sourceLabel": "Wikipedia: Li L8",
             "author": "JustAnotherCarDesigner",
@@ -4559,7 +4559,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-l9.jpg",
+            "src": "assets/cars/lixiang-l9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_L9_IMG001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Zotyefan",
@@ -4585,7 +4585,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-mega.jpg",
+            "src": "assets/cars/lixiang-mega.webp",
             "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Li_Mega_%E6%B2%AAAE013E1_2024-11-21.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "S5A-0043",
@@ -4611,7 +4611,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/lixiang-one.jpg",
+            "src": "assets/cars/lixiang-one.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Li_Auto_R%26D_Headquarters,_Block_C_(20240528134609).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "N509FZ",
@@ -4653,7 +4653,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-gs8.jpg",
+            "src": "assets/cars/gac-gs8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_GAC_Trumpchi_GS8.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -4687,7 +4687,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-gs5.jpg",
+            "src": "assets/cars/gac-gs5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_GAC_Trumpchi_GS5_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User3204",
@@ -4721,7 +4721,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-gs4.jpg",
+            "src": "assets/cars/gac-gs4.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Trumpchi_GS4_II_009_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Jengtingchen",
@@ -4755,7 +4755,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-gs3.jpg",
+            "src": "assets/cars/gac-gs3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Trumpchi_GS3_II_IMG03.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Quzhouliulian",
@@ -4789,7 +4789,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-m8.jpg",
+            "src": "assets/cars/gac-m8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_GAC_Trumpchi_M8_hybrid_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -4815,7 +4815,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gac-empow.jpg",
+            "src": "assets/cars/gac-empow.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_GAC_Trumpchi_Empow_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -4857,7 +4857,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-cs75-plus.jpg",
+            "src": "assets/cars/changan-cs75-plus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_005.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -4891,7 +4891,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-cs55-plus.jpg",
+            "src": "assets/cars/changan-cs55-plus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_CS55_Plus_II_009.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "SAIC GM sucks",
@@ -4925,7 +4925,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-cs35-plus.jpg",
+            "src": "assets/cars/changan-cs35-plus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_CS35_Plus_facelift_003.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -4951,7 +4951,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-uni-t.jpg",
+            "src": "assets/cars/changan-uni-t.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Chang%27an_UNI-T,_front_8.17.23.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -4977,7 +4977,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-uni-k.jpg",
+            "src": "assets/cars/changan-uni-k.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_UNI-K_001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Jengtingchen",
@@ -5003,7 +5003,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-uni-v.jpg",
+            "src": "assets/cars/changan-uni-v.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_UNI-V_IMG01.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Hangzhou car freak",
@@ -5037,7 +5037,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-eado.jpg",
+            "src": "assets/cars/changan-eado.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_Eado_IV_001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5063,7 +5063,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/changan-lamore.jpg",
+            "src": "assets/cars/changan-lamore.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Changan_Yida_006.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5113,7 +5113,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-h6.jpg",
+            "src": "assets/cars/haval-h6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Haval_H6_III_IMG001_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Zotyefan",
@@ -5147,7 +5147,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-jolion.jpg",
+            "src": "assets/cars/haval-jolion.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Great_Wall_Haval_Jolion_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5173,7 +5173,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-dargo.jpg",
+            "src": "assets/cars/haval-dargo.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Great_Wall_Haval_Big_Dog_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5207,7 +5207,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-f7.jpg",
+            "src": "assets/cars/haval-f7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Haval_F7_IMG001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Zotyefan",
@@ -5241,7 +5241,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-f7x.jpg",
+            "src": "assets/cars/haval-f7x.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Haval_F7_IMG001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Zotyefan",
@@ -5275,7 +5275,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-h9.jpg",
+            "src": "assets/cars/haval-h9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Haval_H9_(facelift).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5309,7 +5309,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/haval-m6.jpg",
+            "src": "assets/cars/haval-m6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Haval_M6_Plus_006.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "SAIC GM sucks",
@@ -5351,7 +5351,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-tiggo-7-pro.jpg",
+            "src": "assets/cars/chery-tiggo-7-pro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_8_Plus_018_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5385,7 +5385,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-tiggo-8-pro.jpg",
+            "src": "assets/cars/chery-tiggo-8-pro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_8_Plus_018_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5419,7 +5419,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-tiggo-4-pro.jpg",
+            "src": "assets/cars/chery-tiggo-4-pro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Chery_Tiggo_5x,_front_8.6.18.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -5445,7 +5445,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-tiggo-9.jpg",
+            "src": "assets/cars/chery-tiggo-9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chery_Tiggo_9_01.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Make Chiffon great again",
@@ -5471,7 +5471,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-arrizo-8.jpg",
+            "src": "assets/cars/chery-arrizo-8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_8_004_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5505,7 +5505,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chery-arrizo-5.jpg",
+            "src": "assets/cars/chery-arrizo-5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Chery_Arrizo_5.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User3204",
@@ -5547,7 +5547,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-coolray.jpg",
+            "src": "assets/cars/geely-coolray.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Geely_Binyue.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5589,7 +5589,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-atlas.jpg",
+            "src": "assets/cars/geely-atlas.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Geely_Boyue_L_(2),_front_8.3.23.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -5615,7 +5615,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-monjaro.jpg",
+            "src": "assets/cars/geely-monjaro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Geely_Xingyue_L_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5641,7 +5641,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-tugella.jpg",
+            "src": "assets/cars/geely-tugella.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Geely_Xingyue_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5667,7 +5667,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-okavango.jpg",
+            "src": "assets/cars/geely-okavango.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Geely_Haoyue_L.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5709,7 +5709,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-emgrand.jpg",
+            "src": "assets/cars/geely-emgrand.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Geely_Emgrand_(2nd_gen)_Aug_2025_01_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Retired electrician",
@@ -5735,7 +5735,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/geely-preface.jpg",
+            "src": "assets/cars/geely-preface.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Geely_Preface_2.0T_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5777,7 +5777,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/exeed-txl.jpg",
+            "src": "assets/cars/exeed-txl.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Exeed_TXL_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -5803,7 +5803,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/exeed-vx.jpg",
+            "src": "assets/cars/exeed-vx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Exeed_VX_IMG002.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Anonymousfox36",
@@ -5829,7 +5829,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/exeed-lx.jpg",
+            "src": "assets/cars/exeed-lx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Exeed_LX_IMG004.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Anonymousfox36",
@@ -5855,7 +5855,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/exeed-rx.jpg",
+            "src": "assets/cars/exeed-rx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Exeed_Yaoguang_C-DM_003_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -5913,7 +5913,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mazda-mazda3.jpg",
+            "src": "assets/cars/mazda-mazda3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mazda3_SKYACTIV-G.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "TTTNIS",
@@ -5955,7 +5955,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mazda-mazda6.jpg",
+            "src": "assets/cars/mazda-mazda6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Mazda6_Sport_NAV%2B_Diesel_2.2_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -5989,7 +5989,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mazda-cx-5.jpg",
+            "src": "assets/cars/mazda-cx-5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic,_front_right.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Mr.choppers",
@@ -6023,7 +6023,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mazda-cx-9.jpg",
+            "src": "assets/cars/mazda-cx-9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mazda_CX-9_(TC)_1X7A0316.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -6049,7 +6049,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mazda-cx-30.jpg",
+            "src": "assets/cars/mazda-cx-30.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Mazda_CX-30_Touring,_2020_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "EurovisionNim",
@@ -6099,7 +6099,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/subaru-forester.jpg",
+            "src": "assets/cars/subaru-forester.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Subaru_Forester_(SL)_e-BOXER_DSC_8811.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -6149,7 +6149,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/subaru-outback.jpg",
+            "src": "assets/cars/subaru-outback.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2026_Subaru_Outback_Wilderness,_front_left,_05-24-2026.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "MercurySable99",
@@ -6191,7 +6191,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/subaru-impreza.jpg",
+            "src": "assets/cars/subaru-impreza.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Subaru_Impreza_Base,_front_right,_03-02-2024.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "MercurySable99",
@@ -6225,7 +6225,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/subaru-xv.jpg",
+            "src": "assets/cars/subaru-xv.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Subaru_Crosstrek_2.0ie_Active_(III)_%E2%80%93_f_31052025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -6267,7 +6267,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/subaru-legacy.jpg",
+            "src": "assets/cars/subaru-legacy.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Subaru_Legacy,_front_10.1.20.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -6309,7 +6309,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/suzuki-vitara.jpg",
+            "src": "assets/cars/suzuki-vitara.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Suzuki_Vitara_(LY)_S_Turbo_wagon_(2018-11-02)_01.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "EurovisionNim",
@@ -6351,7 +6351,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/suzuki-grand-vitara.jpg",
+            "src": "assets/cars/suzuki-grand-vitara.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Suzuki_Vitara_(LY)_S_Turbo_wagon_(2018-11-02)_01.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "EurovisionNim",
@@ -6393,7 +6393,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/suzuki-sx4.jpg",
+            "src": "assets/cars/suzuki-sx4.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Suzuki_SX4_(3rd_generation)_1X7A6968.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -6427,7 +6427,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/suzuki-jimny.jpg",
+            "src": "assets/cars/suzuki-jimny.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -6469,7 +6469,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/suzuki-swift.jpg",
+            "src": "assets/cars/suzuki-swift.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -6511,7 +6511,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/infiniti-fx-qx70.jpg",
+            "src": "assets/cars/infiniti-fx-qx70.webp",
             "source": "https://commons.wikimedia.org/wiki/File:INFINITI_FX50S.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "TTTNIS",
@@ -6545,7 +6545,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/infiniti-qx60.jpg",
+            "src": "assets/cars/infiniti-qx60.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Infiniti_QX60,_front_4.7.23.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -6579,7 +6579,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/infiniti-qx80.jpg",
+            "src": "assets/cars/infiniti-qx80.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX80_Limited_in_Moonstone_White,_front_left.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Mr.choppers",
@@ -6613,7 +6613,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/infiniti-q50.jpg",
+            "src": "assets/cars/infiniti-q50.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Infiniti_Q50_S_HYBRID_(V37)_%E2%80%93_Frontansicht,_14._Juni_2014,_D%C3%BCsseldorf.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "M 93",
@@ -6647,7 +6647,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/infiniti-qx50.jpg",
+            "src": "assets/cars/infiniti-qx50.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX50_AWD,_front_8.25.19.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -6681,7 +6681,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-lacetti.jpg",
+            "src": "assets/cars/chevrolet-lacetti.webp",
             "source": "https://commons.wikimedia.org/wiki/File:GM_Daewoo_Lacetti_5X_J200_Poly_Silver_(1).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Damian B Oh",
@@ -6715,7 +6715,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-cruze.jpg",
+            "src": "assets/cars/chevrolet-cruze.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Cruze_LT_in_Arctic_Blue_Metallic,_Front_Left.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Elise240SX",
@@ -6749,7 +6749,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-aveo.jpg",
+            "src": "assets/cars/chevrolet-aveo.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2012_Chevrolet_Aveo_LTZ_1.4_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -6783,7 +6783,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-captiva.jpg",
+            "src": "assets/cars/chevrolet-captiva.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Captiva_LTZ_2.2_D_4WD_(Facelift)_%E2%80%93_Frontansicht,_18._M%C3%A4rz_2012,_Wuppertal.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "M 93",
@@ -6825,7 +6825,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-tahoe.jpg",
+            "src": "assets/cars/chevrolet-tahoe.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -6859,7 +6859,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/chevrolet-camaro.jpg",
+            "src": "assets/cars/chevrolet-camaro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -6909,7 +6909,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/ford-focus.jpg",
+            "src": "assets/cars/ford-focus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Ford_Focus_ST-Line_X_1.0.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -6943,7 +6943,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/ford-mondeo.jpg",
+            "src": "assets/cars/ford-mondeo.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Ford_Mondeo_Turnier_2.0_EcoBlue_ST-Line_(V,_Facelift)_%E2%80%93_f_18042021.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -6985,7 +6985,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/ford-kuga.jpg",
+            "src": "assets/cars/ford-kuga.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Ford_Kuga_Titanium_First_Edition_EcoBlue_1.5.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -7027,7 +7027,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/ford-explorer.jpg",
+            "src": "assets/cars/ford-explorer.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Ford_Explorer_(sixth_generation)_IMG_6063.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7069,7 +7069,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/ford-mustang.jpg",
+            "src": "assets/cars/ford-mustang.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7119,7 +7119,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-octavia.jpg",
+            "src": "assets/cars/skoda-octavia.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_IV_liftback_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Mike-fiesta",
@@ -7153,7 +7153,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-rapid.jpg",
+            "src": "assets/cars/skoda-rapid.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2014_Skoda_Rapid_SE_Connect_TSi_1.2_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -7195,7 +7195,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-superb.jpg",
+            "src": "assets/cars/skoda-superb.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Skoda_Superb_L%26K_(IV)_%E2%80%93_f_12042026.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -7229,7 +7229,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-kodiaq.jpg",
+            "src": "assets/cars/skoda-kodiaq.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Kodiaq_II_IMG_9825.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -7263,7 +7263,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-karoq.jpg",
+            "src": "assets/cars/skoda-karoq.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Skoda_Karoq_%E2%80%93_f_18042025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -7305,7 +7305,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/skoda-fabia.jpg",
+            "src": "assets/cars/skoda-fabia.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Fabia_IV_1X7A7110_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -7355,7 +7355,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/opel-astra.jpg",
+            "src": "assets/cars/opel-astra.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Opel_Astra_1.2_Turbo_Ultimate_(L)_%E2%80%93_f_13122024.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -7389,7 +7389,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/opel-insignia.jpg",
+            "src": "assets/cars/opel-insignia.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Opel_Insignia_Sports_Tourer_1.5_DIT_Innovation_(B)_%E2%80%93_Frontansicht,_12._Mai_2017,_D%C3%BCsseldorf.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -7431,7 +7431,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/opel-corsa.jpg",
+            "src": "assets/cars/opel-corsa.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Opel_Corsa-e_at_IAA_2019_IMG_0738.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7465,7 +7465,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/opel-mokka.jpg",
+            "src": "assets/cars/opel-mokka.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Opel_Mokka-e_IMG_6111.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7515,7 +7515,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/peugeot-308.jpg",
+            "src": "assets/cars/peugeot-308.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_-_Peugeot_308_III_(C)_-_121.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "A.BourgeoisP",
@@ -7549,7 +7549,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/peugeot-408.jpg",
+            "src": "assets/cars/peugeot-408.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Peugeot_408_II_facelift_01_China_2019-04-03.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Navigator84",
@@ -7591,7 +7591,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/peugeot-3008.jpg",
+            "src": "assets/cars/peugeot-3008.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1360.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -7625,7 +7625,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/peugeot-5008.jpg",
+            "src": "assets/cars/peugeot-5008.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_DSC_2949.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7659,7 +7659,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/peugeot-2008.jpg",
+            "src": "assets/cars/peugeot-2008.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Peugeot_2008_in_Vertigo_Blue,_front_left,_06-08-2025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Cutlass",
@@ -7701,7 +7701,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/citroen-c3.jpg",
+            "src": "assets/cars/citroen-c3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Hybrid_110_%C3%AB-DSC6_Max_(IV)_%E2%80%93_f_05042026.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -7735,7 +7735,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/citroen-c4.jpg",
+            "src": "assets/cars/citroen-c4.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Citroen_C4_(2020)_1X7A5851.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7769,7 +7769,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/citroen-c5.jpg",
+            "src": "assets/cars/citroen-c5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C5_2008_Front_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Maarten",
@@ -7795,7 +7795,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/citroen-c3-aircross.jpg",
+            "src": "assets/cars/citroen-c3-aircross.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_%C3%AB-C3_Aircross_IMG_3525.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -7829,7 +7829,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/citroen-c5-aircross.jpg",
+            "src": "assets/cars/citroen-c5-aircross.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Citro%C3%ABn_C5_Aircross_Automesse_Ludwigsburg_2024_IMG_1342.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -7879,7 +7879,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-range-rover.jpg",
+            "src": "assets/cars/land-rover-range-rover.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Land_Rover_Range_Rover_SE_P440e_AWD_Automatic_3.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -7921,7 +7921,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-range-rover-sport.jpg",
+            "src": "assets/cars/land-rover-range-rover-sport.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2015_Land_Rover_Range_Rover_Sport_HSE_3.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -7963,7 +7963,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-discovery.jpg",
+            "src": "assets/cars/land-rover-discovery.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Land_Rover_Discovery_Luxury_HSE_TD6_3.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -7997,7 +7997,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-discovery-sport.jpg",
+            "src": "assets/cars/land-rover-discovery-sport.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2016_Land_Rover_Discovery_Sport_SE_Tech_T_2.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8031,7 +8031,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-defender.jpg",
+            "src": "assets/cars/land-rover-defender.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2015_Land_Rover_Defender_(L316_MY15)_90_3-door_wagon_(2015-10-24)_01.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "OSX",
@@ -8065,7 +8065,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-range-rover-velar.jpg",
+            "src": "assets/cars/land-rover-range-rover-velar.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2017_Land_Rover_Range_Rover_Velar_First_Edition_D3_3.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8099,7 +8099,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/land-rover-range-rover-evoque.jpg",
+            "src": "assets/cars/land-rover-range-rover-evoque.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Range_Rover_Evoque_R-Dynamic_2.0.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8157,7 +8157,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/porsche-911.jpg",
+            "src": "assets/cars/porsche-911.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Matti Blume",
@@ -8207,7 +8207,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/porsche-cayenne.jpg",
+            "src": "assets/cars/porsche-cayenne.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_(III,_Facelift)_%E2%80%93_f_01012025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -8241,7 +8241,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/porsche-macan.jpg",
+            "src": "assets/cars/porsche-macan.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_4_IMG_2153.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -8283,7 +8283,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/porsche-panamera.jpg",
+            "src": "assets/cars/porsche-panamera.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -8317,7 +8317,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/porsche-taycan.jpg",
+            "src": "assets/cars/porsche-taycan.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_Porsche_Taycan_4S_79kWh_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8359,7 +8359,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volvo-xc90.jpg",
+            "src": "assets/cars/volvo-xc90.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_(II,_2._Facelift)_%E2%80%93_f_03102025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -8393,7 +8393,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volvo-xc60.jpg",
+            "src": "assets/cars/volvo-xc60.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8419,7 +8419,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volvo-xc40.jpg",
+            "src": "assets/cars/volvo-xc40.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Volvo_XC40_T5_Momentum_in_Bright_Silver_Metallic,_front_left,_2025-09-22.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Elise240SX",
@@ -8445,7 +8445,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volvo-s90.jpg",
+            "src": "assets/cars/volvo-s90.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Volvo_S90_T5_Momentum_front_4.6.18.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -8479,7 +8479,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/volvo-s60.jpg",
+            "src": "assets/cars/volvo-s60.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Volvo_S60_(3rd_generation)_IMG_8468.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -8537,7 +8537,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jeep-grand-cherokee.jpg",
+            "src": "assets/cars/jeep-grand-cherokee.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Jeep_Grand_Cherokee_Summit_Reserve_4x4_in_Bright_White,_Front_Left,_01-16-2022.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Elise240SX",
@@ -8579,7 +8579,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jeep-wrangler.jpg",
+            "src": "assets/cars/jeep-wrangler.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vauxford",
@@ -8613,7 +8613,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jeep-cherokee.jpg",
+            "src": "assets/cars/jeep-cherokee.webp",
             "source": "https://commons.wikimedia.org/wiki/File:26_Jeep_Cherokee_Limited_AZIAS.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "HJUdall",
@@ -8647,7 +8647,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jeep-compass.jpg",
+            "src": "assets/cars/jeep-compass.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jeep_Compass_e_(J4U)_IMG_6588.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -8673,7 +8673,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jeep-renegade.jpg",
+            "src": "assets/cars/jeep-renegade.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jeep_Renegade_1.6_MultiJet_2WD_Longitude_%E2%80%93_Frontansicht,_9._November_2014,_D%C3%BCsseldorf.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "M 93",
@@ -8723,7 +8723,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/cadillac-escalade.jpg",
+            "src": "assets/cars/cadillac-escalade.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2026_Cadillac_Escalade_ESV.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "BuickCentury04",
@@ -8757,7 +8757,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/cadillac-cts.jpg",
+            "src": "assets/cars/cadillac-cts.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2nd_Cadillac_CTS_.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "IFCAR",
@@ -8791,7 +8791,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/cadillac-srx.jpg",
+            "src": "assets/cars/cadillac-srx.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2010-2012_Cadillac_SRX_--_05-23-2012.JPG",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "IFCAR",
@@ -8817,7 +8817,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/cadillac-xt5.jpg",
+            "src": "assets/cars/cadillac-xt5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2019_Cadillac_XT5_Luxury,_front_left,_09-10-2023.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "MercurySable99",
@@ -8843,7 +8843,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/cadillac-ct5.jpg",
+            "src": "assets/cars/cadillac-ct5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Cadillac_CT5-V_AWD,_front_12.20.24.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -8885,7 +8885,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gaz-volga.jpg",
+            "src": "assets/cars/gaz-volga.webp",
             "source": "https://commons.wikimedia.org/wiki/File:GAZ-31_%22Volga%22_in_Minsk.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Ritzo ten Cate",
@@ -8911,7 +8911,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gaz-gazelle-business.jpg",
+            "src": "assets/cars/gaz-gazelle-business.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Gaz-322132_TAXI.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Sah68",
@@ -8937,7 +8937,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gaz-gazelle-nn.jpg",
+            "src": "assets/cars/gaz-gazelle-nn.webp",
             "source": "https://commons.wikimedia.org/wiki/File:GAZel-NEXT-gruz.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Дмитрий Панкратов",
@@ -8963,7 +8963,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/gaz-sobol-nn.jpg",
+            "src": "assets/cars/gaz-sobol-nn.webp",
             "source": "https://commons.wikimedia.org/wiki/File:GAZ_SOBOL_SOBKOR.JPG",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Sah68. Original uploader was Sah68 at ru.wikipedia",
@@ -8997,7 +8997,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/uaz-hunter.jpg",
+            "src": "assets/cars/uaz-hunter.webp",
             "source": "https://commons.wikimedia.org/wiki/File:ParkPatriot2015part4-12.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Vitaly V. Kuzmin",
@@ -9039,7 +9039,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/uaz-patriot.jpg",
+            "src": "assets/cars/uaz-patriot.webp",
             "source": "https://commons.wikimedia.org/wiki/File:UAZ_Patriot_Police.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Max071086",
@@ -9073,7 +9073,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/uaz-pickup.jpg",
+            "src": "assets/cars/uaz-pickup.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2004_UAZ-31622_silver_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Throwawayacc222",
@@ -9099,7 +9099,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/uaz-profi.jpg",
+            "src": "assets/cars/uaz-profi.webp",
             "source": "https://commons.wikimedia.org/wiki/File:UAZ_Patriot_Police.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Max071086",
@@ -9133,7 +9133,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/moskvich-moskvich-3.jpg",
+            "src": "assets/cars/moskvich-moskvich-3.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B0_%C2%AB%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87%C2%BB_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%9F%D0%90%D0%9E_%C2%AB%D0%9A%D0%B0%D0%BC%D0%90%D0%97%C2%BB_(06).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "М.Мишина",
@@ -9159,7 +9159,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/moskvich-moskvich-3e.jpg",
+            "src": "assets/cars/moskvich-moskvich-3e.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B0_%C2%AB%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87%C2%BB_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%9F%D0%90%D0%9E_%C2%AB%D0%9A%D0%B0%D0%BC%D0%90%D0%97%C2%BB_(06).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "М.Мишина",
@@ -9185,7 +9185,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/moskvich-moskvich-6.jpg",
+            "src": "assets/cars/moskvich-moskvich-6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B0_%C2%AB%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87%C2%BB_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%9F%D0%90%D0%9E_%C2%AB%D0%9A%D0%B0%D0%BC%D0%90%D0%97%C2%BB_(06).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "М.Мишина",
@@ -9211,7 +9211,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/moskvich-moskvich-8.jpg",
+            "src": "assets/cars/moskvich-moskvich-8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B0_%C2%AB%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87%C2%BB_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F_%D1%81_%D0%9F%D0%90%D0%9E_%C2%AB%D0%9A%D0%B0%D0%BC%D0%90%D0%97%C2%BB_(06).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "М.Мишина",
@@ -9245,7 +9245,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/belgee-x50.jpg",
+            "src": "assets/cars/belgee-x50.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_Geely_Binyue.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9271,7 +9271,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/belgee-x70.jpg",
+            "src": "assets/cars/belgee-x70.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Geely_Group_Building_02_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Huandy618",
@@ -9305,7 +9305,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/omoda-c5.png",
+            "src": "assets/cars/omoda-c5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Omoda_C5_front_view.png",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Autosdeprimera",
@@ -9331,7 +9331,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/omoda-c7.jpg",
+            "src": "assets/cars/omoda-c7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Omoda_7_SHS_IAA_2025_DSC_2186.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander Migl",
@@ -9357,7 +9357,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/omoda-s5.jpg",
+            "src": "assets/cars/omoda-s5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_GX_008.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Quzhouliulian",
@@ -9391,7 +9391,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jaecoo-j6.jpg",
+            "src": "assets/cars/jaecoo-j6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:ICar_03_001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9417,7 +9417,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jaecoo-j7.jpg",
+            "src": "assets/cars/jaecoo-j7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jaecoo_J7_1.6T_4WD_%E2%80%93_f_21032025.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -9443,7 +9443,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jaecoo-j8.jpg",
+            "src": "assets/cars/jaecoo-j8.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Jaecoo_J8_July_2025_01_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Retired electrician",
@@ -9485,7 +9485,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jetour-x70.jpg",
+            "src": "assets/cars/jetour-x70.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_facelift_001_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Jengtingchen",
@@ -9511,7 +9511,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jetour-x90.jpg",
+            "src": "assets/cars/jetour-x90.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2024_Jetour_X90_Plus_2.0_DCT_white_front.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Throwawayacc222",
@@ -9537,7 +9537,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jetour-dashing.jpg",
+            "src": "assets/cars/jetour-dashing.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_006.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9563,7 +9563,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/jetour-t2.jpg",
+            "src": "assets/cars/jetour-t2.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Jetour_T2_Lightning_i-DM_Panda_White.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Ethan Llamas",
@@ -9597,7 +9597,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/tank-300.jpg",
+            "src": "assets/cars/tank-300.webp",
             "source": "https://commons.wikimedia.org/wiki/File:TANK_300_IMG006.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Anonymousfox36",
@@ -9623,7 +9623,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/tank-400.jpg",
+            "src": "assets/cars/tank-400.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Tank_400_001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9649,7 +9649,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/tank-500.jpg",
+            "src": "assets/cars/tank-500.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Tank_500_IMG001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Anonymousfox36",
@@ -9675,7 +9675,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/tank-700.jpg",
+            "src": "assets/cars/tank-700.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Tank_700_011.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9709,7 +9709,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-song-pro.jpg",
+            "src": "assets/cars/byd-song-pro.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Quzhouliulian",
@@ -9735,7 +9735,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-song-plus.jpg",
+            "src": "assets/cars/byd-song-plus.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_BYD_Song_Plus_DM-i_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9769,7 +9769,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-tang.jpg",
+            "src": "assets/cars/byd-tang.webp",
             "source": "https://commons.wikimedia.org/wiki/File:BYD_Tang_DM-p_front_quarter_trimmed_2.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "BYD Tang DM-p front quarter.jpg : Taylormilan3216 derivative work: Mariordo (Mario Roberto Durán Ortiz)",
@@ -9795,7 +9795,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-han.jpg",
+            "src": "assets/cars/byd-han.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_BYD_Han_DM-i_(facelift),_front_8.17.23.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -9821,7 +9821,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-seal.jpg",
+            "src": "assets/cars/byd-seal.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_BYD_Seal.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9847,7 +9847,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/byd-dolphin.jpg",
+            "src": "assets/cars/byd-dolphin.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_BYD_Dolphin_EV_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9889,7 +9889,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/zeekr-001.jpg",
+            "src": "assets/cars/zeekr-001.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Zeekr_001_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9915,7 +9915,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/zeekr-009.jpg",
+            "src": "assets/cars/zeekr-009.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Zeekr_009_003.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9941,7 +9941,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/zeekr-x.jpg",
+            "src": "assets/cars/zeekr-x.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Zeekr_X_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -9967,7 +9967,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/zeekr-007.jpg",
+            "src": "assets/cars/zeekr-007.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Zeekr_007_006_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -9993,7 +9993,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/zeekr-7x.jpg",
+            "src": "assets/cars/zeekr-7x.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Zeekr_7X_005_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10027,7 +10027,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/voyah-free.jpg",
+            "src": "assets/cars/voyah-free.webp",
             "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Showcar_Voyah_Free%2B_No-plate_2025-12-21.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "S5A-0043",
@@ -10053,7 +10053,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/voyah-dream.jpg",
+            "src": "assets/cars/voyah-dream.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2021_Voyah_Dreamer_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -10079,7 +10079,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/voyah-passion.jpg",
+            "src": "assets/cars/voyah-passion.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Voyah_Zhiguang_001.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10105,7 +10105,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/voyah-courage.jpg",
+            "src": "assets/cars/voyah-courage.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Voyah_Courage_005.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10147,7 +10147,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hongqi-h5.jpg",
+            "src": "assets/cars/hongqi-h5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hongqi_H5_2023_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Milhouse35",
@@ -10173,7 +10173,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hongqi-h9.jpg",
+            "src": "assets/cars/hongqi-h9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hongqi_H9_010.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Jengtingchen",
@@ -10199,7 +10199,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hongqi-hs5.jpg",
+            "src": "assets/cars/hongqi-hs5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hongqi_HS5_facelift_009.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10225,7 +10225,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hongqi-hs7.jpg",
+            "src": "assets/cars/hongqi-hs7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hongqi_HS7_II_003.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10251,7 +10251,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/hongqi-e-hs9.jpg",
+            "src": "assets/cars/hongqi-e-hs9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Hongqi_E-HS9_IMG_0753_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Alexander-93",
@@ -10285,7 +10285,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/seres-seres-5.jpg",
+            "src": "assets/cars/seres-seres-5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Seres_SF5_004.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Jengtingchen",
@@ -10311,7 +10311,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/seres-seres-7.jpg",
+            "src": "assets/cars/seres-seres-7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_008.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10337,7 +10337,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/seres-aito-m5.jpg",
+            "src": "assets/cars/seres-aito-m5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2022_Seres_AITO_M5_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -10363,7 +10363,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/seres-aito-m7.jpg",
+            "src": "assets/cars/seres-aito-m7.webp",
             "source": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_008.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10389,7 +10389,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/seres-aito-m9.jpg",
+            "src": "assets/cars/seres-aito-m9.webp",
             "source": "https://commons.wikimedia.org/wiki/File:AITO_M9_II_005.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10423,7 +10423,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/deepal-sl03.jpg",
+            "src": "assets/cars/deepal-sl03.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Chang%27an_Shenlan_SL03_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -10449,7 +10449,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/deepal-s07.jpg",
+            "src": "assets/cars/deepal-s07.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2023_Chang%27an_Shenlan_S7.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -10475,7 +10475,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/deepal-s05.jpg",
+            "src": "assets/cars/deepal-s05.webp",
             "source": "https://commons.wikimedia.org/wiki/File:Deepal_S05_004.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "KitsuneDP",
@@ -10517,7 +10517,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mg-hs.jpg",
+            "src": "assets/cars/mg-hs.webp",
             "source": "https://commons.wikimedia.org/wiki/File:MG_HS_Hybrid%2B_Luxury_(II)_%E2%80%93_f_12032026.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",
@@ -10543,7 +10543,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mg-zs.jpg",
+            "src": "assets/cars/mg-zs.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2018_SAIC-MG_ZS,_front_8.11.18.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "Kevauto",
@@ -10569,7 +10569,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mg-mg5.jpg",
+            "src": "assets/cars/mg-mg5.webp",
             "source": "https://commons.wikimedia.org/wiki/File:2020_SAIC_MG_5_(front).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "User 3204",
@@ -10603,7 +10603,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mg-mg6.jpg",
+            "src": "assets/cars/mg-mg6.webp",
             "source": "https://commons.wikimedia.org/wiki/File:MG_6_Pro_004_(cropped).jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "JustAnotherCarDesigner",
@@ -10629,7 +10629,7 @@
             }
           ],
           "photo": {
-            "src": "assets/cars/mg-cyberster.jpg",
+            "src": "assets/cars/mg-cyberster.webp",
             "source": "https://commons.wikimedia.org/wiki/File:MG_Cyberster_XPower_%E2%80%93_f1_01112026.jpg",
             "sourceLabel": "Wikipedia / Wikimedia Commons",
             "author": "© M 93",

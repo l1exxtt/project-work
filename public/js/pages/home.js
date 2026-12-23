@@ -63,9 +63,7 @@ export function homePage() {
     const prices = service?.price ? Object.values(service.price).filter((n) => Number.isFinite(n)) : [];
     const minimum = prices.length ? Math.min(...prices) : null;
     const galleryPhoto = featured[index % featured.length];
-    const preview = galleryPhoto
-      ? `/assets/cars/${galleryPhoto.brand.id}-${galleryPhoto.model.id}.jpg`
-      : '';
+    const preview = galleryPhoto?.model?.photo?.src || '';
     return `<a class="swiss-service-row reveal" href="/prices">
       <span class="swiss-service-number">${number}</span>
       <div class="swiss-service-name">
@@ -75,7 +73,7 @@ export function homePage() {
       <div class="swiss-service-price">
         <span>${minimum !== null ? 'от ' + moneyRu(minimum) : 'По запросу'}</span>
       </div>
-      ${preview ? `<span class="swiss-service-preview" aria-hidden="true"><img src="${esc(preview)}" alt="" loading="lazy"></span>` : ''}
+      ${preview ? `<span class="swiss-service-preview" aria-hidden="true"><img src="/${esc(preview)}" alt="" loading="lazy" decoding="async"></span>` : ''}
       <span class="swiss-service-arrow">↗</span>
     </a>`;
   }).join('');
