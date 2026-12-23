@@ -92,8 +92,9 @@ export function initRouter() {
       if (href.startsWith('#/')) return;
       event.preventDefault();
       const id = href.slice(1).split('?')[0];
-      if (currentLocation().pathname !== '/') {
-        location.hash = '#/?anchor=' + encodeURIComponent(id);
+      const targetHash = '#/?anchor=' + encodeURIComponent(id);
+      if (location.hash !== targetHash) {
+        location.hash = targetHash;
         return;
       }
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
