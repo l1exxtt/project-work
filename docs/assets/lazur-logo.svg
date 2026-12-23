@@ -7,7 +7,7 @@
   </defs>
   <g fill="#17191B">
     <text x="34" y="112" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" letter-spacing="15">LAZUR</text>
-    <text x="38" y="155" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="13">DETAIL 05</text>
+    <text x="36" y="164" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="8">DETAIL 05</text>
   </g>
   <g fill="none" stroke-linecap="round">
     <path d="M35 128C73 72 124 40 188 40c70 0 120 36 155 84" stroke="url(#a)" stroke-width="7"/>

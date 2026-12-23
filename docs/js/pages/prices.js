@@ -7,7 +7,7 @@ import { breadcrumbsHtml, carPickerHtml, sectionHead } from '../ui.js';
 const STORAGE_KEY = 'lazur_price_group';
 
 function initialGroup() {
-  const fromUrl = new URLSearchParams(window.location.search).get('group');
+  const fromUrl = new URLSearchParams(window.location.hash.split('?')[1] || window.location.search.replace(/^\?/, '')).get('group');
   const valid = (id) => groups().some((g) => g.id === id);
   if (fromUrl && valid(fromUrl)) return fromUrl;
   try {

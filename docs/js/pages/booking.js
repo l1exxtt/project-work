@@ -23,7 +23,8 @@ let picker = null;
 let slotsReqId = 0;
 
 function createDraft() {
-  const p = new URLSearchParams(window.location.search);
+  const hashQuery = window.location.hash.split('?')[1] || window.location.search.replace(/^\?/, '');
+  const p = new URLSearchParams(hashQuery);
   const d = {
     step: 1, brandId: '', modelId: '', genId: '', customCar: '',
     services: [], city: '', date: '', time: '',
@@ -549,9 +550,9 @@ async function submitBooking() {
   else body.customCar = draft.customCar.trim();
   try {
     const car = selectedCar();
-    const services = (body.services || []).map((id) => { const service = findService(id); return service ? { id: service.id, name: service.name, price: car ? Number(service.price?.[car.group] || 0) : null } : null; }).filter(Boolean);
-    const totalFrom = car ? services.reduce((sum, service) => sum + Number(service.price || 0), 0) : null;
-    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), ...body, services, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom } };
+    const services = (body.services || []).map((id) => { const service = findService(id); return service ? { id: service.id, name: service.name, from: car ? Number(service.price?.[car.group] || 0) : null } : null; }).filter(Boolean);
+    const totalFrom = car ? services.reduce((sum, service) => sum + Number(service.from || 0), 0) : null;
+    const data = { booking: { id: 'LD-' + String(Date.now()).slice(-8), createdAt: new Date().toISOString(), ...body, services, status: 'new', cityName: cityName(body.city), carLabel: carLabel(), totalFrom } };
     try { localStorage.setItem('lazur_static_booking_' + data.booking.id, JSON.stringify(data.booking)); } catch {}
     draft.submitting = false;
     draft.done = true;

@@ -405,7 +405,7 @@ function render() {
         <div>
           <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>Панель управления</span>
           <h1 style="margin-top:10px">Админ-панель</h1>
-          <p>Заявки, цены и настройки сайта ${esc(state.settings?.brandName || 'Lazur Detail')}.</p>
+          <p>Заявки, цены и настройки сайта ${esc(state.settings?.brandName || 'Lazur Detail')}. Демо-режим: данные хранятся только в этом браузере.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${tab === 'bookings' ? `<button class="btn btn-ghost btn-sm" type="button" data-action="refresh-bookings">${icon('refresh', 16)} Обновить</button>` : ''}

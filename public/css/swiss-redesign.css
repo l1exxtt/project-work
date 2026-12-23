@@ -87,10 +87,10 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
 .swiss-gallery-grid { display:grid; grid-template-columns:1.35fr .65fr; gap:clamp(14px,2vw,28px); align-items:start; }
 .swiss-project { display:block; min-width:0; }
 .swiss-project-media { overflow:hidden; background:#deded8; }
-.swiss-project-media .car-media { height:clamp(380px,50vw,620px); border-radius:0; background:transparent; }
-.swiss-project:not(.gallery-lead) .swiss-project-media .car-media { height:clamp(280px,32vw,430px); }
+.swiss-project-media .car-media { width:100%; height:auto; aspect-ratio:16 / 10; border-radius:0; background:transparent; }
+.swiss-project:not(.gallery-lead) .swiss-project-media .car-media { height:auto; }
 .swiss-project.gallery-wide { grid-column:1/-1; width:72%; margin-left:auto; }
-.swiss-project.gallery-wide .swiss-project-media .car-media { height:clamp(360px,42vw,600px); }
+.swiss-project.gallery-wide .swiss-project-media .car-media { height:auto; }
 .swiss-project-media img { transition:transform 1s cubic-bezier(.2,.75,.2,1),filter .5s; }
 .swiss-project:hover .swiss-project-media img { transform:scale(1.025); filter:contrast(1.04) saturate(.9); }
 .swiss-project-meta { display:grid; grid-template-columns:52px 1fr auto; gap:12px; border-bottom:1px solid var(--ink); padding:11px 0 13px; font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
@@ -210,16 +210,17 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
   .swiss-intro { padding:76px 0; }
   .swiss-intro-grid { display:block; }
   .swiss-intro-grid .swiss-kicker { margin-bottom:42px; }
-  .swiss-intro-copy h2 { font-size:clamp(46px,15vw,66px); }
+  .swiss-intro-copy h2 { font-size:clamp(30px,10.9vw,46px); }
   .swiss-intro-text { margin:34px 0 0 12%; }
   .swiss-intro-text p { font-size:17px; }
 
   .swiss-services,.swiss-gallery,.swiss-before-after,.swiss-catalog,.swiss-locations,.swiss-faq { padding:76px 0; }
   .swiss-section-head { display:block; }
   .swiss-section-head .swiss-kicker { margin-bottom:34px; }
-  .swiss-section-head h2 { margin-bottom:28px; font-size:48px; }
-  .swiss-service-row { min-height:150px; grid-template-columns:44px 1fr 24px; align-content:center; }
-  .swiss-service-name h3 { font-size:21px; }
+  .swiss-section-head h2 { margin-bottom:28px; font-size:clamp(38px,13vw,48px); }
+  .swiss-service-row { min-height:150px; grid-template-columns:44px minmax(0,1fr) 24px; align-content:center; }
+  .swiss-service-name { min-width:0; }
+  .swiss-service-name h3 { font-size:clamp(17px,5.4vw,21px); overflow-wrap:break-word; }
   .swiss-service-name p { display:none; }
   .swiss-service-price { grid-column:2; grid-row:2; margin-top:9px; }
   .swiss-service-arrow { grid-column:3; grid-row:1; }
@@ -230,13 +231,13 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
   .swiss-gallery-head h2 { font-size:52px; margin-bottom:22px; }
   .swiss-gallery-head p { max-width:420px; }
   .swiss-gallery-grid { grid-template-columns:1fr; }
-  .swiss-project-media .car-media,.swiss-project:not(.gallery-lead) .swiss-project-media .car-media,.swiss-project.gallery-wide .swiss-project-media .car-media { height:310px; }
+  .swiss-project-media .car-media,.swiss-project:not(.gallery-lead) .swiss-project-media .car-media,.swiss-project.gallery-wide .swiss-project-media .car-media { width:100%; height:auto; aspect-ratio:16 / 10; }
   .swiss-project.gallery-wide { grid-column:auto; width:100%; }
   .swiss-project-meta { grid-template-columns:36px 1fr auto; }
 
   .swiss-ba-head { display:block; }
   .swiss-ba-head .swiss-kicker { margin-bottom:34px; }
-  .swiss-ba-head h2 { font-size:48px; }
+  .swiss-ba-head h2 { font-size:clamp(38px,13vw,48px); }
   .swiss-ba-empty { grid-template-columns:1fr; }
   .swiss-ba-frame { height:360px; }
   .swiss-ba-copy { max-width:360px; }
@@ -250,7 +251,7 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
 
   .swiss-location-head { display:block; }
   .swiss-location-head .swiss-kicker { margin-bottom:34px; }
-  .swiss-location-head h2 { font-size:48px; }
+  .swiss-location-head h2 { font-size:clamp(38px,12.8vw,48px); }
   .swiss-location-grid { grid-template-columns:1fr; }
   .swiss-location { border-right:0; border-bottom:1px solid var(--rule); padding:0 0 36px; }
   .swiss-location + .swiss-location { padding:36px 0 0; }
@@ -265,9 +266,9 @@ body:has(.swiss-home) .burger { border-radius: 0; border-color: var(--rule); bac
   .swiss-faq-item p { margin-left:42px; }
 
   .swiss-final { height:620px; min-height:620px; }
-  .swiss-final-grid { grid-template-columns:1fr; align-content:end; gap:24px; padding-bottom:28px; }
+  .swiss-final-grid { grid-template-columns:minmax(0,1fr); align-content:end; gap:24px; padding-bottom:28px; }
   .swiss-final-grid > span { align-self:start; }
-  .swiss-final-grid h2 { grid-column:1; font-size:48px; }
+  .swiss-final-grid h2 { grid-column:1; font-size:clamp(28px,9.2vw,40px); }
   .swiss-final-grid .swiss-button { grid-column:1; justify-self:start; }
 }
 

@@ -624,7 +624,8 @@ select:focus, input:focus, textarea:focus { border-color: var(--teal); backgroun
 .photo-caption a:hover { color: var(--teal); }
 
 /* ---------- car page ---------- */
-.car-layout { display: grid; gap: 24px; }
+.car-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.car-layout > * { min-width: 0; }
 .car-single { border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
 .car-single .car-media { aspect-ratio: 16 / 10; background: #0E1718; }
 .car-single-info { padding: 20px 22px 22px; }
