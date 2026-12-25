@@ -127,9 +127,14 @@ if (loginStart >= 0 && bookingsStart >= 0) {
   }
   setToken('static-local-admin');
   adminState.loginError = '';
+  adminState.error = '';
+  adminState.loading = false;
   adminState.bookings = loadStaticBookings();
   state.admin.tab = 'bookings';
   adminState.filter = 'all';
+  adminState.search = '';
+  adminState.cityFilter = 'all';
+  adminState.dateFilter = '';
   render();
 }
 

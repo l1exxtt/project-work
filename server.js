@@ -472,11 +472,13 @@ async function handleApi(req, res, url) {
       let body;
       try { body = await readBody(req); } catch (err) { return sendError(res, 400, 'Некорректный запрос'); }
       const allowed = ['new', 'confirmed', 'done', 'canceled'];
-      if (!allowed.includes(body.status)) return sendError(res, 400, 'Некорректный статус');
+      if (body.status === undefined && body.note === undefined) return sendError(res, 400, 'Нет изменений для сохранения');
+      if (body.status !== undefined && !allowed.includes(body.status)) return sendError(res, 400, 'Некорректный статус');
       const bookings = getBookings();
       const booking = bookings.find((b) => b.id === decodeURIComponent(bookingMatch[1]));
       if (!booking) return sendError(res, 404, 'Заявка не найдена');
-      booking.status = body.status;
+      if (body.status !== undefined) booking.status = body.status;
+      if (body.note !== undefined) booking.note = typeof body.note === 'string' ? body.note.trim().slice(0, 600) : '';
       booking.updatedAt = new Date().toISOString();
       writeJson(FILES.bookings, bookings);
       return send(res, 200, { ok: true, booking });

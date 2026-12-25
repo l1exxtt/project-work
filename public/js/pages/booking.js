@@ -21,22 +21,126 @@ let mainEl = null;
 let summaryEl = null;
 let picker = null;
 let slotsReqId = 0;
+let draftQueryKey = '';
 
-function createDraft() {
-  const p = new URLSearchParams(window.location.search);
-  const d = {
+const DRAFT_KEY = 'lazur_booking_draft';
+
+function hashQueryString() {
+  return window.location.hash.split('?')[1] || '';
+}
+
+function baseDraft() {
+  return {
     step: 1, brandId: '', modelId: '', genId: '', customCar: '',
     services: [], city: '', date: '', time: '',
     name: '', phone: '', contactMethod: 'Звонок', comment: '', consent: false,
     slots: null, slotsLoading: false, slotsError: '',
     submitting: false, error: '', done: false, result: null,
   };
+}
+
+function saveDraft() {
+  if (!draft || draft.done) return;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      v: 1,
+      appliedQuery: draftQueryKey,
+      step: draft.step,
+      brandId: draft.brandId,
+      modelId: draft.modelId,
+      genId: draft.genId,
+      customCar: draft.customCar,
+      services: draft.services,
+      city: draft.city,
+      date: draft.date,
+      time: draft.time,
+      name: draft.name,
+      phone: draft.phone,
+      contactMethod: draft.contactMethod,
+      comment: draft.comment,
+      consent: draft.consent,
+    }));
+  } catch { /* localStorage may be unavailable */ }
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+}
+
+function readSavedDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    return data && data.v === 1 ? data : null;
+  } catch { return null; }
+}
+
+function applyQueryToDraft(d, p) {
   const car = getCar(p.get('brand') || '', p.get('model') || '', p.get('gen') || '');
   if (car) { d.brandId = car.brand.id; d.modelId = car.model.id; d.genId = car.gen.id; }
   const svcId = p.get('service');
-  if (svcId && findService(svcId)) d.services.push(svcId);
+  if (svcId && findService(svcId) && !d.services.includes(svcId)) d.services.push(svcId);
   const cityId = p.get('city');
   if (cityId && (state.settings?.cities || []).some((c) => c.id === cityId)) d.city = cityId;
+}
+
+function restoreSavedDraft(d, saved) {
+  const customCar = typeof saved.customCar === 'string' ? saved.customCar.slice(0, 120) : '';
+  if (customCar.trim()) {
+    d.customCar = customCar;
+  } else {
+    const car = getCar(saved.brandId || '', saved.modelId || '', saved.genId || '');
+    if (car) { d.brandId = car.brand.id; d.modelId = car.model.id; d.genId = car.gen.id; }
+  }
+  if (Array.isArray(saved.services)) {
+    d.services = [...new Set(saved.services)].filter((id) => typeof id === 'string' && findService(id));
+  }
+  const cities = state.settings?.cities || [];
+  d.city = typeof saved.city === 'string' && cities.some((c) => c.id === saved.city) ? saved.city : '';
+  const todayIso = isoDate(new Date());
+  const maxIso = isoDate(addDays(new Date(), daysAhead()));
+  d.date = typeof saved.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.date) && saved.date >= todayIso && saved.date <= maxIso ? saved.date : '';
+  d.time = d.date && typeof saved.time === 'string' && /^\d{2}:\d{2}$/.test(saved.time) ? saved.time : '';
+  if (d.date === todayIso && d.time) {
+    const [hh, mm] = d.time.split(':').map(Number);
+    const now = new Date();
+    if (hh * 60 + mm <= now.getHours() * 60 + now.getMinutes() + 30) d.time = '';
+  }
+  d.name = typeof saved.name === 'string' ? saved.name.slice(0, 80) : '';
+  d.phone = typeof saved.phone === 'string' ? saved.phone.slice(0, 30) : '';
+  d.contactMethod = CONTACTS.includes(saved.contactMethod) ? saved.contactMethod : 'Звонок';
+  d.comment = typeof saved.comment === 'string' ? saved.comment.slice(0, 800) : '';
+  d.consent = Boolean(saved.consent);
+  const hasCar = Boolean(getCar(d.brandId, d.modelId, d.genId) || d.customCar.trim());
+  let maxStep = 1;
+  if (hasCar) maxStep = 2;
+  if (hasCar && d.services.length) maxStep = 3;
+  if (hasCar && d.services.length && d.city && d.date && d.time) maxStep = 4;
+  const savedStep = Number.isInteger(saved.step) ? saved.step : 1;
+  d.step = Math.min(Math.max(1, savedStep), maxStep);
+  return d;
+}
+
+function createDraft() {
+  const p = new URLSearchParams(window.location.search);
+  const hashQs = hashQueryString();
+  const query = hashQs ? new URLSearchParams(hashQs) : p;
+  const queryStr = query.toString();
+  const saved = readSavedDraft();
+  const d = baseDraft();
+  if (queryStr && saved && saved.appliedQuery === queryStr) {
+    restoreSavedDraft(d, saved);
+    draftQueryKey = queryStr;
+  } else if (queryStr) {
+    applyQueryToDraft(d, query);
+    draftQueryKey = queryStr;
+  } else if (saved) {
+    restoreSavedDraft(d, saved);
+    draftQueryKey = typeof saved.appliedQuery === 'string' ? saved.appliedQuery : '';
+  } else {
+    draftQueryKey = '';
+  }
   return d;
 }
 
@@ -122,8 +226,30 @@ function summaryHtml() {
   </div>`;
 }
 
+function maxAllowedStep() {
+  if (!draft) return 1;
+  const hasCar = Boolean(selectedCar() || draft.customCar.trim());
+  if (!hasCar) return 1;
+  if (!draft.services.length) return 2;
+  if (!(draft.city && draft.date && draft.time)) return 3;
+  return 4;
+}
+
+function syncStepsState() {
+  if (!mainEl || !draft) return;
+  const allowed = draft.done ? 0 : maxAllowedStep();
+  mainEl.querySelectorAll('.booking-step-dot[data-step]').forEach((el) => {
+    const n = Number(el.dataset.step);
+    el.disabled = draft.done || n > allowed;
+    el.classList.toggle('is-current', !draft.done && n === draft.step);
+  });
+}
+
 function renderSummary() {
+  if (!draft) return;
+  if (!draft.done) saveDraft();
   if (summaryEl) summaryEl.innerHTML = summaryHtml();
+  syncStepsState();
 }
 
 /* ------------------------------------------------------------------ step 1 */
@@ -497,7 +623,15 @@ function afterStepContacts() {
     event.preventDefault();
     submitBooking();
   });
-  form.addEventListener('input', () => showFormError(''));
+  form.addEventListener('input', () => {
+    showFormError('');
+    captureContacts();
+    saveDraft();
+  });
+  form.addEventListener('change', () => {
+    captureContacts();
+    saveDraft();
+  });
 }
 
 async function submitBooking() {
@@ -531,6 +665,7 @@ async function submitBooking() {
   else body.customCar = draft.customCar.trim();
   try {
     const data = await apiSend('POST', '/api/bookings', body);
+    clearDraft();
     draft.submitting = false;
     draft.done = true;
     draft.result = data.booking;
@@ -582,9 +717,12 @@ function doneHtml() {
 /* ------------------------------------------------------------------ render */
 
 function stepsHtml() {
+  const allowed = draft.done ? 0 : maxAllowedStep();
   return `<div class="booking-steps" aria-label="Этапы записи">${STEPS.map((s) => {
     const cls = draft.done ? 'is-done' : draft.step === s.n ? 'is-active' : draft.step > s.n ? 'is-done' : '';
-    return `<div class="booking-step-dot ${cls}"><i>${draft.step > s.n || draft.done ? icon('check', 13) : s.n}</i><span>${esc(s.label)}</span></div>`;
+    const current = !draft.done && draft.step === s.n;
+    const disabled = draft.done || s.n > allowed;
+    return `<button class="booking-step-dot ${cls}" type="button" data-action="go-step" data-step="${s.n}"${disabled ? ' disabled' : ''}${current ? ' aria-current="step"' : ''}><i>${draft.step > s.n || draft.done ? icon('check', 13) : s.n}</i><span>${esc(s.label)}</span></button>`;
   }).join('')}</div>`;
 }
 
@@ -627,6 +765,12 @@ function onLayoutClick(event) {
   if (!btn || !layoutEl.contains(btn)) return;
   const action = btn.dataset.action;
   if (action === 'open-catalog') { navigate('/catalog'); return; }
+  if (action === 'go-step') {
+    const step = Number(btn.dataset.step);
+    if (draft.done || !Number.isInteger(step) || step === draft.step || step > maxAllowedStep()) return;
+    goStep(step);
+    return;
+  }
   if (action === 'back') {
     if (draft.submitting) return;
     if (draft.step > 1) goStep(draft.step - 1);
@@ -690,11 +834,13 @@ function onLayoutClick(event) {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }
+    saveDraft();
     return;
   }
   if (action === 'new-booking') {
-    draft = createDraft();
-    draft.step = 1;
+    clearDraft();
+    draftQueryKey = '';
+    draft = baseDraft();
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -727,6 +873,7 @@ export function bookingPage() {
         <span class="eyebrow" style="color:var(--teal-deep)"><span class="eyebrow-line"></span>Онлайн-запись · Махачкала и Каспийск</span>
         <h1 style="font-size:clamp(28px,4.6vw,46px);margin-top:12px;color:var(--light-text)">Запись на детейлинг <em style="color:var(--teal-deep)">за пару минут</em></h1>
         <p style="margin-top:12px;color:var(--light-muted);font-size:16px">Выберите автомобиль, услуги и удобное время. Заявку подтвердит администратор — онлайн-оплата не нужна.</p>
+        <p class="booking-draft-hint">${icon('info', 14)} Черновик записи сохраняется в этом браузере — можно вернуться к ней позже.</p>
       </div>
       <div class="booking-layout" id="booking-layout">
         <div id="booking-main"></div>

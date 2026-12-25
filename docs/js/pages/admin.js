@@ -9,7 +9,10 @@ const STATUS = { new: 'Новая', confirmed: 'Подтверждена', done:
 const STATUS_ORDER = ['new', 'confirmed', 'done', 'canceled'];
 
 let rootEl = null;
-let adminState = { bookings: null, loading: false, error: '', loginError: '', filter: 'all', saving: false };
+let adminState = {
+  bookings: null, loading: false, error: '', loginError: '', filter: 'all',
+  search: '', cityFilter: 'all', dateFilter: '', saving: false,
+};
 
 function token() { return state.admin.token; }
 
@@ -19,6 +22,202 @@ function setToken(value) {
     if (value) sessionStorage.setItem('lazur_admin_token', value);
     else sessionStorage.removeItem('lazur_admin_token');
   } catch { /* ignore */ }
+}
+
+function isStaticDemo() {
+  return token() === 'static-local-admin';
+}
+
+function readStaticBookings() {
+  const result = [];
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('lazur_static_booking_')) {
+        const booking = JSON.parse(localStorage.getItem(key));
+        if (booking) result.push(booking);
+      }
+    }
+  } catch { /* ignore */ }
+  return result.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+}
+
+async function patchBooking(id, patch) {
+  if (isStaticDemo()) {
+    const key = 'lazur_static_booking_' + id;
+    let booking = { id };
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) booking = JSON.parse(raw);
+    } catch { /* ignore */ }
+    booking = { ...booking, ...patch, id: booking.id || id };
+    try {
+      localStorage.setItem(key, JSON.stringify(booking));
+    } catch {
+      throw new Error('Не удалось сохранить: хранилище браузера недоступно');
+    }
+    return booking;
+  }
+  const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, patch, token());
+  return data.booking;
+}
+
+function collectBackupData() {
+  let bookings = adminState.bookings || [];
+  let prices = state.prices || null;
+  let settings = state.settings || null;
+  if (isStaticDemo()) {
+    bookings = readStaticBookings();
+    try {
+      const raw = localStorage.getItem('lazur_static_prices');
+      if (raw) prices = JSON.parse(raw);
+    } catch { /* ignore */ }
+    try {
+      const raw = localStorage.getItem('lazur_static_settings');
+      if (raw) settings = JSON.parse(raw);
+    } catch { /* ignore */ }
+  }
+  return {
+    app: 'Lazur Detail',
+    format: 'lazur-demo-backup',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    demo: true,
+    bookings,
+    prices,
+    settings,
+  };
+}
+
+function exportDemoData() {
+  const payload = collectBackupData();
+  try {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lazur-demo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast(`Резервная копия скачана: заявок — ${payload.bookings.length}`);
+  } catch {
+    toast('Не удалось сформировать файл резервной копии', 'error');
+  }
+}
+
+function validateBackupData(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Файл не похож на резервную копию');
+  if (data.format && data.format !== 'lazur-demo-backup') throw new Error('Неизвестный формат резервной копии');
+  if (!Array.isArray(data.bookings)) throw new Error('В файле нет списка заявок (bookings)');
+  if (!data.prices || !Array.isArray(data.prices.categories)) throw new Error('В файле нет корректного раздела цен (prices)');
+  if (!data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings)) throw new Error('В файле нет настроек (settings)');
+  const validService = (s) => s && typeof s.id === 'string' && s.price && typeof s.price === 'object' && !Array.isArray(s.price);
+  if (!data.prices.categories.every((c) => c && typeof c.id === 'string' && Array.isArray(c.services) && c.services.every(validService))) {
+    throw new Error('Раздел цен повреждён: нужны categories → services → price');
+  }
+  for (const b of data.bookings) {
+    if (!b || typeof b !== 'object' || typeof b.id !== 'string' || !b.id.trim()) {
+      throw new Error('В списке заявок есть запись без номера');
+    }
+  }
+  return true;
+}
+
+async function importDemoFile(file) {
+  if (!isStaticDemo()) {
+    toast('Импорт JSON доступен в демо-режиме на GitHub Pages', 'error');
+    return;
+  }
+  if (!file) return;
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    toast('Не удалось прочитать JSON: проверьте файл', 'error');
+    return;
+  }
+  try {
+    validateBackupData(data);
+  } catch (err) {
+    toast(err.message || 'Некорректный файл резервной копии', 'error');
+    return;
+  }
+  try {
+    const oldKeys = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('lazur_static_booking_')) oldKeys.push(key);
+    }
+    for (const key of oldKeys) localStorage.removeItem(key);
+    for (const b of data.bookings) {
+      const id = String(b.id).trim();
+      const status = Object.prototype.hasOwnProperty.call(STATUS, b.status) ? b.status : 'new';
+      localStorage.setItem('lazur_static_booking_' + id, JSON.stringify({ ...b, id, status }));
+    }
+    const prices = data.prices;
+    const settings = data.settings;
+    localStorage.setItem('lazur_static_prices', JSON.stringify(prices));
+    localStorage.setItem('lazur_static_settings', JSON.stringify(settings));
+    state.prices = prices;
+    state.settings = settings;
+    adminState.bookings = readStaticBookings();
+    adminState.error = '';
+    adminState.filter = 'all';
+    adminState.search = '';
+    adminState.cityFilter = 'all';
+    adminState.dateFilter = '';
+    window.dispatchEvent(new CustomEvent('app:settings-changed'));
+    render();
+    toast(`Импортировано: заявок — ${data.bookings.length}, цены и настройки обновлены`);
+  } catch {
+    toast('Не удалось сохранить импорт: возможно, переполнено хранилище браузера', 'error');
+  }
+}
+
+function printBookingHtml(b) {
+  const brand = esc(state.settings?.brandName || 'Lazur Detail');
+  const services = (b.services || []).map((s) => `<tr><td>${esc(s.name)}</td><td class="num">${s.from !== null && s.from !== undefined ? esc(fromPrice(s.from)) : 'по запросу'}</td></tr>`).join('');
+  const total = b.totalFrom !== null && b.totalFrom !== undefined ? fromPrice(b.totalFrom) : 'уточнит мастер';
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Заявка ${esc(b.id)} — ${brand}</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;padding:32px;font-family:Arial,Helvetica,sans-serif;color:#0e1617;font-size:14px;line-height:1.5}
+    h1{margin:2px 0;font-size:22px} .muted{color:#5a6664} .head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #0e1617;padding-bottom:16px;margin-bottom:20px}
+    .badge{display:inline-block;padding:4px 10px;border:1px solid #0e1617;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:18px} .field small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5a6664;font-weight:700;margin-bottom:2px}
+    .field strong{font-size:14px} table{width:100%;border-collapse:collapse;margin-top:6px} th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #d9d6cf} th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#5a6664} .num{text-align:right;white-space:nowrap;font-weight:700}
+    .total{display:flex;justify-content:space-between;gap:16px;padding:14px 0;margin-top:6px;border-top:2px solid #0e1617;font-weight:700;font-size:16px}
+    .note{white-space:pre-wrap;padding:12px 14px;background:#f4f1ea;border-radius:8px;margin-top:6px}
+    .footer{margin-top:28px;font-size:11px;color:#5a6664;border-top:1px solid #d9d6cf;padding-top:10px}
+    @media print{body{padding:16px}}
+  </style></head><body>
+  <div class="head"><div><div class="muted" style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">${brand} · заявка на детейлинг</div><h1>${esc(b.id)}</h1><div class="muted">Создана: ${esc(formatDateTimeShort(b.createdAt) || '—')}</div></div><span class="badge">${esc(STATUS[b.status] || b.status || '—')}</span></div>
+  <div class="grid">
+    <div class="field"><small>Клиент</small><strong>${esc(b.name || '—')}</strong><div>${esc(b.phone || '—')}</div></div>
+    <div class="field"><small>Удобная связь</small><strong>${esc(b.contactMethod || 'Звонок')}</strong></div>
+    <div class="field"><small>Город и время</small><strong>${esc(b.cityName || '—')} · ${esc(formatDateShort(b.date) || '—')}, ${esc(b.time || '—')}</strong></div>
+    <div class="field"><small>Автомобиль</small><strong>${esc(b.carLabel || '—')}</strong></div>
+  </div>
+  <div class="field"><small>Услуги</small><table><thead><tr><th>Услуга</th><th class="num">Цена «от»</th></tr></thead><tbody>${services || '<tr><td colspan="2">—</td></tr>'}</tbody></table></div>
+  <div class="total"><span>Стоимость «от»</span><span>${esc(total)}</span></div>
+  ${b.comment ? `<div class="field"><small>Комментарий клиента</small><div class="note">${esc(b.comment)}</div></div>` : ''}
+  ${b.note ? `<div class="field" style="margin-top:12px"><small>Заметка администратора</small><div class="note">${esc(b.note)}</div></div>` : ''}
+  <div class="footer">Документ сформирован в браузере из демо-заявки. Оплата — в студии после выполнения работ.</div>
+  </body></html>`;
+}
+
+function printBooking(b) {
+  const w = window.open('', '_blank', 'width=760,height=900');
+  if (!w) {
+    toast('Разрешите всплывающие окна, чтобы напечатать заявку', 'error');
+    return;
+  }
+  w.document.open();
+  w.document.write(printBookingHtml(b));
+  w.document.close();
+  w.focus();
+  setTimeout(() => { try { w.print(); } catch { /* ignore */ } }, 300);
 }
 
 function logout(message = '') {
@@ -73,9 +272,14 @@ async function doLogin(passcode) {
   }
   setToken('static-local-admin');
   adminState.loginError = '';
+  adminState.error = '';
+  adminState.loading = false;
   adminState.bookings = loadStaticBookings();
   state.admin.tab = 'bookings';
   adminState.filter = 'all';
+  adminState.search = '';
+  adminState.cityFilter = 'all';
+  adminState.dateFilter = '';
   render();
 }
 
@@ -121,13 +325,17 @@ function bookingActionsHtml(b) {
 }
 
 function bookingCardHtml(b) {
+  const id = esc(b.id);
   const services = (b.services || []).map((s) => `<span class="chip">${esc(s.name)}${s.from !== null && s.from !== undefined ? ` · ${fromPrice(s.from)}` : ''}</span>`).join('');
   const phoneHref = String(b.phone || '').replace(/[^\d+]/g, '');
   const source = b.source && b.source !== 'site' ? `<div class="booking-admin-field"><small>Источник</small><span>${esc(b.source)}</span></div>` : '';
-  return `<article class="booking-admin status-${esc(b.status)}">
+  return `<article class="booking-admin status-${esc(b.status)}" data-booking-id="${id}">
     <div class="booking-admin-head">
       <div><span class="booking-admin-id">${esc(b.id)}</span> <span class="booking-admin-date">· создана ${esc(formatDateTimeShort(b.createdAt))}</span></div>
-      <span class="status-badge status-${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span>
+      <div class="booking-admin-head-right">
+        <span class="status-badge status-${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span>
+        <button class="btn btn-ghost btn-sm booking-admin-print" type="button" data-action="print-booking" data-id="${id}" title="Печать заявки или сохранение в PDF">${icon('printer', 15)} Печать / PDF</button>
+      </div>
     </div>
     <div class="booking-admin-body">
       <div class="booking-admin-grid">
@@ -140,8 +348,75 @@ function bookingCardHtml(b) {
       ${b.totalFrom !== null && b.totalFrom !== undefined ? `<div class="booking-admin-field"><small>Стоимость «от»</small><strong>${fromPrice(b.totalFrom)}</strong></div>` : ''}
       ${b.comment ? `<div class="booking-admin-field"><small>Комментарий клиента</small><span>${esc(b.comment)}</span></div>` : ''}
       <div class="booking-admin-actions">${bookingActionsHtml(b)}</div>
+      <div class="booking-admin-note">
+        <label class="booking-admin-note-field">
+          <small>Заметка администратора</small>
+          <textarea rows="2" maxlength="600" data-booking-note placeholder="Видна только в админке: договорённости, детали звонка, оплата">${esc(b.note || '')}</textarea>
+        </label>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="save-note" data-id="${id}">${icon('check', 15)} Сохранить заметку</button>
+      </div>
     </div>
   </article>`;
+}
+
+function hasActiveFilters() {
+  return adminState.filter !== 'all' || Boolean(adminState.search.trim()) || adminState.cityFilter !== 'all' || Boolean(adminState.dateFilter);
+}
+
+function cityKeyOf(booking) {
+  return String(booking.city || booking.cityName || '');
+}
+
+function filteredBookings() {
+  const all = adminState.bookings || [];
+  const q = adminState.search.trim().toLowerCase();
+  const qDigits = q.replace(/[\s()+.-]/g, '');
+  const digitQuery = qDigits.length >= 3 && /^\d+$/.test(qDigits);
+  return all.filter((b) => {
+    if (adminState.filter !== 'all' && b.status !== adminState.filter) return false;
+    if (adminState.cityFilter !== 'all' && cityKeyOf(b) !== adminState.cityFilter) return false;
+    if (adminState.dateFilter && b.date !== adminState.dateFilter) return false;
+    if (!q) return true;
+    const hay = [
+      b.id, b.name, b.phone, b.carLabel, b.comment, b.note, b.cityName, b.contactMethod,
+      ...(b.services || []).map((s) => s.name),
+    ].join(' ').toLowerCase();
+    if (hay.includes(q)) return true;
+    if (digitQuery && String(b.phone || '').replace(/\D/g, '').includes(qDigits)) return true;
+    return false;
+  });
+}
+
+function bookingsListHtml() {
+  const all = adminState.bookings || [];
+  if (adminState.loading && !adminState.bookings) {
+    return `<div class="loading-wrap" style="min-height:200px"><span class="spinner"></span><span>Загружаем заявки…</span></div>`;
+  }
+  if (adminState.error && !adminState.bookings) {
+    return `<div class="admin-empty">Не удалось загрузить заявки: ${esc(adminState.error)}. <button class="text-link" type="button" data-action="refresh-bookings" style="margin-left:6px">Повторить</button></div>`;
+  }
+  if (!all.length) {
+    return `<div class="admin-empty">Заявок пока нет. Как только клиент оставит запись на сайте, она появится здесь.</div>`;
+  }
+  const visible = filteredBookings();
+  if (!visible.length) {
+    return `<div class="admin-empty">По выбранным фильтрам ничего не найдено. <button class="text-link" type="button" data-action="clear-booking-filters">Сбросить фильтры</button></div>`;
+  }
+  return `<div class="booking-admin-list">${visible.map(bookingCardHtml).join('')}</div>`;
+}
+
+function bookingsMetaHtml() {
+  const all = adminState.bookings || [];
+  if (!all.length) return '';
+  const visible = filteredBookings();
+  return `<span>Показано <strong>${visible.length}</strong> из ${all.length}</span>${hasActiveFilters() ? '<button class="text-link" type="button" data-action="clear-booking-filters">Сбросить фильтры</button>' : ''}`;
+}
+
+function renderBookingsListOnly() {
+  const listEl = rootEl?.querySelector('#admin-bookings-list');
+  if (listEl) listEl.innerHTML = bookingsListHtml();
+  const metaEl = rootEl?.querySelector('#admin-bookings-meta');
+  if (metaEl) metaEl.innerHTML = bookingsMetaHtml();
 }
 
 function bookingsTabHtml() {
@@ -149,18 +424,16 @@ function bookingsTabHtml() {
   const counts = { all: all.length };
   for (const s of STATUS_ORDER) counts[s] = all.filter((b) => b.status === s).length;
   const filters = [['all', 'Все'], ...STATUS_ORDER.map((s) => [s, STATUS[s]])];
-  const visible = adminState.filter === 'all' ? all : all.filter((b) => b.status === adminState.filter);
 
-  let body;
-  if (adminState.loading && !adminState.bookings) {
-    body = `<div class="loading-wrap" style="min-height:200px"><span class="spinner"></span><span>Загружаем заявки…</span></div>`;
-  } else if (adminState.error && !adminState.bookings) {
-    body = `<div class="admin-empty">Не удалось загрузить заявки: ${esc(adminState.error)}. <button class="text-link" type="button" data-action="refresh-bookings" style="margin-left:6px">Повторить</button></div>`;
-  } else if (!visible.length) {
-    body = `<div class="admin-empty">${all.length ? 'В этом статусе пока нет заявок.' : 'Заявок пока нет. Как только клиент оставит запись на сайте, она появится здесь.'}</div>`;
-  } else {
-    body = `<div class="booking-admin-list">${visible.map(bookingCardHtml).join('')}</div>`;
+  const cityMap = new Map();
+  for (const b of all) {
+    const key = cityKeyOf(b);
+    if (key && !cityMap.has(key)) cityMap.set(key, b.cityName || b.city || key);
   }
+  const cityOptions = [...cityMap.entries()]
+    .sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ru'))
+    .map(([key, label]) => `<option value="${esc(key)}"${adminState.cityFilter === key ? ' selected' : ''}>${esc(label)}</option>`)
+    .join('');
 
   return `<div class="admin-stats">
       <div class="admin-stat accent"><small>Всего заявок</small><strong>${counts.all}</strong></div>
@@ -169,7 +442,13 @@ function bookingsTabHtml() {
       <div class="admin-stat"><small>Выполнены</small><strong>${counts.done}</strong></div>
     </div>
     <div class="admin-filters">${filters.map(([id, label]) => `<button class="admin-filter${adminState.filter === id ? ' is-active' : ''}" type="button" data-status-filter="${id}">${esc(label)} · ${counts[id]}</button>`).join('')}</div>
-    ${body}`;
+    <div class="admin-search-row">
+      <div class="admin-search-box">${icon('search', 18)}<input type="search" data-admin-search value="${esc(adminState.search)}" placeholder="Поиск: имя, телефон, авто, № заявки…" aria-label="Поиск по заявкам" autocomplete="off"></div>
+      <select data-admin-city aria-label="Фильтр по городу"><option value="all"${adminState.cityFilter === 'all' ? ' selected' : ''}>Все города</option>${cityOptions}</select>
+      <input type="date" data-admin-date value="${esc(adminState.dateFilter)}" aria-label="Фильтр по дате записи">
+    </div>
+    <div class="admin-results-meta" id="admin-bookings-meta">${bookingsMetaHtml()}</div>
+    <div id="admin-bookings-list">${bookingsListHtml()}</div>`;
 }
 
 /* ------------------------------------------------------------------ prices tab */
@@ -407,7 +686,10 @@ function render() {
           <h1 style="margin-top:10px">Админ-панель</h1>
           <p>Заявки, цены и настройки сайта ${esc(state.settings?.brandName || 'Lazur Detail')}. Демо-режим: данные хранятся только в этом браузере.</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="admin-top-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-action="export-data">${icon('download', 16)} Экспорт JSON</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="import-data">${icon('upload', 16)} Импорт JSON</button>
+          <input type="file" id="admin-import-file" accept=".json,application/json" hidden>
           ${tab === 'bookings' ? `<button class="btn btn-ghost btn-sm" type="button" data-action="refresh-bookings">${icon('refresh', 16)} Обновить</button>` : ''}
           <button class="btn btn-ghost btn-sm" type="button" data-action="logout">${icon('logout', 16)} Выйти</button>
         </div>
@@ -445,13 +727,10 @@ async function onRootClick(event) {
     const status = target.dataset.bookingStatus;
     target.disabled = true;
     try {
-      const key = 'lazur_static_booking_' + id;
-      let booking = { id, status };
-      try { const raw = localStorage.getItem(key); if (raw) booking = { ...JSON.parse(raw), status }; localStorage.setItem(key, JSON.stringify(booking)); } catch {}
-      const data = { booking };
+      const booking = await patchBooking(id, { status });
       const list = adminState.bookings || [];
       const idx = list.findIndex((b) => b.id === id);
-      if (idx >= 0) list[idx] = data.booking;
+      if (idx >= 0) list[idx] = { ...list[idx], ...booking, status: booking.status || status };
       toast(`Заявка ${id}: ${STATUS[status] || status}`);
       if (state.admin.tab === 'bookings') render();
     } catch (err) {
@@ -464,9 +743,68 @@ async function onRootClick(event) {
   const action = target.dataset.action;
   if (action === 'logout') logout();
   else if (action === 'refresh-bookings') loadBookings(true);
-  else if (action === 'save-prices') savePrices();
+  else if (action === 'export-data') exportDemoData();
+  else if (action === 'import-data') rootEl.querySelector('#admin-import-file')?.click();
+  else if (action === 'clear-booking-filters') {
+    adminState.filter = 'all';
+    adminState.search = '';
+    adminState.cityFilter = 'all';
+    adminState.dateFilter = '';
+    renderPanel();
+  } else if (action === 'print-booking') {
+    const booking = (adminState.bookings || []).find((b) => b.id === target.dataset.id);
+    if (booking) printBooking(booking);
+    else toast('Заявка не найдена', 'error');
+  } else if (action === 'save-note') {
+    const id = target.dataset.id;
+    const card = target.closest('.booking-admin');
+    const input = card?.querySelector('[data-booking-note]');
+    const note = (input?.value || '').trim();
+    target.disabled = true;
+    try {
+      const booking = await patchBooking(id, { note });
+      const list = adminState.bookings || [];
+      const idx = list.findIndex((b) => b.id === id);
+      if (idx >= 0) list[idx] = { ...list[idx], ...booking, note: booking.note ?? note };
+      if (input) input.value = booking.note ?? note;
+      toast('Заметка сохранена');
+    } catch (err) {
+      if (handleAuthError(err)) return;
+      toast(err.message || 'Не удалось сохранить заметку', 'error');
+    } finally {
+      target.disabled = false;
+    }
+  } else if (action === 'save-prices') savePrices();
   else if (action === 'reset-prices') { try { localStorage.removeItem('lazur_static_prices'); await refreshPrices(); } catch { /* ignore */ } toast('Цены сброшены к сохранённым'); renderPanel(); }
   else if (action === 'reset-settings') { try { localStorage.removeItem('lazur_static_settings'); await refreshSettings(); } catch { /* ignore */ } toast('Настройки сброшены к сохранённым'); render(); }
+}
+
+function onRootInput(event) {
+  const search = event.target.closest?.('[data-admin-search]');
+  if (search && rootEl?.contains(search)) {
+    adminState.search = search.value;
+    renderBookingsListOnly();
+  }
+}
+
+function onRootChange(event) {
+  const target = event.target;
+  if (!target || !rootEl?.contains(target)) return;
+  if (target.matches?.('[data-admin-city]')) {
+    adminState.cityFilter = target.value;
+    renderBookingsListOnly();
+    return;
+  }
+  if (target.matches?.('[data-admin-date]')) {
+    adminState.dateFilter = target.value;
+    renderBookingsListOnly();
+    return;
+  }
+  if (target.matches?.('#admin-import-file')) {
+    const file = target.files?.[0];
+    target.value = '';
+    if (file) importDemoFile(file);
+  }
 }
 
 function onRootSubmit(event) {
@@ -491,9 +829,14 @@ export function adminPage() {
     html: `<div class="admin-page"><div class="container"><div class="loading-wrap"><span class="spinner"></span><span>Открываем админ-панель…</span></div></div></div>`,
     mount(root) {
       rootEl = root;
-      adminState = { bookings: null, loading: false, error: '', loginError: '', filter: 'all', saving: false };
+      adminState = {
+        bookings: null, loading: false, error: '', loginError: '', filter: 'all',
+        search: '', cityFilter: 'all', dateFilter: '', saving: false,
+      };
       rootEl.addEventListener('click', onRootClick);
       rootEl.addEventListener('submit', onRootSubmit);
+      rootEl.addEventListener('input', onRootInput);
+      rootEl.addEventListener('change', onRootChange);
       render();
     },
     fullBleed: true,
