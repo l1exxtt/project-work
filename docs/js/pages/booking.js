@@ -2,6 +2,7 @@ import { icon } from '../icons.js';
 import {
   state, esc, apiGet, apiSend, getCar, findService, allServices, minPrice, fromPrice, money, groupInfo,
   dateChipLabel, formatDateHuman, formatDateShort, isoDate, addDays, parseIsoDate, servicesWord, bodyKind,
+  catalogStats, plural, carsharingEntry, carsharingEntryAvailable,
 } from '../store.js';
 import { breadcrumbsHtml, initCarPickerForm, toast } from '../ui.js';
 import { navigate } from '../router.js';
@@ -13,7 +14,7 @@ const STEPS = [
   { n: 4, label: 'Контакты' },
 ];
 const CONTACTS = ['Звонок', 'WhatsApp', 'Telegram'];
-const CATEGORY_ICONS = { drop: 'drop', seat: 'seat', sparkle: 'sparkle', layers: 'layers' };
+const CATEGORY_ICONS = { drop: 'drop', seat: 'seat', sparkle: 'sparkle', layers: 'layers', car: 'car' };
 
 let draft = null;
 let layoutEl = null;
@@ -170,6 +171,9 @@ function priceFor(service, group) {
   if (group && service.price?.[group] !== undefined) return Number(service.price[group]);
   return minPrice(service);
 }
+function isCarsharing() {
+  return Boolean(draft?.services?.includes('carsharing'));
+}
 function computeTotal() {
   const list = selectedServices();
   if (!list.length) return null;
@@ -191,6 +195,9 @@ function summaryHtml() {
   const services = selectedServices();
   const total = computeTotal();
   const hasGroupPrice = Boolean(group && services.length);
+  const cs = isCarsharing();
+  const csEntry = cs && car ? carsharingEntry(car.brand.id, car.model.id) : null;
+  const csOffHere = Boolean(csEntry && draft.city && !carsharingEntryAvailable(csEntry, draft.city));
 
   const servicesHtml = services.length
     ? `<ul class="booking-summary-services">${services.map((s) => `<li><span>${esc(s.name)}</span><b>${fromPrice(priceFor(s, group))}</b></li>`).join('')}</ul>`
@@ -200,11 +207,28 @@ function summaryHtml() {
     ? `${formatDateShort(draft.date)}${draft.time ? `, ${draft.time}` : ''}`
     : '—';
 
+  const csChip = csEntry
+    ? `<div style="margin-top:6px"><span class="cs-status ${csEntry.cities && Object.values(csEntry.cities).some(Boolean) ? 'is-available' : 'is-unavailable'}">${esc(csOffHere ? `В ${cityName(draft.city) || 'городе'} недоступна` : 'Каршеринг Lazur Detail')}</span></div>`
+    : '';
+  const stepsList = cs
+    ? `<li>${icon('check', 15)}<span>Вы оставляете предварительную заявку на аренду.</span></li>
+      <li>${icon('check', 15)}<span>Администратор подтверждает доступность авто в городе, залог и условия.</span></li>
+      <li>${icon('check', 15)}<span>Автомобиль передаётся после подписания договора; онлайн-оплата не нужна.</span></li>`
+    : `<li>${icon('check', 15)}<span>Вы оставляете заявку — она попадает администратору.</span></li>
+      <li>${icon('check', 15)}<span>Администратор связывается, подтверждает время и отвечает на вопросы.</span></li>
+      <li>${icon('check', 15)}<span>Приезжаете в студию, мастер осматривает авто и называет точную сумму.</span></li>`;
+
+  const summaryNote = cs
+    ? 'Демо-тариф за сутки для класса авто. Доступность, залог и итоговые условия аренды подтверждает администратор; онлайн-оплаты нет.'
+    : hasGroupPrice
+      ? 'Цены «от» для вашего класса авто. Точная стоимость — после осмотра. Оплата — в студии, онлайн-оплаты нет.'
+      : 'Минимальные цены «от». Класс авто и точную стоимость мастер определит после осмотра. Оплата — в студии, онлайн-оплаты нет.';
+
   return `<div class="booking-summary">
-    <h3>Ваша запись</h3>
+    <h3>Ваша ${cs ? 'заявка на аренду' : 'запись'}</h3>
     <div class="booking-summary-list">
       <div class="booking-summary-item">
-        <div><small>Автомобиль</small><strong>${label ? esc(label) : '<span style="color:var(--muted-2);font-weight:500">не выбран</span>'}</strong>${g ? `<div style="margin-top:4px"><span class="chip chip-teal">${esc(g.name)} — ${esc(g.title)}</span></div>` : ''}</div>
+        <div><small>Автомобиль</small><strong>${label ? esc(label) : '<span style="color:var(--muted-2);font-weight:500">не выбран</span>'}</strong>${g ? `<div style="margin-top:4px"><span class="chip chip-teal">${esc(g.name)} — ${esc(g.title)}</span></div>` : ''}${csChip}</div>
       </div>
       <div class="booking-summary-item">
         <div style="width:100%"><small>Услуги</small>${servicesHtml}</div>
@@ -215,15 +239,12 @@ function summaryHtml() {
       </div>
     </div>
     <div class="booking-summary-total">
-      <span>${hasGroupPrice ? 'Стоимость' : 'Предварительно'}</span>
+      <span>${cs ? 'Аренда на сутки' : hasGroupPrice ? 'Стоимость' : 'Предварительно'}</span>
       <strong>${total !== null ? fromPrice(total) : '—'}</strong>
     </div>
-    <p class="booking-summary-note">${hasGroupPrice ? 'Цены «от» для вашего класса авто. Точная стоимость — после осмотра.' : 'Минимальные цены «от». Класс авто и точную стоимость мастер определит после осмотра.'} Оплата — в студии, онлайн-оплаты нет.</p>
-    <ul class="booking-summary-steps">
-      <li>${icon('check', 15)}<span>Вы оставляете заявку — она попадает администратору.</span></li>
-      <li>${icon('check', 15)}<span>Администратор связывается, подтверждает время и отвечает на вопросы.</span></li>
-      <li>${icon('check', 15)}<span>Приезжаете в студию, мастер осматривает авто и называет точную сумму.</span></li>
-    </ul>
+    ${csOffHere ? `<p class="booking-summary-note" style="color:#f3a08f">В городе ${esc(cityName(draft.city))} этот автомобиль отмечен как недоступный. Администратор предложит другой автомобиль, город или время.</p>` : ''}
+    <p class="booking-summary-note">${summaryNote}</p>
+    <ul class="booking-summary-steps">${stepsList}</ul>
   </div>`;
 }
 
@@ -256,12 +277,13 @@ function renderSummary() {
 /* ------------------------------------------------------------------ step 1 */
 
 function stepCarHtml() {
+  const stats = catalogStats();
   return `<div class="booking-body">
     <h2>Шаг 1. Выберите автомобиль</h2>
     <p class="booking-body-lead">Найдите своё авто в каталоге — мы подставим цены для его класса. Если модели нет в списке, укажите её вручную.</p>
     <form id="step-car-form" novalidate>
       <div class="booking-block">
-        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">50 марок · 619 поколений</span></div>
+        <div class="booking-block-title"><span>Из каталога</span><span style="font-weight:600;letter-spacing:0;text-transform:none">${stats.brands} ${plural(stats.brands, 'марка', 'марки', 'марок')} · ${stats.models} ${plural(stats.models, 'модель', 'модели', 'моделей')}</span></div>
         <div class="booking-fields">
           <label class="field">
             <span class="field-label">Марка</span>
@@ -375,10 +397,14 @@ function stepServicesHtml() {
     </div>`;
   }).join('');
 
+  const csNote = isCarsharing()
+    ? `<div class="price-group-note" style="margin-top:12px">${icon('info', 18)}<span>Вы оформляете <strong>каршеринг</strong>: стоимость аренды на сутки уже выбрана по классу авто. Доступность в городе, залог и условия подтвердит администратор.</span></div>`
+    : '';
+
   return `<div class="booking-body">
     <h2>Шаг 2. Какие услуги нужны?</h2>
     <p class="booking-body-lead">Можно выбрать одну или несколько услуг. Если сомневаетесь — выберите примерное направление, мастер уточнит детали при осмотре.</p>
-    ${banner}
+    ${banner}${csNote}
     <div class="booking-block">
       <div class="booking-block-title"><span>Услуги</span><span id="services-count" style="font-weight:600;letter-spacing:0;text-transform:none">${count ? `выбрано: ${count}` : 'ничего не выбрано'}</span></div>
       <div class="service-pick-list">${list}</div>
@@ -712,12 +738,13 @@ async function submitBooking() {
 
 function doneHtml() {
   const b = draft.result || {};
+  const cs = Boolean((b.services || draft.services || []).some((s) => (s?.id || s) === 'carsharing'));
   return `<div class="booking-body">
     <div class="booking-done">
       <div class="booking-done-icon">${icon('check', 36)}</div>
-      <span class="eyebrow" style="justify-content:center;color:var(--teal-deep)"><span class="eyebrow-line"></span>Заявка принята</span>
-      <h2 style="margin-top:12px">Спасибо! Администратор скоро свяжется с вами</h2>
-      <p>Заявка отправлена. Мы перезвоним или напишем в мессенджер, чтобы подтвердить время, ответить на вопросы и прислать точный адрес студии.</p>
+      <span class="eyebrow" style="justify-content:center;color:var(--teal-deep)"><span class="eyebrow-line"></span>${cs ? 'Заявка на аренду принята' : 'Заявка принята'}</span>
+      <h2 style="margin-top:12px">${cs ? 'Спасибо! Администратор подтвердит аренду' : 'Спасибо! Администратор скоро свяжется с вами'}</h2>
+      <p>${cs ? 'Администратор свяжется с вами, подтвердит доступность автомобиля в выбранном городе, размер залога и условия аренды.' : 'Заявка отправлена. Мы перезвоним или напишем в мессенджер, чтобы подтвердить время, ответить на вопросы и прислать точный адрес студии.'}</p>
       <div class="booking-done-id"><small>Номер заявки</small><strong>${esc(b.id || '')}</strong></div>
       <div class="booking-done-details">
         <div><span>Город</span><strong>${esc(b.cityName || cityName(draft.city))}</strong></div>
@@ -728,11 +755,11 @@ function doneHtml() {
         <div><span>Связь</span><strong>${esc(b.contactMethod || draft.contactMethod || 'Звонок')}</strong></div>
       </div>
       <div class="booking-done-actions">
-        <button class="btn btn-primary" type="button" data-action="new-booking">Записаться ещё раз ${icon('refresh', 17)}</button>
+        <button class="btn btn-primary" type="button" data-action="new-booking">${cs ? 'Оформить ещё одну заявку' : 'Записаться ещё раз'} ${icon('refresh', 17)}</button>
         <a class="btn btn-outline" href="#/catalog">В каталог авто</a>
-        <a class="btn btn-ghost" href="#/">На главную</a>
+        ${cs ? '<a class="btn btn-ghost" href="#/carsharing">К витрине каршеринга</a>' : '<a class="btn btn-ghost" href="#/">На главную</a>'}
       </div>
-      <p style="margin-top:18px;font-size:13px">Оплата — в студии после выполнения работ. Если планы изменились, просто сообщите администратору.</p>
+      <p style="margin-top:18px;font-size:13px">${cs ? 'Онлайн-оплата не требуется. Аренда оформляется после подтверждения условий и подписания договора.' : 'Оплата — в студии после выполнения работ. Если планы изменились, просто сообщите администратору.'}</p>
     </div>
   </div>`;
 }
@@ -887,15 +914,21 @@ function onLayoutChange(event) {
   renderSummary();
 }
 
+function initialPageQuery() {
+  const hashQs = hashQueryString();
+  return new URLSearchParams(hashQs || window.location.search.replace(/^\?/, ''));
+}
+
 export function bookingPage() {
+  const csMode = initialPageQuery().get('service') === 'carsharing';
   const html = `
   <div class="booking-page">
     <div class="container">
-      ${breadcrumbsHtml([{ label: 'Главная', href: '/' }, { label: 'Онлайн-запись' }])}
+      ${breadcrumbsHtml([{ label: 'Главная', href: '/' }, { label: csMode ? 'Бронирование каршеринга' : 'Онлайн-запись' }])}
       <div style="padding-top:18px;max-width:760px">
-        <span class="eyebrow" style="color:var(--teal-deep)"><span class="eyebrow-line"></span>Онлайн-запись · Махачкала и Каспийск</span>
-        <h1 style="font-size:clamp(28px,4.6vw,46px);margin-top:12px;color:var(--light-text)">Запись на детейлинг <em style="color:var(--teal-deep)">за пару минут</em></h1>
-        <p style="margin-top:12px;color:var(--light-muted);font-size:16px">Выберите автомобиль, услуги и удобное время. Заявку подтвердит администратор — онлайн-оплата не нужна.</p>
+        <span class="eyebrow" style="color:var(--teal-deep)"><span class="eyebrow-line"></span>${csMode ? 'Каршеринг · Махачкала и Каспийск' : 'Онлайн-запись · Махачкала и Каспийск'}</span>
+        <h1 style="font-size:clamp(28px,4.6vw,46px);margin-top:12px;color:var(--light-text)">${csMode ? 'Бронирование <em style="color:var(--teal-deep)">каршеринга</em>' : 'Запись на детейлинг <em style="color:var(--teal-deep)">за пару минут</em>'}</h1>
+        <p style="margin-top:12px;color:var(--light-muted);font-size:16px">${csMode ? 'Автомобиль и услуга «Каршеринг» уже выбраны. Проверьте город, дату и время — заявку подтвердит администратор, онлайн-оплата не нужна.' : 'Выберите автомобиль, услуги и удобное время. Заявку подтвердит администратор — онлайн-оплата не нужна.'}</p>
         <p class="booking-draft-hint">${icon('info', 14)} Черновик записи сохраняется в этом браузере — можно вернуться к ней позже.</p>
       </div>
       <div class="booking-layout" id="booking-layout">

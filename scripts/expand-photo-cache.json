@@ -1,0 +1,1502 @@
+{
+  "avatr/12": {
+    "file": "avatr-12.webp",
+    "src": "assets/cars/avatr-12.webp",
+    "query": "Avatr 12",
+    "photo": {
+      "src": "assets/cars/avatr-12.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Avatr_12_IAA_2023_1X7A0578.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "avatr/07": {
+    "file": "avatr-07.webp",
+    "src": "assets/cars/avatr-07.webp",
+    "query": "Avatr 07",
+    "photo": {
+      "src": "assets/cars/avatr-07.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Avatr_07,_Koenigsplatz,_IAA_2025,_Munich_(20250909-P1050659).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "xiaomi/su7": {
+    "file": "xiaomi-su7.webp",
+    "src": "assets/cars/xiaomi-su7.webp",
+    "query": "(CHN-Shanghai) Private Xiaomi SU7 沪A7WE106 2024-11-24.jpg",
+    "photo": {
+      "src": "assets/cars/xiaomi-su7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Xiaomi_SU7_%E6%B2%AAA7WE106_2024-11-24.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "xiaomi/yu7": {
+    "file": "xiaomi-yu7.webp",
+    "src": "assets/cars/xiaomi-yu7.webp",
+    "query": "Xiaomi YU7 For Guangzhou Auto Show 2025 Part 1.jpg",
+    "photo": {
+      "src": "assets/cars/xiaomi-yu7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_YU7_For_Guangzhou_Auto_Show_2025_Part_1.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Nissangeniss",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "forthing/t5-evo": {
+    "file": "forthing-t5-evo.webp",
+    "src": "assets/cars/forthing-t5-evo.webp",
+    "query": "Forthing T5 EVO",
+    "photo": {
+      "src": "assets/cars/forthing-t5-evo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Forthing_T5_Evo_-_IAA_Mobility_2023,_Munich_(P1110326).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "avatr/11": {
+    "file": "avatr-11.webp",
+    "src": "assets/cars/avatr-11.webp",
+    "query": "Moscow, Avatr 11, June 2025 01.jpg",
+    "photo": {
+      "src": "assets/cars/avatr-11.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Avatr_11,_June_2025_01.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Retired electrician",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "forthing/t5": {
+    "file": "forthing-t5.webp",
+    "src": "assets/cars/forthing-t5.webp",
+    "query": "Dongfeng Forthing T5 02 China 2019-03-14.jpg",
+    "photo": {
+      "src": "assets/cars/forthing-t5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dongfeng_Forthing_T5_02_China_2019-03-14.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Navigator84",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "faw/bestune-t77": {
+    "file": "faw-bestune-t77.webp",
+    "src": "assets/cars/faw-bestune-t77.webp",
+    "query": "Bestune T77",
+    "photo": {
+      "src": "assets/cars/faw-bestune-t77.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_FAW-Bestune_T77,_rear_8.4.23.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Kevauto",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "faw/bestune-b70": {
+    "file": "faw-bestune-b70.webp",
+    "src": "assets/cars/faw-bestune-b70.webp",
+    "query": "Bestune B70",
+    "photo": {
+      "src": "assets/cars/faw-bestune-b70.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_FAW_Bestune_B70.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "3204",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "jac/js6": {
+    "file": "jac-js6.webp",
+    "src": "assets/cars/jac-js6.webp",
+    "query": "JAC JS6",
+    "photo": {
+      "src": "assets/cars/jac-js6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:JAC_JS6_PHEV_Auto_Zuerich_2025_DSC_3013.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "jac/j7": {
+    "file": "jac-j7.webp",
+    "src": "assets/cars/jac-j7.webp",
+    "query": "JAC J7",
+    "photo": {
+      "src": "assets/cars/jac-j7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_JAC_J7_grey_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "gleb",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "genesis/gv80": {
+    "file": "genesis-gv80.webp",
+    "src": "assets/cars/genesis-gv80.webp",
+    "query": "Genesis GV80",
+    "photo": {
+      "src": "assets/cars/genesis-gv80.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Genesis_GV80_Coupe_002.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "JustAnotherCarDesigner",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "genesis/g80": {
+    "file": "genesis-g80.webp",
+    "src": "assets/cars/genesis-g80.webp",
+    "query": "Genesis G80",
+    "photo": {
+      "src": "assets/cars/genesis-g80.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Genesis_G80.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "genesis/gv70": {
+    "file": "genesis-gv70.webp",
+    "src": "assets/cars/genesis-gv70.webp",
+    "query": "Genesis GV70",
+    "photo": {
+      "src": "assets/cars/genesis-gv70.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Genesis_GV70_EV_001.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "JustAnotherCarDesigner",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "acura/mdx": {
+    "file": "acura-mdx.webp",
+    "src": "assets/cars/acura-mdx.webp",
+    "query": "23 Acura MDX SH-AWD Type S Advance.jpg",
+    "photo": {
+      "src": "assets/cars/acura-mdx.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:23_Acura_MDX_SH-AWD_Type_S_Advance.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "HJUdall",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "acura/tlx": {
+    "file": "acura-tlx.webp",
+    "src": "assets/cars/acura-tlx.webp",
+    "query": "Acura TLX",
+    "photo": {
+      "src": "assets/cars/acura-tlx.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Acura_TLX_SH-AWD_with_A-Spec_package,_front_left,_08-24-2024.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MercurySable99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "isuzu/d-max": {
+    "file": "isuzu-d-max.webp",
+    "src": "assets/cars/isuzu-d-max.webp",
+    "query": "Isuzu D-Max",
+    "photo": {
+      "src": "assets/cars/isuzu-d-max.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_X-Terrain_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "isuzu/mu-x": {
+    "file": "isuzu-mu-x.webp",
+    "src": "assets/cars/isuzu-mu-x.webp",
+    "query": "Isuzu MU-X",
+    "photo": {
+      "src": "assets/cars/isuzu-mu-x.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Isuzu_MU-X_X-Terrain_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "dodge/charger": {
+    "file": "dodge-charger.webp",
+    "src": "assets/cars/dodge-charger.webp",
+    "query": "Tuned Dodge CHARGER (LD) front.jpg",
+    "photo": {
+      "src": "assets/cars/dodge-charger.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuned_Dodge_CHARGER_(LD)_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "dodge/durango": {
+    "file": "dodge-durango.webp",
+    "src": "assets/cars/dodge-durango.webp",
+    "query": "2021 Dodge Durango R-T finished in white 1of2.jpg",
+    "photo": {
+      "src": "assets/cars/dodge-durango.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Dodge_Durango_R-T_finished_in_white_1of2.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "CZmarlin — Christopher Ziemnowicz, a photo credit would be appreciated if this image is used anywhere other than Wikipedia.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "chrysler/300c": {
+    "file": "chrysler-300c.webp",
+    "src": "assets/cars/chrysler-300c.webp",
+    "query": "Chrysler 300C Sedan 2015 Sunbury St Geebung P1070783.jpg",
+    "photo": {
+      "src": "assets/cars/chrysler-300c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chrysler_300C_Sedan_2015_Sunbury_St_Geebung_P1070783.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "John Robert McPherson",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "chrysler/pacifica": {
+    "file": "chrysler-pacifica.webp",
+    "src": "assets/cars/chrysler-pacifica.webp",
+    "query": "Chrysler Pacifica",
+    "photo": {
+      "src": "assets/cars/chrysler-pacifica.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Chrysler_Pacifica_Hybrid_minivan_in_Velvet_Red_Pearl_Coat_charging_1of2.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "CZmarlin — Christopher Ziemnowicz, a photo credit would be appreciated if this image is used anywhere other…",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "ram/1500": {
+    "file": "ram-1500.webp",
+    "src": "assets/cars/ram-1500.webp",
+    "query": "Ram 1500",
+    "photo": {
+      "src": "assets/cars/ram-1500.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Ram_1500_rear_view.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Deathpallie325",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lincoln/navigator": {
+    "file": "lincoln-navigator.webp",
+    "src": "assets/cars/lincoln-navigator.webp",
+    "query": "Lincoln Navigator",
+    "photo": {
+      "src": "assets/cars/lincoln-navigator.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2013_Lincoln_Navigator,_front_right,_08-25-2024.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MercurySable99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lincoln/aviator": {
+    "file": "lincoln-aviator.webp",
+    "src": "assets/cars/lincoln-aviator.webp",
+    "query": "Lincoln Aviator",
+    "photo": {
+      "src": "assets/cars/lincoln-aviator.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_Lincoln_Aviator_Reserve_AWD,_front_left,_10-28-2022.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MercurySable99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "jaguar/f-pace": {
+    "file": "jaguar-f-pace.webp",
+    "src": "assets/cars/jaguar-f-pace.webp",
+    "query": "Jaguar F-Pace",
+    "photo": {
+      "src": "assets/cars/jaguar-f-pace.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Jaguar_F-Pace_SVR_facelift_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "jaguar/xf": {
+    "file": "jaguar-xf.webp",
+    "src": "assets/cars/jaguar-xf.webp",
+    "query": "Jaguar XF",
+    "photo": {
+      "src": "assets/cars/jaguar-xf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XF_Sportsbrake,_IAA_2017,_Frankfurt_(1Y7A3100).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "jaguar/f-type": {
+    "file": "jaguar-f-type.webp",
+    "src": "assets/cars/jaguar-f-type.webp",
+    "query": "Jaguar F-Type, Palace Street - geograph.org.uk - 5314892.jpg",
+    "photo": {
+      "src": "assets/cars/jaguar-f-type.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaguar_F-Type,_Palace_Street_-_geograph.org.uk_-_5314892.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Hugh Venables",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "maserati/levante": {
+    "file": "maserati-levante.webp",
+    "src": "assets/cars/maserati-levante.webp",
+    "query": "Maserati Levante",
+    "photo": {
+      "src": "assets/cars/maserati-levante.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Maserati_Levante_3.0_SQ4_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "maserati/ghibli": {
+    "file": "maserati-ghibli.webp",
+    "src": "assets/cars/maserati-ghibli.webp",
+    "query": "Maserati Ghibli",
+    "photo": {
+      "src": "assets/cars/maserati-ghibli.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020-2021_Maserati_Ghibli_Trofeo_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "maserati/grecale": {
+    "file": "maserati-grecale.webp",
+    "src": "assets/cars/maserati-grecale.webp",
+    "query": "Maserati Grecale",
+    "photo": {
+      "src": "assets/cars/maserati-grecale.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_Maserati_Grecale_No-plate_rear_2024-07-26.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bentley/bentayga": {
+    "file": "bentley-bentayga.webp",
+    "src": "assets/cars/bentley-bentayga.webp",
+    "query": "Bentley Bentayga",
+    "photo": {
+      "src": "assets/cars/bentley-bentayga.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_Hybrid,_GIMS_2018,_Le_Grand-Saconnex_(1X7A1370).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bentley/continental-gt": {
+    "file": "bentley-continental-gt.webp",
+    "src": "assets/cars/bentley-continental-gt.webp",
+    "query": "Bentley Continental GT",
+    "photo": {
+      "src": "assets/cars/bentley-continental-gt.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bentley_Continental_GT,_IAA_2017,_Frankfurt_(1Y7A2192).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "ferrari/roma": {
+    "file": "ferrari-roma.webp",
+    "src": "assets/cars/ferrari-roma.webp",
+    "query": "Ferrari Roma",
+    "photo": {
+      "src": "assets/cars/ferrari-roma.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Ferrari_Roma_gfos25.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "ferrari/296-gtb": {
+    "file": "ferrari-296-gtb.webp",
+    "src": "assets/cars/ferrari-296-gtb.webp",
+    "query": "Ferrari 296 GTB",
+    "photo": {
+      "src": "assets/cars/ferrari-296-gtb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Ferrari_296_GTB_8.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lamborghini/urus": {
+    "file": "lamborghini-urus.webp",
+    "src": "assets/cars/lamborghini-urus.webp",
+    "query": "Lamborghini Urus",
+    "photo": {
+      "src": "assets/cars/lamborghini-urus.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Lamborghini_Urus_SE_PHEV_-_3996cc_4.0_(789PS)_PHEV_-_Nero_Helene_-_02-2025,_Front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Harvey Bold",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lamborghini/huracan": {
+    "file": "lamborghini-huracan.webp",
+    "src": "assets/cars/lamborghini-huracan.webp",
+    "query": "Салоники, Lamborghini Huracan 2015 возле Grand Hotel Palace (2).jpg",
+    "photo": {
+      "src": "assets/cars/lamborghini-huracan.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8,_Lamborghini_Huracan_2015_%D0%B2%D0%BE%D0%B7%D0%BB%D0%B5_Grand_Hotel_Palace_(2).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Nikolai Bulykin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "aston-martin/dbx": {
+    "file": "aston-martin-dbx.webp",
+    "src": "assets/cars/aston-martin-dbx.webp",
+    "query": "Aston Martin DBX",
+    "photo": {
+      "src": "assets/cars/aston-martin-dbx.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:An_2020_Aston_Martin_DBX_from_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "aston-martin/db11": {
+    "file": "aston-martin-db11.webp",
+    "src": "assets/cars/aston-martin-db11.webp",
+    "query": "Aston Martin DB11",
+    "photo": {
+      "src": "assets/cars/aston-martin-db11.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Aston_Martin_DB11_%E6%B2%AAG3SG29_rear_2024-11-23.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "S5A-0043",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "alfa-romeo/stelvio": {
+    "file": "alfa-romeo-stelvio.webp",
+    "src": "assets/cars/alfa-romeo-stelvio.webp",
+    "query": "Alfa Romeo Stelvio",
+    "photo": {
+      "src": "assets/cars/alfa-romeo-stelvio.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Alfa_Romeo_Stelvio_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "alfa-romeo/giulia": {
+    "file": "alfa-romeo-giulia.webp",
+    "src": "assets/cars/alfa-romeo-giulia.webp",
+    "query": "Alfa Romeo Giulia",
+    "photo": {
+      "src": "assets/cars/alfa-romeo-giulia.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Alfa_Romeo_Giulia_Sprint_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "cupra/formentor": {
+    "file": "cupra-formentor.webp",
+    "src": "assets/cars/cupra-formentor.webp",
+    "query": "Cupra Formentor",
+    "photo": {
+      "src": "assets/cars/cupra-formentor.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Cupra_Formentor_VZ3_TSi_4Drive_ABT.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "cupra/leon": {
+    "file": "cupra-leon.webp",
+    "src": "assets/cars/cupra-leon.webp",
+    "query": "2024 Cupra Leon VZ First Edition PHEV.jpg",
+    "photo": {
+      "src": "assets/cars/cupra-leon.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Cupra_Leon_VZ_First_Edition_PHEV.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "dacia/jogger": {
+    "file": "dacia-jogger.webp",
+    "src": "assets/cars/dacia-jogger.webp",
+    "query": "Dacia Jogger",
+    "photo": {
+      "src": "assets/cars/dacia-jogger.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dacia_Jogger_IAA_2021_1X7A0140.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "dacia/sandero": {
+    "file": "dacia-sandero.webp",
+    "src": "assets/cars/dacia-sandero.webp",
+    "query": "Dacia Sandero",
+    "photo": {
+      "src": "assets/cars/dacia-sandero.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Dacia_Sandero_Stepway_Prestige_TCE_1.0_Front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mini/cooper": {
+    "file": "mini-cooper.webp",
+    "src": "assets/cars/mini-cooper.webp",
+    "query": "2020 Mini John Cooper Works grey front.jpg",
+    "photo": {
+      "src": "assets/cars/mini-cooper.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_Mini_John_Cooper_Works_grey_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Throwawayacc222",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mini/countryman": {
+    "file": "mini-countryman.webp",
+    "src": "assets/cars/mini-countryman.webp",
+    "query": "2024 MINI Countryman Exclusive C - 1499cc 1.5 (170PS) Petrol - Smokey Green - 03-2024, Front.jpg",
+    "photo": {
+      "src": "assets/cars/mini-countryman.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_MINI_Countryman_Exclusive_C_-_1499cc_1.5_(170PS)_Petrol_-_Smokey_Green_-_03-2024,_Front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Harvey Bold",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "smart/1": {
+    "file": "smart-1.webp",
+    "src": "assets/cars/smart-1.webp",
+    "query": "Smart 1 Brabus IMG002.jpg",
+    "photo": {
+      "src": "assets/cars/smart-1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Smart_1_Brabus_IMG002.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Zotyefan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "smart/3": {
+    "file": "smart-3.webp",
+    "src": "assets/cars/smart-3.webp",
+    "query": "Smart #3",
+    "photo": {
+      "src": "assets/cars/smart-3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Smart_3_Brabus,_Auto_2025,_Zurich_(20251029-P1074522).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "polestar/2": {
+    "file": "polestar-2.webp",
+    "src": "assets/cars/polestar-2.webp",
+    "query": "Polestar 2",
+    "photo": {
+      "src": "assets/cars/polestar-2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Polestar_2.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "polestar/4": {
+    "file": "polestar-4.webp",
+    "src": "assets/cars/polestar-4.webp",
+    "query": "Polestar 4",
+    "photo": {
+      "src": "assets/cars/polestar-4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Polestar_4_by_Heico,_Auto_2025,_Zurich_(20251029-P1074284).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "baic/bj40": {
+    "file": "baic-bj40.webp",
+    "src": "assets/cars/baic-bj40.webp",
+    "query": "BAIC BJ40 - Front View.jpg",
+    "photo": {
+      "src": "assets/cars/baic-bj40.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:BAIC_BJ40_-_Front_View.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "(G)jabz",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kgm/torres": {
+    "file": "kgm-torres.webp",
+    "src": "assets/cars/kgm-torres.webp",
+    "query": "SsangYong Torres",
+    "photo": {
+      "src": "assets/cars/kgm-torres.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:SsangYong_Torres_Automesse_Ludwigsburg_2024_IMG_1442.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kia/ev6": {
+    "file": "kia-ev6.webp",
+    "src": "assets/cars/kia-ev6.webp",
+    "query": "Kia EV6",
+    "photo": {
+      "src": "assets/cars/undefined-ev6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Kia_EV6_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Corqe",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kia/ev9": {
+    "file": "kia-ev9.webp",
+    "src": "assets/cars/kia-ev9.webp",
+    "query": "Kia EV9",
+    "photo": {
+      "src": "assets/cars/undefined-ev9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kia_EV9,_IAA_Summit_2023,_Munich_(P1110905).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kia/niro": {
+    "file": "kia-niro.webp",
+    "src": "assets/cars/kia-niro.webp",
+    "query": "Kia-eNiro-front-right.jpg",
+    "photo": {
+      "src": "assets/cars/kia-niro.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kia-eNiro-front-right.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Jan Ainali",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kia/picanto": {
+    "file": "kia-picanto.webp",
+    "src": "assets/cars/kia-picanto.webp",
+    "query": "Kia Picanto",
+    "photo": {
+      "src": "assets/cars/kia-picanto.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_KIA_Picanto_X-Line_S_-_998cc_1.0_(65PS)_Petrol_-_Lime_Light_Metallic_-_10-2024,_Rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Harvey Bold",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "kia/mohave": {
+    "file": "kia-mohave.webp",
+    "src": "assets/cars/kia-mohave.webp",
+    "query": "Kia Mohave",
+    "photo": {
+      "src": "assets/cars/kia-mohave.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Kia_Mohave,_Aug_2025_04.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Retired electrician",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "hyundai/ioniq-5": {
+    "file": "hyundai-ioniq-5.webp",
+    "src": "assets/cars/hyundai-ioniq-5.webp",
+    "query": "Hyundai Ioniq 5",
+    "photo": {
+      "src": "assets/cars/hyundai-ioniq-5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Ioniq_5_Premium_EV_-_54kWh_(170PS)_Electric_-_Silver_-_02-2025,_Rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Harvey Bold",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "hyundai/ioniq-6": {
+    "file": "hyundai-ioniq-6.webp",
+    "src": "assets/cars/hyundai-ioniq-6.webp",
+    "query": "White Hyundai Ioniq 6 in Boston October 2025 1.jpg",
+    "photo": {
+      "src": "assets/cars/hyundai-ioniq-6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:White_Hyundai_Ioniq_6_in_Boston_October_2025_1.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "hyundai/bayon": {
+    "file": "hyundai-bayon.webp",
+    "src": "assets/cars/hyundai-bayon.webp",
+    "query": "Hyundai Bayon",
+    "photo": {
+      "src": "assets/cars/hyundai-bayon.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Bayon_1.0_T-GDi_48V_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Rutger van der Maar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "hyundai/venue": {
+    "file": "hyundai-venue.webp",
+    "src": "assets/cars/hyundai-venue.webp",
+    "query": "Hyundai Venue",
+    "photo": {
+      "src": "assets/cars/hyundai-venue.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Venue_base_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "hyundai/grandeur": {
+    "file": "hyundai-grandeur.webp",
+    "src": "assets/cars/hyundai-grandeur.webp",
+    "query": "Hyundai Grandeur GN7 Serenity White Pearl (26).jpg",
+    "photo": {
+      "src": "assets/cars/hyundai-grandeur.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_GN7_Serenity_White_Pearl_(26).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Damian B Oh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "honda/zr-v": {
+    "file": "honda-zr-v.webp",
+    "src": "assets/cars/honda-zr-v.webp",
+    "query": "Honda ZR-V",
+    "photo": {
+      "src": "assets/cars/honda-zr-v.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_ZR-V_e-HEV_Z_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "honda/vezel": {
+    "file": "honda-vezel.webp",
+    "src": "assets/cars/honda-vezel.webp",
+    "query": "Honda Vezel",
+    "photo": {
+      "src": "assets/cars/honda-vezel.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-2024_Honda_Vezel_e-HEV_X_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "honda/step-wgn": {
+    "file": "honda-step-wgn.webp",
+    "src": "assets/cars/honda-step-wgn.webp",
+    "query": "Honda Stepwgn",
+    "photo": {
+      "src": "assets/cars/honda-step-wgn.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_Step_WGN_(fifth_generation)_blue,_Aug_2025_02.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Retired electrician",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bmw/x2": {
+    "file": "bmw-x2.webp",
+    "src": "assets/cars/bmw-x2.webp",
+    "query": "BMW X2",
+    "photo": {
+      "src": "assets/cars/bmw-x2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X2_M35i_xDrive_Auto.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bmw/x4": {
+    "file": "bmw-x4.webp",
+    "src": "assets/cars/bmw-x4.webp",
+    "query": "BMW X4",
+    "photo": {
+      "src": "assets/cars/bmw-x4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X4_xDrive30i_M-Sport_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bmw/xm": {
+    "file": "bmw-xm.webp",
+    "src": "assets/cars/bmw-xm.webp",
+    "query": "BMW XM",
+    "photo": {
+      "src": "assets/cars/bmw-xm.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_XM_(2025)_Rear,_Cape_Town.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Husskeyy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bmw/ix": {
+    "file": "bmw-ix.webp",
+    "src": "assets/cars/bmw-ix.webp",
+    "query": "BMW iX",
+    "photo": {
+      "src": "assets/cars/bmw-ix.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-05-22_BMW_iX-M60_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Wikisympathisant",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "bmw/z4": {
+    "file": "bmw-z4.webp",
+    "src": "assets/cars/bmw-z4.webp",
+    "query": "BMW Z4",
+    "photo": {
+      "src": "assets/cars/bmw-z4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2004_BMW_Z4_2.5_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mercedes-benz/glb": {
+    "file": "mercedes-benz-glb.webp",
+    "src": "assets/cars/mercedes-benz-glb.webp",
+    "query": "Mercedes-Benz GLB",
+    "photo": {
+      "src": "assets/cars/mercedes-benz-glb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLB_China.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mercedes-benz/cla": {
+    "file": "mercedes-benz-cla.webp",
+    "src": "assets/cars/mercedes-benz-cla.webp",
+    "query": "Mercedes-Benz CLA",
+    "photo": {
+      "src": "assets/cars/mercedes-benz-cla.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_CLA_35_AMG_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mercedes-benz/cls": {
+    "file": "mercedes-benz-cls.webp",
+    "src": "assets/cars/mercedes-benz-cls.webp",
+    "query": "Mercedes-Benz CLS",
+    "photo": {
+      "src": "assets/cars/mercedes-benz-cls.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_CLS_63_S_rear_FOS21.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mercedes-benz/eqs": {
+    "file": "mercedes-benz-eqs.webp",
+    "src": "assets/cars/mercedes-benz-eqs.webp",
+    "query": "Mercedes-Benz EQS",
+    "photo": {
+      "src": "assets/cars/mercedes-benz-eqs.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQS_450%2B._IAA_2021,_Munich_(IAA10172).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mercedes-benz/eqe": {
+    "file": "mercedes-benz-eqe.webp",
+    "src": "assets/cars/mercedes-benz-eqe.webp",
+    "query": "Mercedes-Benz EQE",
+    "photo": {
+      "src": "assets/cars/mercedes-benz-eqe.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQE_002.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "JustAnotherCarDesigner",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "audi/q3": {
+    "file": "audi-q3.webp",
+    "src": "assets/cars/audi-q3.webp",
+    "query": "Audi Q3 F3 Wien 26 July 2020 JM (1).jpg",
+    "photo": {
+      "src": "assets/cars/audi-q3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_Q3_F3_Wien_26_July_2020_JM_(1).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Johannes Maximilian",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "audi/q4-e-tron": {
+    "file": "audi-q4-e-tron.webp",
+    "src": "assets/cars/audi-q4-e-tron.webp",
+    "query": "Audi Q4 e-tron",
+    "photo": {
+      "src": "assets/cars/audi-q4-e-tron.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_Q4_45_e-tron_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Aos.1905",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "audi/e-tron-gt": {
+    "file": "audi-e-tron-gt.webp",
+    "src": "assets/cars/audi-e-tron-gt.webp",
+    "query": "Audi e-tron GT",
+    "photo": {
+      "src": "assets/cars/audi-e-tron-gt.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_RS_e-tron_GT_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Corqe",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "audi/a5": {
+    "file": "audi-a5.webp",
+    "src": "assets/cars/audi-a5.webp",
+    "query": "Audi A5",
+    "photo": {
+      "src": "assets/cars/audi-a5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_A5_ABT_silver_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Throwawayacc222",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lexus/ux": {
+    "file": "lexus-ux.webp",
+    "src": "assets/cars/lexus-ux.webp",
+    "query": "Lexus UX",
+    "photo": {
+      "src": "assets/cars/lexus-ux.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Lexus_UX_200_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lexus/lbx": {
+    "file": "lexus-lbx.webp",
+    "src": "assets/cars/lexus-lbx.webp",
+    "query": "Lexus LBX",
+    "photo": {
+      "src": "assets/cars/lexus-lbx.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Lexus_LBX_Elegant_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "lexus/rz": {
+    "file": "lexus-rz.webp",
+    "src": "assets/cars/lexus-rz.webp",
+    "query": "2023 Lexus RZ 450e in Iridium, front left.jpg",
+    "photo": {
+      "src": "assets/cars/lexus-rz.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Lexus_RZ_450e_in_Iridium,_front_left.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "volkswagen/id-4": {
+    "file": "volkswagen-id-4.webp",
+    "src": "assets/cars/volkswagen-id-4.webp",
+    "query": "Volkswagen ID.4",
+    "photo": {
+      "src": "assets/cars/volkswagen-id-4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_X_(side).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Fiver, der Hellseher",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "volkswagen/id-6": {
+    "file": "volkswagen-id-6.webp",
+    "src": "assets/cars/volkswagen-id-6.webp",
+    "query": "Volkswagen ID.6",
+    "photo": {
+      "src": "assets/cars/volkswagen-id-6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_ID.6_Crozz,_rear_left,_06-20-2024.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "volkswagen/id-3": {
+    "file": "volkswagen-id-3.webp",
+    "src": "assets/cars/volkswagen-id-3.webp",
+    "query": "Volkswagen ID.3",
+    "photo": {
+      "src": "assets/cars/volkswagen-id-3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_(2023)_IMG_7973.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "volkswagen/amarok": {
+    "file": "volkswagen-amarok.webp",
+    "src": "assets/cars/volkswagen-amarok.webp",
+    "query": "Volkswagen Amarok",
+    "photo": {
+      "src": "assets/cars/volkswagen-amarok.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_II_Dark_Label_IAA_Transportation_2026_(DSC7053).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "volkswagen/caddy": {
+    "file": "volkswagen-caddy.webp",
+    "src": "assets/cars/volkswagen-caddy.webp",
+    "query": "2017 Volkswagen Caddy Maxi C20 Life TDi S 2.0 Front.jpg",
+    "photo": {
+      "src": "assets/cars/volkswagen-caddy.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Caddy_Maxi_C20_Life_TDi_S_2.0_Front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "nissan/ariya": {
+    "file": "nissan-ariya.webp",
+    "src": "assets/cars/nissan-ariya.webp",
+    "query": "Nissan Ariya",
+    "photo": {
+      "src": "assets/cars/nissan-ariya.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Ariya_Advance_Front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "nissan/terra": {
+    "file": "nissan-terra.webp",
+    "src": "assets/cars/nissan-terra.webp",
+    "query": "Nissan Terra",
+    "photo": {
+      "src": "assets/cars/nissan-terra.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Terra_2.5_VL_Sport_4x2_in_Stealth_Pearl_Gray,_front_left,_05-25-2024.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "nissan/armada": {
+    "file": "nissan-armada.webp",
+    "src": "assets/cars/nissan-armada.webp",
+    "query": "Nissan Armada",
+    "photo": {
+      "src": "assets/cars/nissan-armada.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nissan_Armada_Back_P4220649.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "nissan/pathfinder": {
+    "file": "nissan-pathfinder.webp",
+    "src": "assets/cars/nissan-pathfinder.webp",
+    "query": "Nissan Pathfinder",
+    "photo": {
+      "src": "assets/cars/nissan-pathfinder.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Nissan_Pathfinder_rear_view.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Deathpallie325",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mitsubishi/l200": {
+    "file": "mitsubishi-l200.webp",
+    "src": "assets/cars/mitsubishi-l200.webp",
+    "query": "Mitsubishi L200",
+    "photo": {
+      "src": "assets/cars/mitsubishi-l200.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:1994_Mitsubishi_L200_Crew_Cab_2.5TD_4WD,_Lisbon_(front_left).jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mitsubishi/xpander": {
+    "file": "mitsubishi-xpander.webp",
+    "src": "assets/cars/mitsubishi-xpander.webp",
+    "query": "Mitsubishi Xpander",
+    "photo": {
+      "src": "assets/cars/mitsubishi-xpander.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xpander_1.5_GLS_in_Red_Metallic,_front_right,_05-31-2024.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mitsubishi/xforce": {
+    "file": "mitsubishi-xforce.webp",
+    "src": "assets/cars/mitsubishi-xforce.webp",
+    "query": "Mitsubishi Xforce",
+    "photo": {
+      "src": "assets/cars/mitsubishi-xforce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xforce_Ultimate_(front),_Pakuwon_Mall,_West_Surabaya.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Alex Neman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mazda/cx-60": {
+    "file": "mazda-cx-60.webp",
+    "src": "assets/cars/mazda-cx-60.webp",
+    "query": "Mazda CX-60",
+    "photo": {
+      "src": "assets/cars/mazda-cx-60.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Mazda_CX-60_GT_PHEV_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mazda/cx-80": {
+    "file": "mazda-cx-80.webp",
+    "src": "assets/cars/mazda-cx-80.webp",
+    "query": "Mazda CX-80",
+    "photo": {
+      "src": "assets/cars/mazda-cx-80.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-80_Pure_3.3_front.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mazda/mx-5": {
+    "file": "mazda-mx-5.webp",
+    "src": "assets/cars/mazda-mx-5.webp",
+    "query": "Mazda MX-5",
+    "photo": {
+      "src": "assets/cars/mazda-mx-5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_Miata_with_front-end_bra,_Strathroy,_Ontario,_2026-05-17.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "mazda/cx-3": {
+    "file": "mazda-cx-3.webp",
+    "src": "assets/cars/mazda-cx-3.webp",
+    "query": "2018 Mazda CX-3 Sport Nav+ 4X4 2.0 Rear.jpg",
+    "photo": {
+      "src": "assets/cars/mazda-cx-3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Mazda_CX-3_Sport_Nav%2B_4X4_2.0_Rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  },
+  "subaru/crosstrek": {
+    "file": "subaru-crosstrek.webp",
+    "src": "assets/cars/subaru-crosstrek.webp",
+    "query": "Subaru Crosstrek",
+    "photo": {
+      "src": "assets/cars/subaru-crosstrek.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Subaru_Crosstrek_Limited_Black_rear.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "level": "model",
+      "note": "Открытое фото модели; конкретное поколение может отличаться"
+    }
+  }
+}

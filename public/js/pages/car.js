@@ -2,7 +2,7 @@ import { icon } from '../icons.js';
 import {
   state, esc, getBrand, getModel, getGeneration, groups, groupInfo, popularGeneration, gensWord,
   modelsWord, plural, fromPrice, money, minPrice, servicePrice, findService, bookingUrl, catalogUrl,
-  bodyKind, formatDateHuman,
+  bodyKind, formatDateHuman, carsharingEntry, carsharingEntryAvailable, carsharingCities, carsharingTariff,
 } from '../store.js';
 import { breadcrumbsHtml, carImageHtml, photoCaption, imageBadge, carPickerHtml } from '../ui.js';
 
@@ -25,6 +25,21 @@ function uniqueBodies(gens) {
 function interiorPrice(groupId) {
   const svc = findService('interior-detailing');
   return svc ? servicePrice(svc, groupId) : null;
+}
+
+function carsharingStripHtml(brand, model, compact = false) {
+  const entry = carsharingEntry(brand.id, model.id);
+  if (!entry?.enabled) return '';
+  const cities = carsharingCities();
+  const available = cities.filter((c) => carsharingEntryAvailable(entry, c.id));
+  const tariff = carsharingTariff(model.group);
+  const labels = cities.map((c) => `${c.name}: ${carsharingEntryAvailable(entry, c.id) ? 'в доступе' : 'недоступна'}`).join(' · ');
+  return `<div class="car-cs-strip${compact ? ' is-compact' : ''}">
+    <span class="cs-status ${available.length ? 'is-available' : 'is-unavailable'}">${available.length ? 'В доступе в каршеринге' : 'Недоступна в каршеринге'}</span>
+    <span class="car-cs-text">${esc(labels)}</span>
+    ${tariff ? `<span class="car-cs-price">от ${money(tariff.daily)} / сутки</span>` : ''}
+    <a class="car-cs-link" href="/carsharing">Подробнее ${icon('arrowUpRight', 14)}</a>
+  </div>`;
 }
 
 function ctaCardHtml({ brand, model, groupId, gen = null }) {
@@ -103,6 +118,7 @@ function brandLevel(brand) {
         <span class="car-brand">${esc(g.name)} — ${esc(g.title)}</span>
         <h3>${esc(model.name)}</h3>
         <p class="model-card-meta">${esc(gensWord(model.generations.length))} · ${esc(yearRangeOf(model))} · ${esc(uniqueBodies(model.generations).slice(0, 2).join(', '))}</p>
+        ${carsharingStripHtml(brand, model, true)}
         <div class="model-card-foot">
           <span class="model-card-price">Химчистка салона<strong>${price !== null ? fromPrice(price) : 'по запросу'}</strong></span>
           <span class="model-card-arrow">${icon('arrowUpRight', 18)}</span>
@@ -185,6 +201,7 @@ function modelLevel(brand, model) {
                 <span class="chip">${esc(yearRangeOf(model))}</span>
                 ${uniqueBodies(gens).slice(0, 3).map((b) => `<span class="chip">${esc(b)}</span>`).join('')}
               </div>
+              ${carsharingStripHtml(brand, model)}
               ${photo ? photoCaption(photo) : ''}
             </div>
           </article>
@@ -241,6 +258,7 @@ function genLevel(brand, model, gen) {
                 <span class="chip">${esc(gen.years)}</span>
                 <span class="chip">${esc(gen.body)}</span>
               </div>
+              ${carsharingStripHtml(brand, model)}
               ${photo ? photoCaption(photo) : ''}
             </div>
           </article>

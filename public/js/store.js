@@ -132,6 +132,12 @@ export function modelImage(model, gen = null) {
   return { src: `/assets/placeholders/${kind}.svg`, isPlaceholder: true, photo: null };
 }
 
+export function imgSrc(src) {
+  const s = String(src || '');
+  if (s.startsWith('data:') || s.startsWith('http://') || s.startsWith('https://')) return s;
+  return `/${s.replace(/^\//, '')}`;
+}
+
 export function brandMonogram(name = '') {
   const cleaned = name.replace(/\(.*?\)/g, '').replace(/[^A-Za-zА-Яа-яЁё0-9]/g, ' ').trim();
   const parts = cleaned.split(/\s+/).filter(Boolean);
@@ -151,6 +157,62 @@ export function catalogStats() {
   const generations = brands.reduce((n, b) => n + b.models.reduce((k, m) => k + m.generations.length, 0), 0);
   const photos = brands.reduce((n, b) => n + b.models.filter((m) => m.photo).length, 0);
   return { brands: brands.length, models, generations, photos };
+}
+
+/* ---------- carsharing ---------- */
+export function carsharingData() {
+  return state.catalog?.carsharing || null;
+}
+
+export function carsharingTariffs() {
+  return Array.isArray(carsharingData()?.tariffs) ? carsharingData().tariffs : [];
+}
+
+export function carsharingTariff(id) {
+  const list = carsharingTariffs();
+  return list.find((t) => t.id === id) || list.find((t) => t.id === 'c') || list[0] || null;
+}
+
+export function carsharingCities() {
+  const list = carsharingData()?.cities;
+  if (Array.isArray(list) && list.length) return list;
+  return (state.settings?.cities || []).map((c) => ({ id: c.id, name: c.name }));
+}
+
+export function carsharingEntry(brandId, modelId) {
+  const items = carsharingData()?.items;
+  if (!items || !brandId || !modelId) return null;
+  return items[`${brandId}/${modelId}`] || null;
+}
+
+export function carsharingEntryAvailable(entry, cityId) {
+  return Boolean(entry && cityId && entry.cities && entry.cities[cityId]);
+}
+
+export function carsharingActiveEntries() {
+  const out = [];
+  for (const brand of state.catalog?.brands || []) {
+    for (const model of brand.models || []) {
+      const entry = carsharingEntry(brand.id, model.id);
+      if (!entry?.enabled) continue;
+      const gen = popularGeneration(model) || model.generations?.[0] || null;
+      const tariff = carsharingTariff(model.group);
+      out.push({
+        key: `${brand.id}/${model.id}`,
+        brand,
+        model,
+        gen,
+        entry,
+        tariff,
+        group: groupInfo(model.group),
+      });
+    }
+  }
+  return out;
+}
+
+export function carsharingCarsCountByCity(cityId) {
+  return carsharingActiveEntries().filter((x) => carsharingEntryAvailable(x.entry, cityId)).length;
 }
 
 export function featuredCars(limit = 6) {
@@ -269,4 +331,8 @@ export function bookingUrl({ brandId, modelId, genId, serviceId, city } = {}) {
 export function catalogUrl(brandId, modelId, genId) {
   const parts = ['/catalog', brandId, modelId, genId].filter(Boolean);
   return parts.join('/');
+}
+
+export function carsharingUrl(city) {
+  return city ? `/carsharing?city=${encodeURIComponent(city)}` : '/carsharing';
 }

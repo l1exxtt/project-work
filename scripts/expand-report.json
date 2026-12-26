@@ -1,0 +1,282 @@
+{
+  "added": [
+    {
+      "key": "kia/niro",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Kia_Niro_EX_Touring_window_sticker.jpg",
+      "author": "Corqe",
+      "license": "CC0"
+    },
+    {
+      "key": "kia/picanto",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_KIA_Picanto_X-Line_S_-_998cc_1.0_(65PS)_Petrol_-_Lime_Light_Metallic_-_10-2024,_Rear.jpg",
+      "author": "Harvey Bold",
+      "license": "CC0"
+    },
+    {
+      "key": "kia/mohave",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Kia_Mohave,_Aug_2025_04.jpg",
+      "author": "Retired electrician",
+      "license": "CC0"
+    },
+    {
+      "key": "hyundai/ioniq-5",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Ioniq_5_Premium_EV_-_54kWh_(170PS)_Electric_-_Silver_-_02-2025,_Rear.jpg",
+      "author": "Harvey Bold",
+      "license": "CC0"
+    },
+    {
+      "key": "hyundai/ioniq-6",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyundai_ioniq_6_N_Drift_Car_2025.jpg",
+      "author": "Calreyn88",
+      "license": "CC0"
+    },
+    {
+      "key": "hyundai/bayon",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Bayon_1.0_T-GDi_48V_front.jpg",
+      "author": "Rutger van der Maar",
+      "license": "CC BY 2.0"
+    },
+    {
+      "key": "hyundai/venue",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Venue_base_rear.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "hyundai/grandeur",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_2010s_and_2000s.jpg",
+      "author": "Ox1997cow",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "key": "honda/zr-v",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_ZR-V_e-HEV_Z_rear.jpg",
+      "author": "TTTNIS",
+      "license": "CC0"
+    },
+    {
+      "key": "honda/vezel",
+      "source": "https://commons.wikimedia.org/wiki/File:2021-2024_Honda_Vezel_e-HEV_X_rear.jpg",
+      "author": "TTTNIS",
+      "license": "CC0"
+    },
+    {
+      "key": "honda/step-wgn",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_Step_WGN_(fifth_generation)_blue,_Aug_2025_02.jpg",
+      "author": "Retired electrician",
+      "license": "CC0"
+    },
+    {
+      "key": "bmw/x2",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X2_M35i_xDrive_Auto.jpg",
+      "author": "Calreyn88",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "bmw/x4",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X4_xDrive30i_M-Sport_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "bmw/xm",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_XM_(2025)_Rear,_Cape_Town.jpg",
+      "author": "Husskeyy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "bmw/ix",
+      "source": "https://commons.wikimedia.org/wiki/File:2022-05-22_BMW_iX-M60_rear.jpg",
+      "author": "Wikisympathisant",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "bmw/z4",
+      "source": "https://commons.wikimedia.org/wiki/File:2004_BMW_Z4_2.5_rear.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mercedes-benz/glb",
+      "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLB_China.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mercedes-benz/cla",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_CLA_35_AMG_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mercedes-benz/cls",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_CLS_63_S_rear_FOS21.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mercedes-benz/eqs",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQS_450%2B._IAA_2021,_Munich_(IAA10172).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mercedes-benz/eqe",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQE_002.jpg",
+      "author": "JustAnotherCarDesigner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "audi/q3",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_Q3,_IAA_25,_Munich_(20250908-P1049858).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "audi/q4-e-tron",
+      "source": "https://commons.wikimedia.org/wiki/File:Audi_Q4_45_e-tron_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg",
+      "author": "Aos.1905",
+      "license": "CC BY 4.0"
+    },
+    {
+      "key": "audi/e-tron-gt",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_RS_e-tron_GT_rear.jpg",
+      "author": "Corqe",
+      "license": "CC0"
+    },
+    {
+      "key": "audi/a5",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_A5_ABT_silver_rear.jpg",
+      "author": "Throwawayacc222",
+      "license": "CC0"
+    },
+    {
+      "key": "lexus/ux",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Lexus_UX_200_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "lexus/lbx",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Lexus_LBX_Elegant_rear.jpg",
+      "author": "TTTNIS",
+      "license": "CC0"
+    },
+    {
+      "key": "lexus/rz",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Lexus_RZ_450e_information_sign.jpg",
+      "author": "Corqe",
+      "license": "CC0"
+    },
+    {
+      "key": "volkswagen/id-4",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_X_(side).jpg",
+      "author": "Fiver, der Hellseher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "volkswagen/id-6",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_ID.6_Crozz,_rear_left,_06-20-2024.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "volkswagen/id-3",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_(2023)_IMG_7973.jpg",
+      "author": "Alexander-93",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "volkswagen/amarok",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_II_Dark_Label_IAA_Transportation_2026_(DSC7053).jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "volkswagen/caddy",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC06096_FISU,_Volkswagen_Caddy,_Berufsrettung_Wien,_Front_Right,_2023-10.jpg",
+      "author": "Aciarium",
+      "license": "CC BY 4.0"
+    },
+    {
+      "key": "nissan/ariya",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Ariya_Advance_Front.jpg",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "nissan/terra",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Terra_2.5_VL_Sport_4x2_in_Stealth_Pearl_Gray,_front_left,_05-25-2024.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "nissan/armada",
+      "source": "https://commons.wikimedia.org/wiki/File:Nissan_Armada_Back_P4220649.jpg",
+      "author": "Alexander Migl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "nissan/pathfinder",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Nissan_Pathfinder_rear_view.jpg",
+      "author": "Deathpallie325",
+      "license": "CC BY 4.0"
+    },
+    {
+      "key": "mitsubishi/l200",
+      "source": "https://commons.wikimedia.org/wiki/File:1994_Mitsubishi_L200_Crew_Cab_2.5TD_4WD,_Lisbon_(front_left).jpg",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "key": "mitsubishi/xpander",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xpander_1.5_GLS_in_Red_Metallic,_front_right,_05-31-2024.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mitsubishi/xforce",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xforce_Ultimate_(front),_Pakuwon_Mall,_West_Surabaya.jpg",
+      "author": "Alex Neman",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mazda/cx-60",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Mazda_CX-60_GT_PHEV_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mazda/cx-80",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-80_Pure_3.3_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mazda/mx-5",
+      "source": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_Miata_with_front-end_bra,_Strathroy,_Ontario,_2026-05-17.jpg",
+      "author": "Chris Woodrich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "mazda/cx-3",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-80_Pure_3.3_front.jpg",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "key": "subaru/crosstrek",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_Subaru_Crosstrek_Limited_Black_rear.jpg",
+      "author": "TTTNIS",
+      "license": "CC0"
+    }
+  ],
+  "skipped": [
+    "toyota/sequoia (Toyota Sequoia)",
+    "toyota/tundra (Toyota Tundra)",
+    "toyota/4runner (Toyota 4Runner)",
+    "toyota/crown (Toyota Crown)",
+    "toyota/bz4x (Toyota bZ4X)"
+  ],
+  "errors": []
+}

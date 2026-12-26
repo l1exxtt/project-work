@@ -218,6 +218,60 @@ function cleanString(value, max = 200) {
   return String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
+function validateCatalog(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 'Некорректная структура каталога';
+  if (!Array.isArray(payload.brands) || !payload.brands.length) return 'В каталоге нет марок';
+  if (!Array.isArray(payload.groups) || !payload.groups.length) return 'В каталоге нет классов автомобилей';
+  const groupIds = new Set(payload.groups.map((g) => g && g.id));
+  const brandIds = new Set();
+  const carCount = { brands: 0, models: 0 };
+  for (const brand of payload.brands) {
+    if (!brand || typeof brand !== 'object') return 'Некорректная марка в каталоге';
+    if (typeof brand.id !== 'string' || !/^[a-z0-9-]{2,40}$/.test(brand.id)) return 'Некорректный id марки';
+    if (brandIds.has(brand.id)) return `Марка ${brand.id} повторяется`;
+    brandIds.add(brand.id);
+    if (!cleanString(brand.name) || !Array.isArray(brand.models)) return `Некорректные данные марки ${brand.id}`;
+    const modelIds = new Set();
+    for (const model of brand.models) {
+      if (!model || typeof model !== 'object') return `Некорректная модель в марке ${brand.name}`;
+      if (typeof model.id !== 'string' || !/^[a-z0-9-]{1,60}$/.test(model.id)) return `Некорректный id модели в марке ${brand.name}`;
+      if (modelIds.has(model.id)) return `Модель ${model.id} повторяется в марке ${brand.name}`;
+      modelIds.add(model.id);
+      if (!cleanString(model.name)) return `У модели нет названия в марке ${brand.name}`;
+      if (!groupIds.has(model.group)) return `Неизвестный класс у ${brand.name} ${model.name}`;
+      if (!Array.isArray(model.generations) || !model.generations.length) return `У ${brand.name} ${model.name} нет поколений`;
+      for (const gen of model.generations) {
+        if (!gen || typeof gen.id !== 'string' || !cleanString(gen.name)) return `Некорректное поколение у ${brand.name} ${model.name}`;
+        if (!Number.isFinite(Number(gen.yearFrom))) return `У ${brand.name} ${model.name} не указан год начала выпуска`;
+      }
+      const photo = model.photo;
+      if (photo !== undefined && photo !== null) {
+        if (typeof photo !== 'object') return `Некорректное фото у ${brand.name} ${model.name}`;
+        const src = String(photo.src || '');
+        if (src.length > 1_200_000) return `Слишком большое фото у ${brand.name} ${model.name}`;
+        if (src && !/^(data:image\/(?:webp|jpeg|jpg|png);base64,|https?:\/\/|\/|assets\/)/i.test(src)) return `Недопустимый источник фото у ${brand.name} ${model.name}`;
+      }
+      carCount.models += 1;
+    }
+    carCount.brands += 1;
+  }
+  if (payload.carsharing !== undefined) {
+    const cs = payload.carsharing;
+    if (!cs || typeof cs !== 'object' || (cs.items !== undefined && (typeof cs.items !== 'object' || Array.isArray(cs.items)))) return 'Некорректный раздел каршеринга';
+    for (const [key, entry] of Object.entries(cs.items || {})) {
+      if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(key)) return `Некорректный ключ каршеринга: ${key}`;
+      if (!brandIds.has(key.split('/')[0])) return `Каршеринг ссылается на неизвестную марку: ${key}`;
+      if (!entry || typeof entry !== 'object') return `Некорректная запись каршеринга: ${key}`;
+      if (entry.note !== undefined && (typeof entry.note !== 'string' || entry.note.length > 220)) return `Слишком длинный комментарий каршеринга: ${key}`;
+      for (const [, v] of Object.entries(entry.cities || {})) {
+        if (typeof v !== 'boolean') return `Некорректная доступность по городам: ${key}`;
+      }
+    }
+  }
+  if (carCount.models > 2000) return 'Слишком много автомобилей в каталоге';
+  return '';
+}
+
 function validatePrices(payload) {
   if (!payload || !Array.isArray(payload.categories) || !payload.categories.length) return 'Некорректная структура прайса';
   const current = getPrices();
@@ -500,6 +554,15 @@ async function handleApi(req, res, url) {
       writeJson(FILES.settings, settings);
       return send(res, 200, { ok: true, settings: publicSettings(settings) });
     }
+    if (method === 'PUT' && pathname === '/api/admin/catalog') {
+      let body;
+      try { body = await readBody(req, 8 * 1024 * 1024); } catch (err) { return sendError(res, err.status || 400, err.status === 413 ? 'Каталог с фото слишком большой' : 'Некорректный запрос'); }
+      const err = validateCatalog(body);
+      if (err) return sendError(res, 400, err);
+      body.generatedAt = new Date().toISOString();
+      writeJson(FILES.catalog, body);
+      return send(res, 200, { ok: true, catalog: body });
+    }
     return sendError(res, 404, 'Не найдено');
   }
 
@@ -529,7 +592,11 @@ function seoForPath(pathname, origin) {
   let canonicalPath = '/';
   let pageType = 'website';
 
-  if (segments[0] === 'prices') {
+  if (segments[0] === 'carsharing') {
+    title = `Каршеринг в Махачкале и Каспийске — ${brandName}`;
+    description = 'Демо-витрина каршеринга Lazur Detail: автомобили из каталога, тарифы по классам и доступность в Махачкале и Каспийске. Заявка без онлайн-оплаты.';
+    canonicalPath = '/carsharing';
+  } else if (segments[0] === 'prices') {
     title = `Услуги и цены на детейлинг — ${brandName} | Махачкала и Каспийск`;
     description = 'Цены на химчистку салона, полировку, керамику, мойку и комплексный детейлинг. Стоимость зависит от класса автомобиля. Онлайн-запись.';
     canonicalPath = '/prices';
@@ -607,7 +674,7 @@ function injectSeo(html, seo, settings) {
 
 function sitemapXml(origin) {
   const catalog = getCatalog();
-  const urls = ['/', '/prices', '/catalog', '/booking', '/credits', '/privacy'];
+  const urls = ['/', '/prices', '/catalog', '/carsharing', '/booking', '/credits', '/privacy'];
   for (const brand of catalog.brands || []) {
     urls.push(`/catalog/${brand.id}`);
     for (const model of brand.models || []) {

@@ -1,7 +1,8 @@
 import { icon } from '../icons.js';
 import {
   state, esc, catalogStats, featuredCars, popularGeneration, fromPrice, minPrice,
-  findService, catalogUrl, bookingUrl, plural,
+  findService, catalogUrl, bookingUrl, plural, carsharingActiveEntries, carsharingCities,
+  carsharingEntryAvailable, carsharingTariffs, imgSrc,
 } from '../store.js';
 import { carPickerHtml, carImageHtml } from '../ui.js';
 
@@ -30,6 +31,46 @@ export function homePage() {
   const categories = state.prices?.categories || [];
   const featured = featuredList(5);
   const cities = state.settings?.cities || [];
+  const csEntries = carsharingActiveEntries();
+  const csCities = carsharingCities();
+  const csAvailable = csEntries.filter((x) => csCities.some((c) => carsharingEntryAvailable(x.entry, c.id)));
+  const csHero = csAvailable.find((x) => x.key === 'lixiang/l7') || csAvailable.find((x) => x.model.photo && x.gen) || csAvailable[0] || csEntries.find((x) => x.model.photo) || null;
+  const csPhoto = csHero ? (csHero.gen?.photo || csHero.model.photo)?.src : '';
+  const csDaily = carsharingTariffs().map((t) => Number(t.daily)).filter((n) => Number.isFinite(n) && n > 0);
+  const csMin = csDaily.length ? Math.min(...csDaily) : null;
+  const csCityCounts = csCities.map((c) => ({
+    ...c,
+    count: csEntries.filter((x) => carsharingEntryAvailable(x.entry, c.id)).length,
+  }));
+  const csSection = csEntries.length ? `<section class="swiss-carsharing" id="carsharing">
+      <div class="container">
+        <header class="swiss-section-head reveal">
+          <div class="swiss-kicker"><span>Каршеринг</span><b>06</b></div>
+          <h2>Город в твоём<br>ритме.</h2>
+          <a class="swiss-text-link" href="/carsharing">Открыть витрину <span>↗</span></a>
+        </header>
+        <div class="swiss-cs-grid">
+          <a class="swiss-cs-media reveal" href="/carsharing" aria-label="Открыть витрину каршеринга">
+            ${csPhoto ? `<img src="${esc(imgSrc(csPhoto))}" alt="${esc(csHero ? `${csHero.brand.name} ${csHero.model.name}` : 'Автомобиль каршеринга')}" loading="lazy" decoding="async">` : ''}
+            <span class="swiss-cs-badge">${csAvailable.length} ${plural(csAvailable.length, 'авто', 'авто', 'авто')} в доступе</span>
+            ${csHero ? `<span class="swiss-cs-caption">${esc(csHero.brand.name)} ${esc(csHero.model.name)} · ${esc(csHero.tariff?.name || csHero.group.name)}</span>` : ''}
+          </a>
+          <div class="swiss-cs-copy reveal">
+            <p>Те же автомобили из каталога — теперь в аренду. Проверьте доступность в Махачкале и Каспийске, выберите класс и оставьте предварительную заявку без онлайн-оплаты.</p>
+            <div class="swiss-cs-stats">
+              <div><strong>${csAvailable.length}</strong><span>${plural(csAvailable.length, 'авто', 'авто', 'авто')} в доступе</span></div>
+              <div><strong>${csCities.length}</strong><span>${plural(csCities.length, 'город', 'города', 'городов')}</span></div>
+              ${csMin !== null ? `<div><strong>от ${moneyRu(csMin)}</strong><span>за сутки</span></div>` : ''}
+            </div>
+            <div class="swiss-cs-cities">${csCityCounts.map((c) => `<a class="swiss-cs-city" href="/carsharing?city=${esc(c.id)}">${esc(c.name)} <span>${c.count} ${plural(c.count, 'авто', 'авто', 'авто')}</span></a>`).join('')}</div>
+            <div class="swiss-cs-actions">
+              <a class="swiss-button swiss-button-light" href="/carsharing">Выбрать автомобиль <span>↗</span></a>
+              <a class="swiss-text-link" href="/catalog">Весь каталог <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>` : '';
 
   const featuredGallery = featured.map(({ brand, model, gen }, index) => {
     const size = index === 0 ? 'gallery-lead' : index === 3 ? 'gallery-wide' : '';
@@ -73,7 +114,7 @@ export function homePage() {
       <div class="swiss-service-price">
         <span>${minimum !== null ? 'от ' + moneyRu(minimum) : 'По запросу'}</span>
       </div>
-      ${preview ? `<span class="swiss-service-preview" aria-hidden="true"><img src="/${esc(preview)}" alt="" loading="lazy" decoding="async"></span>` : ''}
+      ${preview ? `<span class="swiss-service-preview" aria-hidden="true"><img src="${esc(imgSrc(preview))}" alt="" loading="lazy" decoding="async"></span>` : ''}
       <span class="swiss-service-arrow">↗</span>
     </a>`;
   }).join('');
@@ -205,10 +246,12 @@ export function homePage() {
       </div>
     </section>
 
+    ${csSection}
+
     <section class="swiss-locations" id="locations">
       <div class="container">
         <header class="swiss-location-head reveal">
-          <div class="swiss-kicker"><span>Студии</span><b>06</b></div>
+          <div class="swiss-kicker"><span>Студии</span><b>07</b></div>
           <h2>Два города.<br>Единый стандарт.</h2>
         </header>
         <div class="swiss-location-grid">${locations}</div>
@@ -218,7 +261,7 @@ export function homePage() {
     <section class="swiss-faq" id="faq">
       <div class="container swiss-faq-grid">
         <header class="reveal">
-          <div class="swiss-kicker"><span>Вопросы</span><b>07</b></div>
+          <div class="swiss-kicker"><span>Вопросы</span><b>08</b></div>
           <h2>Важно<br>знать.</h2>
         </header>
         <div class="swiss-faq-list">${faqHtml}</div>

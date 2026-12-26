@@ -23,13 +23,36 @@ let index = fs.readFileSync(indexPath, 'utf8')
   .replace('href="/css/styles.css"', 'href="./css/styles.css"')
   .replace('href="/css/premium-effects.css"', 'href="./css/premium-effects.css"')
   .replace('href="/css/swiss-redesign.css"', 'href="./css/swiss-redesign.css"')
+  .replace('href="/css/graphite.css"', 'href="./css/graphite.css"')
   .replace('src="/js/app.js"', 'src="./js/app.js"');
 fs.writeFileSync(indexPath, index);
 fs.copyFileSync(indexPath, path.join(docsDir, '404.html'));
 
-for (const dir of ['catalog', 'prices', 'booking', 'zapis', 'credits', 'privacy', 'admin']) {
-  fs.mkdirSync(path.join(docsDir, dir), { recursive: true });
-  fs.copyFileSync(indexPath, path.join(docsDir, dir, 'index.html'));
+function writeRouteHtml(relDir, depth) {
+  const dir = path.join(docsDir, ...relDir.split('/'));
+  fs.mkdirSync(dir, { recursive: true });
+  const html = index.replace('<base href="./">', `<base href="${'../'.repeat(depth)}">`);
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+}
+
+for (const dir of ['catalog', 'prices', 'booking', 'zapis', 'credits', 'privacy', 'admin', 'carsharing']) {
+  writeRouteHtml(dir, 1);
+}
+
+{
+  const catalogData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'catalog.json'), 'utf8'));
+  for (const brand of catalogData.brands || []) {
+    if (!/^[a-z0-9-]+$/i.test(brand.id || '')) continue;
+    writeRouteHtml(`catalog/${brand.id}`, 2);
+    for (const model of brand.models || []) {
+      if (!/^[a-z0-9-]+$/i.test(model.id || '')) continue;
+      writeRouteHtml(`catalog/${brand.id}/${model.id}`, 3);
+      for (const gen of model.generations || []) {
+        if (!/^[a-z0-9-]+$/i.test(gen.id || '')) continue;
+        writeRouteHtml(`catalog/${brand.id}/${model.id}/${gen.id}`, 4);
+      }
+    }
+  }
 }
 
 fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
@@ -44,6 +67,7 @@ store = store
   .replaceAll('`/api/settings?t=${Date.now()}`', '`/data/settings.json?t=${Date.now()}`')
   .replaceAll("const res = await fetch(path, { headers: { Accept: 'application/json' } });", "const isStaticApi = path.startsWith('/api/');\n  if (isStaticApi) throw Object.assign(new Error('Сервер записи недоступен на статической публикации'), { status: 503 });\n  const res = await fetch(path, { headers: { Accept: 'application/json' } });");
 store = store
+  .replace("return `/${s.replace(/^\\//, '')}`;", "return `./${s.replace(/^\\//, '')}`;")
   .replaceAll("'/data/catalog.json'", "'./data/catalog.json'")
   .replaceAll("'/data/prices.json'", "'./data/prices.json'")
   .replaceAll("'/data/settings.json'", "'./data/settings.json'")
@@ -55,7 +79,7 @@ store = store
 
 export async function loadCore(force = false) {`)
   .replace("export async function apiSend(method, path, body, token = '') {", "export async function apiSend(method, path, body, token = '') {\n  if (path.startsWith('/api/')) throw Object.assign(new Error('API недоступен в статическом демо-режиме'), { status: 503 });")
-  .replace('state.prices = prices;\n  state.settings = settings;', "state.prices = readStaticOverride('lazur_static_prices', prices);\n  state.settings = readStaticOverride('lazur_static_settings', settings);")
+  .replace('state.prices = prices;\n  state.settings = settings;', "state.catalog = readStaticOverride('lazur_static_catalog', catalog);\n  state.prices = readStaticOverride('lazur_static_prices', prices);\n  state.settings = readStaticOverride('lazur_static_settings', settings);")
   .replace('state.prices = await apiGet(`./data/prices.json?t=${Date.now()}`);', "state.prices = readStaticOverride('lazur_static_prices', null) || await apiGet(`./data/prices.json?t=${Date.now()}`);")
   .replace('state.settings = await apiGet(`./data/settings.json?t=${Date.now()}`);', "state.settings = readStaticOverride('lazur_static_settings', null) || await apiGet(`./data/settings.json?t=${Date.now()}`);");
 fs.writeFileSync(storePath, store);
@@ -67,17 +91,32 @@ fs.writeFileSync(routerPath, `export function navigate(to, options = {}) {
   if (options.replace) location.replace(url); else location.hash = clean;
 }
 
+function pathRoutePath() {
+  let p = location.pathname || '/';
+  try { p = decodeURI(p); } catch {}
+  p = p.replace(/\\/index\\.html$/i, '').replace(/\\/+$/, '');
+  const m = p.match(/^(.*)\\/(catalog|prices|booking|zapis|credits|privacy|admin|carsharing)(?:\\/(.*))?$/);
+  if (!m) return '/';
+  const rest = (m[3] || '').replace(/\\/+$/, '');
+  return '/' + m[2] + (rest ? '/' + rest : '');
+}
+
 export function currentLocation() {
   const hash = location.hash || '';
   if (hash.startsWith('#locations') || hash.startsWith('#faq') || hash.startsWith('#before-after') || hash.startsWith('#gallery')) {
     const id = hash.slice(1).split('?')[0];
     return { pathname: '/', search: '', hash: '#' + id };
   }
-  const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
-  const split = raw.indexOf('?');
-  const pathname = split >= 0 ? raw.slice(0, split) : raw;
-  const search = split >= 0 ? raw.slice(split) : '';
-  return { pathname, search, hash: split >= 0 ? '' : '' };
+  if (hash.startsWith('#/')) {
+    const raw = hash.slice(1);
+    const split = raw.indexOf('?');
+    const pathname = split >= 0 ? raw.slice(0, split) : raw;
+    const search = split >= 0 ? raw.slice(split) : '';
+    return { pathname, search, hash: '' };
+  }
+  const path = pathRoutePath();
+  if (path !== '/') return { pathname: path, search: location.search || '', hash: '' };
+  return { pathname: '/', search: '', hash: '' };
 }
 
 export function initRouter() {
@@ -135,6 +174,10 @@ if (loginStart >= 0 && bookingsStart >= 0) {
   adminState.search = '';
   adminState.cityFilter = 'all';
   adminState.dateFilter = '';
+  adminState.carsDraft = null;
+  adminState.carsQuery = '';
+  adminState.carsFilter = 'all';
+  adminState.carsLimit = 40;
   render();
 }
 
@@ -162,8 +205,8 @@ admin = admin
   .replace("const data = await apiSend('PATCH', `/api/admin/bookings/${encodeURIComponent(id)}`, { status }, token());", "const key = 'lazur_static_booking_' + id;\n      let booking = { id, status };\n      try { const raw = localStorage.getItem(key); if (raw) booking = { ...JSON.parse(raw), status }; localStorage.setItem(key, JSON.stringify(booking)); } catch {}\n      const data = { booking };")
   .replace("else if (action === 'reset-prices') { try { await refreshPrices(); } catch { /* ignore */ }", "else if (action === 'reset-prices') { try { localStorage.removeItem('lazur_static_prices'); await refreshPrices(); } catch { /* ignore */ }")
   .replace("else if (action === 'reset-settings') { try { await refreshSettings(); } catch { /* ignore */ }", "else if (action === 'reset-settings') { try { localStorage.removeItem('lazur_static_settings'); await refreshSettings(); } catch { /* ignore */ }");
-admin = admin.replace('Введите код доступа, чтобы управлять заявками, ценами и настройками сайта.', 'Демо-вход: изменения и заявки хранятся только в этом браузере. Это не защищённая рабочая админка.');
-admin = admin.replace('Заявки, цены и настройки сайта ${esc(state.settings?.brandName || \'Lazur Detail\')}.</p>', 'Заявки, цены и настройки сайта ${esc(state.settings?.brandName || \'Lazur Detail\')}. Демо-режим: данные хранятся только в этом браузере.</p>');
+admin = admin.replace('Введите код доступа, чтобы управлять заявками, ценами, автопарком и настройками сайта.', 'Демо-вход: изменения и заявки хранятся только в этом браузере. Это не защищённая рабочая админка.');
+admin = admin.replace('Заявки, цены, автопарк и настройки сайта ${esc(state.settings?.brandName || \'Lazur Detail\')}.</p>', 'Заявки, цены, автопарк и настройки сайта ${esc(state.settings?.brandName || \'Lazur Detail\')}. Демо-режим: данные хранятся только в этом браузере.</p>');
 fs.writeFileSync(adminPath, admin);
 
 const bookingPath = path.join(docsDir, 'js', 'pages', 'booking.js');
@@ -193,6 +236,7 @@ app = app
   .replaceAll('href="/credits', 'href="#/credits')
   .replaceAll('href="/privacy', 'href="#/privacy')
   .replaceAll('href="/admin', 'href="#/admin')
+  .replaceAll('href="/carsharing', 'href="#/carsharing')
   .replaceAll('href="/\#', 'href="#');
 fs.writeFileSync(appPath, app);
 
@@ -216,6 +260,7 @@ function walkAndPatch(dir) {
         .replaceAll('href="/privacy', 'href="#/privacy')
         .replaceAll('src="./assets/projects/', 'src="assets/projects/')
         .replaceAll('href="/admin', 'href="#/admin')
+        .replaceAll('href="/carsharing', 'href="#/carsharing')
         .replaceAll('href="/#locations"', 'href="#locations"')
         .replaceAll('href="/#faq"', 'href="#faq"')
         .replaceAll('src="/${esc(', 'src="./${esc(')

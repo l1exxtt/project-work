@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:18:46.158Z",
+  "generatedAt": "2026-12-26T09:09:18.363Z",
   "groups": [
     {
       "id": "ab",
@@ -1170,6 +1170,141 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "ev6",
+          "name": "EV6",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kia-ev6.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Kia_EV6_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Corqe",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "ev9",
+          "name": "EV9",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kia-ev9.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Kia_EV9,_IAA_Summit_2023,_Munich_(P1110905).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "niro",
+          "name": "Niro",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "II поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kia-niro.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Kia-eNiro-front-right.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Jan Ainali",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "picanto",
+          "name": "Picanto",
+          "group": "ab",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2017",
+              "name": "III поколение",
+              "yearFrom": 2017,
+              "yearTo": null,
+              "years": "2017–н.в.",
+              "body": "хэтчбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kia-picanto.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_KIA_Picanto_X-Line_S_-_998cc_1.0_(65PS)_Petrol_-_Lime_Light_Metallic_-_10-2024,_Rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Harvey Bold",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "mohave",
+          "name": "Mohave",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "II поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kia-mohave.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Kia_Mohave,_Aug_2025_04.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Retired electrician",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -1508,6 +1643,141 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "ioniq-5",
+          "name": "Ioniq 5",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/hyundai-ioniq-5.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Ioniq_5_Premium_EV_-_54kWh_(170PS)_Electric_-_Silver_-_02-2025,_Rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Harvey Bold",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "ioniq-6",
+          "name": "Ioniq 6",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/hyundai-ioniq-6.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:White_Hyundai_Ioniq_6_in_Boston_October_2025_1.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "4300streetcar",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "bayon",
+          "name": "Bayon",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/hyundai-bayon.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Bayon_1.0_T-GDi_48V_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Rutger van der Maar",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "venue",
+          "name": "Venue",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "I поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/hyundai-venue.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Venue_base_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "grandeur",
+          "name": "Grandeur",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "VII поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/hyundai-grandeur.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_GN7_Serenity_White_Pearl_(26).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Damian B Oh",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -1850,6 +2120,87 @@
             "level": "model",
             "note": "Открытое фото Honda Odyssey для рынка Северной Америки; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "zr-v",
+          "name": "ZR-V",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/honda-zr-v.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Honda_ZR-V_e-HEV_Z_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "TTTNIS",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "vezel",
+          "name": "Vezel",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "II поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/honda-vezel.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021-2024_Honda_Vezel_e-HEV_X_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "TTTNIS",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "step-wgn",
+          "name": "Step WGN",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "VI поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "минивэн"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/honda-step-wgn.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_Step_WGN_(fifth_generation)_blue,_Aug_2025_02.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Retired electrician",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -2234,6 +2585,141 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "x2",
+          "name": "X2",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "II поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bmw-x2.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X2_M35i_xDrive_Auto.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "x4",
+          "name": "X4",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "II поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bmw-x4.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_BMW_X4_xDrive30i_M-Sport_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "xm",
+          "name": "XM",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bmw-xm.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:BMW_XM_(2025)_Rear,_Cape_Town.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Husskeyy",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "ix",
+          "name": "iX",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bmw-ix.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2022-05-22_BMW_iX-M60_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Wikisympathisant",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "z4",
+          "name": "Z4",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "III поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "родстер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bmw-z4.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2004_BMW_Z4_2.5_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -2604,6 +3090,141 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "glb",
+          "name": "GLB",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "I поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mercedes-benz-glb.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLB_China.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Dinkun Chen",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "cla",
+          "name": "CLA",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "II поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mercedes-benz-cla.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_CLA_35_AMG_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "cls",
+          "name": "CLS",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "III поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mercedes-benz-cls.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2015_Mercedes-Benz_CLS_63_S_rear_FOS21.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MrWalkr",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "eqs",
+          "name": "EQS",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mercedes-benz-eqs.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQS_450%2B._IAA_2021,_Munich_(IAA10172).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "eqe",
+          "name": "EQE",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mercedes-benz-eqe.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQE_002.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "JustAnotherCarDesigner",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -2948,6 +3569,114 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "q3",
+          "name": "Q3",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "II поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/audi-q3.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Audi_Q3_F3_Wien_26_July_2020_JM_(1).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Johannes Maximilian",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "q4-e-tron",
+          "name": "Q4 e-tron",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/audi-q4-e-tron.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Audi_Q4_45_e-tron_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Aos.1905",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "e-tron-gt",
+          "name": "e-tron GT",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/audi-e-tron-gt.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_RS_e-tron_GT_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Corqe",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "a5",
+          "name": "A5",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "II поколение",
+              "yearFrom": 2016,
+              "yearTo": null,
+              "years": "2016–н.в.",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/audi-a5.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2017_Audi_A5_ABT_silver_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Throwawayacc222",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -3242,6 +3971,87 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "ux",
+          "name": "UX",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "I поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lexus-ux.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2022_Lexus_UX_200_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "lbx",
+          "name": "LBX",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lexus-lbx.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Lexus_LBX_Elegant_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "TTTNIS",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "rz",
+          "name": "RZ",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lexus-rz.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Lexus_RZ_450e_in_Iridium,_front_left.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Mr.choppers",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -3620,6 +4430,141 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "id-4",
+          "name": "ID.4",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/volkswagen-id-4.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.4_X_(side).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Fiver, der Hellseher",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "id-6",
+          "name": "ID.6",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/volkswagen-id-6.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_ID.6_Crozz,_rear_left,_06-20-2024.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Ethan Llamas",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "id-3",
+          "name": "ID.3",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "хэтчбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/volkswagen-id-3.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.3_(2023)_IMG_7973.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander-93",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "amarok",
+          "name": "Amarok",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "II поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "пикап"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/volkswagen-amarok.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_II_Dark_Label_IAA_Transportation_2026_(DSC7053).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MarcelX42",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "caddy",
+          "name": "Caddy",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "V поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "минивэн"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/volkswagen-caddy.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Caddy_Maxi_C20_Life_TDi_S_2.0_Front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Vauxford",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -3932,6 +4877,114 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "ariya",
+          "name": "Ariya",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/nissan-ariya.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Ariya_Advance_Front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Vauxford",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "terra",
+          "name": "Terra",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "II поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "внедорожник"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/nissan-terra.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Nissan_Terra_2.5_VL_Sport_4x2_in_Stealth_Pearl_Gray,_front_left,_05-25-2024.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Ethan Llamas",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "armada",
+          "name": "Armada",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2024",
+              "name": "III поколение",
+              "yearFrom": 2024,
+              "yearTo": null,
+              "years": "2024–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/nissan-armada.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Nissan_Armada_Back_P4220649.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander Migl",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "pathfinder",
+          "name": "Pathfinder",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "V поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/nissan-pathfinder.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2026_Nissan_Pathfinder_rear_view.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Deathpallie325",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -4456,6 +5509,87 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "l200",
+          "name": "L200",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "VI поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "пикап"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mitsubishi-l200.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:1994_Mitsubishi_L200_Crew_Cab_2.5TD_4WD,_Lisbon_(front_left).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Mr.choppers",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "xpander",
+          "name": "Xpander",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2017",
+              "name": "I поколение",
+              "yearFrom": 2017,
+              "yearTo": null,
+              "years": "2017–н.в.",
+              "body": "минивэн"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mitsubishi-xpander.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xpander_1.5_GLS_in_Red_Metallic,_front_right,_05-31-2024.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Ethan Llamas",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "xforce",
+          "name": "Xforce",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mitsubishi-xforce.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Mitsubishi_Xforce_Ultimate_(front),_Pakuwon_Mall,_West_Surabaya.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alex Neman",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -6058,6 +7192,114 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "cx-60",
+          "name": "CX-60",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mazda-cx-60.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Mazda_CX-60_GT_PHEV_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "cx-80",
+          "name": "CX-80",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2024",
+              "name": "I поколение",
+              "yearFrom": 2024,
+              "yearTo": null,
+              "years": "2024–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mazda-cx-80.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-80_Pure_3.3_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "mx-5",
+          "name": "MX-5",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2015",
+              "name": "IV поколение",
+              "yearFrom": 2015,
+              "yearTo": null,
+              "years": "2015–н.в.",
+              "body": "родстер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mazda-mx-5.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_Miata_with_front-end_bra,_Strathroy,_Ontario,_2026-05-17.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Chris Woodrich",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "cx-3",
+          "name": "CX-3",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2015",
+              "name": "I поколение",
+              "yearFrom": 2015,
+              "yearTo": null,
+              "years": "2015–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mazda-cx-3.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2018_Mazda_CX-3_Sport_Nav%2B_4X4_2.0_Rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Vauxford",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -6276,6 +7518,33 @@
             "level": "model",
             "note": "Открытое фото модели; конкретное поколение может отличаться"
           }
+        },
+        {
+          "id": "crosstrek",
+          "name": "Crosstrek",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "III поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/subaru-crosstrek.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2026_Subaru_Crosstrek_Limited_Black_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "TTTNIS",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
         }
       ]
     },
@@ -10640,6 +11909,1954 @@
           }
         }
       ]
+    },
+    {
+      "id": "avatr",
+      "name": "Avatr",
+      "country": "Китай",
+      "tier": 2,
+      "models": [
+        {
+          "id": "12",
+          "name": "12",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/avatr-12.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Avatr_12_IAA_2023_1X7A0578.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander Migl",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "07",
+          "name": "07",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2024",
+              "name": "I поколение",
+              "yearFrom": 2024,
+              "yearTo": null,
+              "years": "2024–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/avatr-07.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Avatr_07,_Koenigsplatz,_IAA_2025,_Munich_(20250909-P1050659).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "11",
+          "name": "11",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/avatr-11.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Avatr_11,_June_2025_01.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Retired electrician",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "name": "Xiaomi",
+      "country": "Китай",
+      "tier": 1,
+      "models": [
+        {
+          "id": "su7",
+          "name": "SU7",
+          "group": "de",
+          "popular": true,
+          "generations": [
+            {
+              "id": "g2024",
+              "name": "I поколение",
+              "yearFrom": 2024,
+              "yearTo": null,
+              "years": "2024–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/xiaomi-su7.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Xiaomi_SU7_%E6%B2%AAA7WE106_2024-11-24.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "S5A-0043",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "yu7",
+          "name": "YU7",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2025",
+              "name": "I поколение",
+              "yearFrom": 2025,
+              "yearTo": null,
+              "years": "2025–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/xiaomi-yu7.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_YU7_For_Guangzhou_Auto_Show_2025_Part_1.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Nissangeniss",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "forthing",
+      "name": "Forthing",
+      "country": "Китай",
+      "tier": 2,
+      "models": [
+        {
+          "id": "t5-evo",
+          "name": "T5 EVO",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/forthing-t5-evo.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Forthing_T5_Evo_-_IAA_Mobility_2023,_Munich_(P1110326).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "t5",
+          "name": "T5",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "I поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/forthing-t5.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Dongfeng_Forthing_T5_02_China_2019-03-14.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Navigator84",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "faw",
+      "name": "FAW",
+      "country": "Китай",
+      "tier": 2,
+      "models": [
+        {
+          "id": "bestune-t77",
+          "name": "Bestune T77",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "I поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/faw-bestune-t77.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_FAW-Bestune_T77,_rear_8.4.23.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Kevauto",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "bestune-b70",
+          "name": "Bestune B70",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "III поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/faw-bestune-b70.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2020_FAW_Bestune_B70.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "3204",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "jac",
+      "name": "JAC",
+      "country": "Китай",
+      "tier": 2,
+      "models": [
+        {
+          "id": "js6",
+          "name": "JS6",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/jac-js6.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:JAC_JS6_PHEV_Auto_Zuerich_2025_DSC_3013.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander Migl",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "j7",
+          "name": "J7",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/jac-j7.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_JAC_J7_grey_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "gleb",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "country": "Корея",
+      "tier": 2,
+      "models": [
+        {
+          "id": "gv80",
+          "name": "GV80",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/genesis-gv80.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Genesis_GV80_Coupe_002.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "JustAnotherCarDesigner",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "g80",
+          "name": "G80",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "III поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/genesis-g80.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Genesis_G80.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "gv70",
+          "name": "GV70",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/genesis-gv70.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Genesis_GV70_EV_001.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "JustAnotherCarDesigner",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "acura",
+      "name": "Acura",
+      "country": "Япония",
+      "tier": 2,
+      "models": [
+        {
+          "id": "mdx",
+          "name": "MDX",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "IV поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/acura-mdx.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:23_Acura_MDX_SH-AWD_Type_S_Advance.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "HJUdall",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "tlx",
+          "name": "TLX",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "II поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/acura-tlx.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Acura_TLX_SH-AWD_with_A-Spec_package,_front_left,_08-24-2024.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MercurySable99",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "isuzu",
+      "name": "Isuzu",
+      "country": "Япония",
+      "tier": 2,
+      "models": [
+        {
+          "id": "d-max",
+          "name": "D-Max",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "III поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "пикап"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/isuzu-d-max.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_X-Terrain_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "mu-x",
+          "name": "MU-X",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "II поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/isuzu-mu-x.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2026_Isuzu_MU-X_X-Terrain_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "dodge",
+      "name": "Dodge",
+      "country": "США",
+      "tier": 2,
+      "models": [
+        {
+          "id": "charger",
+          "name": "Charger",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2011",
+              "name": "VII поколение",
+              "yearFrom": 2011,
+              "yearTo": 2023,
+              "years": "2011–2023",
+              "body": "седан"
+            },
+            {
+              "id": "g2024",
+              "name": "VIII поколение",
+              "yearFrom": 2024,
+              "yearTo": null,
+              "years": "2024–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/dodge-charger.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Tuned_Dodge_CHARGER_(LD)_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Tokumeigakarinoaoshima",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "durango",
+          "name": "Durango",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2011",
+              "name": "III поколение",
+              "yearFrom": 2011,
+              "yearTo": null,
+              "years": "2011–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/dodge-durango.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_Dodge_Durango_R-T_finished_in_white_1of2.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "CZmarlin — Christopher Ziemnowicz, a photo credit would be appreciated if this image is used anywhere other than Wikipedia.",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "chrysler",
+      "name": "Chrysler",
+      "country": "США",
+      "tier": 2,
+      "models": [
+        {
+          "id": "300c",
+          "name": "300C",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2011",
+              "name": "II поколение",
+              "yearFrom": 2011,
+              "yearTo": 2023,
+              "years": "2011–2023",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/chrysler-300c.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Chrysler_300C_Sedan_2015_Sunbury_St_Geebung_P1070783.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "John Robert McPherson",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "pacifica",
+          "name": "Pacifica",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "II поколение",
+              "yearFrom": 2016,
+              "yearTo": null,
+              "years": "2016–н.в.",
+              "body": "минивэн"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/chrysler-pacifica.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Chrysler_Pacifica_Hybrid_minivan_in_Velvet_Red_Pearl_Coat_charging_1of2.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "CZmarlin — Christopher Ziemnowicz, a photo credit would be appreciated if this image is used anywhere other…",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "name": "RAM",
+      "country": "США",
+      "tier": 2,
+      "models": [
+        {
+          "id": "1500",
+          "name": "1500",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "V поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "пикап"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/ram-1500.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2025_Ram_1500_rear_view.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Deathpallie325",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "lincoln",
+      "name": "Lincoln",
+      "country": "США",
+      "tier": 2,
+      "models": [
+        {
+          "id": "navigator",
+          "name": "Navigator",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2017",
+              "name": "IV поколение",
+              "yearFrom": 2017,
+              "yearTo": null,
+              "years": "2017–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lincoln-navigator.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2013_Lincoln_Navigator,_front_right,_08-25-2024.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MercurySable99",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "aviator",
+          "name": "Aviator",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "II поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lincoln-aviator.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2020_Lincoln_Aviator_Reserve_AWD,_front_left,_10-28-2022.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MercurySable99",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "jaguar",
+      "name": "Jaguar",
+      "country": "Великобритания",
+      "tier": 2,
+      "models": [
+        {
+          "id": "f-pace",
+          "name": "F-Pace",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "I поколение",
+              "yearFrom": 2016,
+              "yearTo": null,
+              "years": "2016–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/jaguar-f-pace.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2022_Jaguar_F-Pace_SVR_facelift_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "xf",
+          "name": "XF",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2015",
+              "name": "II поколение",
+              "yearFrom": 2015,
+              "yearTo": null,
+              "years": "2015–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/jaguar-xf.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Jaguar_XF_Sportsbrake,_IAA_2017,_Frankfurt_(1Y7A3100).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "f-type",
+          "name": "F-Type",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2013",
+              "name": "I поколение",
+              "yearFrom": 2013,
+              "yearTo": 2024,
+              "years": "2013–2024",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/jaguar-f-type.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Jaguar_F-Type,_Palace_Street_-_geograph.org.uk_-_5314892.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Hugh Venables",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "maserati",
+      "name": "Maserati",
+      "country": "Италия",
+      "tier": 2,
+      "models": [
+        {
+          "id": "levante",
+          "name": "Levante",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "I поколение",
+              "yearFrom": 2016,
+              "yearTo": null,
+              "years": "2016–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/maserati-levante.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2019_Maserati_Levante_3.0_SQ4_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "ghibli",
+          "name": "Ghibli",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2013",
+              "name": "III поколение",
+              "yearFrom": 2013,
+              "yearTo": null,
+              "years": "2013–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/maserati-ghibli.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2020-2021_Maserati_Ghibli_Trofeo_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "grecale",
+          "name": "Grecale",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/maserati-grecale.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_Maserati_Grecale_No-plate_rear_2024-07-26.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "S5A-0043",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "bentley",
+      "name": "Bentley",
+      "country": "Великобритания",
+      "tier": 2,
+      "models": [
+        {
+          "id": "bentayga",
+          "name": "Bentayga",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2015",
+              "name": "I поколение",
+              "yearFrom": 2015,
+              "yearTo": null,
+              "years": "2015–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bentley-bentayga.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_Hybrid,_GIMS_2018,_Le_Grand-Saconnex_(1X7A1370).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "continental-gt",
+          "name": "Continental GT",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "III поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/bentley-continental-gt.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Bentley_Continental_GT,_IAA_2017,_Frankfurt_(1Y7A2192).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "country": "Италия",
+      "tier": 2,
+      "models": [
+        {
+          "id": "roma",
+          "name": "Roma",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "I поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/ferrari-roma.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2025_Ferrari_Roma_gfos25.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "296-gtb",
+          "name": "296 GTB",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/ferrari-296-gtb.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2022_Ferrari_296_GTB_8.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "lamborghini",
+      "name": "Lamborghini",
+      "country": "Италия",
+      "tier": 2,
+      "models": [
+        {
+          "id": "urus",
+          "name": "Urus",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2018",
+              "name": "I поколение",
+              "yearFrom": 2018,
+              "yearTo": null,
+              "years": "2018–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lamborghini-urus.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2025_Lamborghini_Urus_SE_PHEV_-_3996cc_4.0_(789PS)_PHEV_-_Nero_Helene_-_02-2025,_Front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Harvey Bold",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "huracan",
+          "name": "Huracan",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2014",
+              "name": "I поколение",
+              "yearFrom": 2014,
+              "yearTo": 2024,
+              "years": "2014–2024",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/lamborghini-huracan.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8,_Lamborghini_Huracan_2015_%D0%B2%D0%BE%D0%B7%D0%BB%D0%B5_Grand_Hotel_Palace_(2).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Nikolai Bulykin",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "aston-martin",
+      "name": "Aston Martin",
+      "country": "Великобритания",
+      "tier": 2,
+      "models": [
+        {
+          "id": "dbx",
+          "name": "DBX",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/aston-martin-dbx.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:An_2020_Aston_Martin_DBX_from_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "MrWalkr",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "db11",
+          "name": "DB11",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "I поколение",
+              "yearFrom": 2016,
+              "yearTo": 2023,
+              "years": "2016–2023",
+              "body": "купе"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/aston-martin-db11.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Private_Aston_Martin_DB11_%E6%B2%AAG3SG29_rear_2024-11-23.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "S5A-0043",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "alfa-romeo",
+      "name": "Alfa Romeo",
+      "country": "Италия",
+      "tier": 2,
+      "models": [
+        {
+          "id": "stelvio",
+          "name": "Stelvio",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2016",
+              "name": "I поколение",
+              "yearFrom": 2016,
+              "yearTo": null,
+              "years": "2016–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/alfa-romeo-stelvio.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_Alfa_Romeo_Stelvio_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "LuvsMG481",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "giulia",
+          "name": "Giulia",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2015",
+              "name": "I поколение",
+              "yearFrom": 2015,
+              "yearTo": null,
+              "years": "2015–н.в.",
+              "body": "седан"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/alfa-romeo-giulia.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2025_Alfa_Romeo_Giulia_Sprint_rear.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "TTTNIS",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "cupra",
+      "name": "Cupra",
+      "country": "Испания",
+      "tier": 2,
+      "models": [
+        {
+          "id": "formentor",
+          "name": "Formentor",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "I поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/cupra-formentor.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Cupra_Formentor_VZ3_TSi_4Drive_ABT.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "leon",
+          "name": "Leon",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "IV поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "хэтчбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/cupra-leon.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_Cupra_Leon_VZ_First_Edition_PHEV.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "dacia",
+      "name": "Dacia",
+      "country": "Румыния",
+      "tier": 2,
+      "models": [
+        {
+          "id": "jogger",
+          "name": "Jogger",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2021",
+              "name": "I поколение",
+              "yearFrom": 2021,
+              "yearTo": null,
+              "years": "2021–н.в.",
+              "body": "минивэн"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/dacia-jogger.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Dacia_Jogger_IAA_2021_1X7A0140.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander Migl",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "sandero",
+          "name": "Sandero",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2020",
+              "name": "III поколение",
+              "yearFrom": 2020,
+              "yearTo": null,
+              "years": "2020–н.в.",
+              "body": "хэтчбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/dacia-sandero.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2021_Dacia_Sandero_Stepway_Prestige_TCE_1.0_Front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Vauxford",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "mini",
+      "name": "MINI",
+      "country": "Великобритания",
+      "tier": 2,
+      "models": [
+        {
+          "id": "cooper",
+          "name": "Cooper",
+          "group": "c",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2014",
+              "name": "III поколение",
+              "yearFrom": 2014,
+              "yearTo": 2024,
+              "years": "2014–2024",
+              "body": "хэтчбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mini-cooper.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2020_Mini_John_Cooper_Works_grey_front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Throwawayacc222",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "countryman",
+          "name": "Countryman",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "III поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/mini-countryman.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2024_MINI_Countryman_Exclusive_C_-_1499cc_1.5_(170PS)_Petrol_-_Smokey_Green_-_03-2024,_Front.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Harvey Bold",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "smart",
+      "name": "Smart",
+      "country": "Германия",
+      "tier": 2,
+      "models": [
+        {
+          "id": "1",
+          "name": "#1",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/smart-1.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Smart_1_Brabus_IMG002.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Zotyefan",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "3",
+          "name": "#3",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/smart-3.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Smart_3_Brabus,_Auto_2025,_Zurich_(20251029-P1074522).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "polestar",
+      "name": "Polestar",
+      "country": "Швеция",
+      "tier": 2,
+      "models": [
+        {
+          "id": "2",
+          "name": "Polestar 2",
+          "group": "de",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2019",
+              "name": "I поколение",
+              "yearFrom": 2019,
+              "yearTo": null,
+              "years": "2019–н.в.",
+              "body": "лифтбек"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/polestar-2.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:2023_Polestar_2.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Calreyn88",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        },
+        {
+          "id": "4",
+          "name": "Polestar 4",
+          "group": "premium",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2023",
+              "name": "I поколение",
+              "yearFrom": 2023,
+              "yearTo": null,
+              "years": "2023–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/polestar-4.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:Polestar_4_by_Heico,_Auto_2025,_Zurich_(20251029-P1074284).jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Matti Blume",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "baic",
+      "name": "BAIC",
+      "country": "Китай",
+      "tier": 2,
+      "models": [
+        {
+          "id": "bj40",
+          "name": "BJ40",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2013",
+              "name": "I поколение",
+              "yearFrom": 2013,
+              "yearTo": null,
+              "years": "2013–н.в.",
+              "body": "внедорожник"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/baic-bj40.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:BAIC_BJ40_-_Front_View.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "(G)jabz",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
+    },
+    {
+      "id": "kgm",
+      "name": "KGM",
+      "country": "Корея",
+      "tier": 2,
+      "models": [
+        {
+          "id": "torres",
+          "name": "Torres",
+          "group": "suv",
+          "popular": false,
+          "generations": [
+            {
+              "id": "g2022",
+              "name": "I поколение",
+              "yearFrom": 2022,
+              "yearTo": null,
+              "years": "2022–н.в.",
+              "body": "кроссовер"
+            }
+          ],
+          "photo": {
+            "src": "assets/cars/kgm-torres.webp",
+            "source": "https://commons.wikimedia.org/wiki/File:SsangYong_Torres_Automesse_Ludwigsburg_2024_IMG_1442.jpg",
+            "sourceLabel": "Wikimedia Commons",
+            "author": "Alexander-93",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "level": "model",
+            "note": "Открытое фото модели; конкретное поколение может отличаться"
+          },
+          "added": "2026-expansion"
+        }
+      ]
     }
-  ]
+  ],
+  "carsharing": {
+    "title": "Каршеринг Lazur Detail",
+    "description": "Автомобили из каталога Lazur Detail в аренду в Махачкале и Каспийске. Тарифы демонстрационные, основаны на средних ценах аренды по Дагестану.",
+    "note": "Тарифы и условия — демонстрационные, не являются публичной офертой. Итоговую стоимость и условия аренды подтверждает администратор.",
+    "cities": [
+      {
+        "id": "makhachkala",
+        "name": "Махачкала"
+      },
+      {
+        "id": "kaspiysk",
+        "name": "Каспийск"
+      }
+    ],
+    "tariffs": [
+      {
+        "id": "ab",
+        "name": "Эконом",
+        "description": "Компактные седаны и хэтчбеки для ежедневных поездок по городу.",
+        "daily": 2200,
+        "deposit": 5000,
+        "minAge": 21,
+        "minExperience": 2,
+        "mileage": "250 км в сутки"
+      },
+      {
+        "id": "c",
+        "name": "Комфорт",
+        "description": "Седаны и лифтбеки среднего класса с удобным оснащением.",
+        "daily": 3200,
+        "deposit": 8000,
+        "minAge": 23,
+        "minExperience": 3,
+        "mileage": "300 км в сутки"
+      },
+      {
+        "id": "de",
+        "name": "Бизнес",
+        "description": "Бизнес-седаны для деловых встреч и дальних поездок.",
+        "daily": 5500,
+        "deposit": 12000,
+        "minAge": 25,
+        "minExperience": 5,
+        "mileage": "350 км в сутки"
+      },
+      {
+        "id": "suv",
+        "name": "SUV / Минивэн",
+        "description": "Кроссоверы, внедорожники и минивэны для семьи и трассы.",
+        "daily": 4200,
+        "deposit": 10000,
+        "minAge": 23,
+        "minExperience": 3,
+        "mileage": "300 км в сутки"
+      },
+      {
+        "id": "premium",
+        "name": "Премиум",
+        "description": "Премиальные кроссоверы и седаны с расширенной комплектацией.",
+        "daily": 9500,
+        "deposit": 20000,
+        "minAge": 27,
+        "minExperience": 5,
+        "mileage": "350 км в сутки"
+      }
+    ],
+    "items": {
+      "lada/vesta": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": "Удобный вариант для города и поездок по Дагестану."
+      },
+      "lada/granta": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": false
+        },
+        "note": "Каспийск — по предварительному бронированию."
+      },
+      "kia/rio": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "hyundai/solaris": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "volkswagen/polo": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": true
+        },
+        "note": "В Махачкале временно недоступна."
+      },
+      "kia/ceed": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "hyundai/elantra": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": false
+        },
+        "note": ""
+      },
+      "toyota/corolla": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": "Экономичный и надёжный седан на каждый день."
+      },
+      "skoda/octavia": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "geely/emgrand": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": false
+        },
+        "note": "Автомобиль временно снят с аренды — скоро вернётся."
+      },
+      "mazda/mazda3": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "toyota/camry": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": "Популярный выбор для деловых поездок."
+      },
+      "kia/k5": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": false
+        },
+        "note": ""
+      },
+      "hyundai/sonata": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "geely/preface": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "mazda/mazda6": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "kia/sportage": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "hyundai/tucson": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "toyota/rav4": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": "Кроссовер для города и горных маршрутов."
+      },
+      "chery/tiggo-7-pro": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "haval/jolion": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": false
+        },
+        "note": ""
+      },
+      "geely/coolray": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "changan/cs35-plus": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "lixiang/l7": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": "Премиальный кроссовер с увеличенным запасом хода."
+      },
+      "bmw/x5": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": false
+        },
+        "note": "Каспийск — только по предварительной заявке."
+      },
+      "mercedes-benz/e-class": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "lexus/rx": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": true,
+          "kaspiysk": true
+        },
+        "note": ""
+      },
+      "zeekr/001": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": false
+        },
+        "note": "Автомобиль на плановом обслуживании."
+      },
+      "exeed/txl": {
+        "enabled": true,
+        "cities": {
+          "makhachkala": false,
+          "kaspiysk": true
+        },
+        "note": ""
+      }
+    }
+  }
 }

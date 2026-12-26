@@ -17,7 +17,7 @@ function initialGroup() {
   return valid('c') ? 'c' : groups()[0]?.id || 'ab';
 }
 
-const CATEGORY_ICONS = { drop: 'drop', seat: 'seat', sparkle: 'sparkle', layers: 'layers' };
+const CATEGORY_ICONS = { drop: 'drop', seat: 'seat', sparkle: 'sparkle', layers: 'layers', car: 'car' };
 const GROUPS_ORDER = ['ab', 'c', 'de', 'suv', 'premium'];
 
 function orderedGroups() {
@@ -109,7 +109,7 @@ export function pricesPage() {
         <aside class="prices-aside">
           ${carPickerHtml({
             title: 'Узнать цены для своего авто',
-            text: 'Каталог из 50 марок — подберём класс автоматически',
+            text: `Каталог из ${(state.catalog?.brands || []).length} марок — подберём класс автоматически`,
             button: 'Показать цены',
             className: 'car-picker-light',
             iconName: 'car',
@@ -124,13 +124,13 @@ export function pricesPage() {
             </ul>
             <a class="btn btn-primary btn-block" href="#/booking">Записаться на осмотр ${icon('arrowRight', 18)}</a>
           </div>
-          ${interior ? `<div class="prices-aside-card" style="background:#fff;color:var(--light-text);border-color:var(--light-line)">
-            <span class="eyebrow" style="color:var(--teal-deep)"><span class="eyebrow-line"></span>Чаще всего выбирают</span>
+          ${interior ? `<div class="prices-aside-card prices-aside-featured">
+            <span class="eyebrow"><span class="eyebrow-line"></span>Чаще всего выбирают</span>
             <h3 style="margin-top:10px">Химчистка салона</h3>
-            <p style="color:var(--light-muted)">Комплексная чистка сидений, потолка, ковров и пластика. Подбор химии под материал.</p>
-            <div class="car-cta-price" style="background:rgba(11,17,18,.04);border-color:var(--light-line)">
-              <span style="color:var(--light-muted)">${esc(groupInfo(active).name)}</span>
-              <strong style="color:var(--light-text)" id="aside-interior-price">${fromPrice(servicePrice(interior, active))}</strong>
+            <p>Комплексная чистка сидений, потолка, ковров и пластика. Подбор химии под материал.</p>
+            <div class="car-cta-price">
+              <span>${esc(groupInfo(active).name)}</span>
+              <strong id="aside-interior-price">${fromPrice(servicePrice(interior, active))}</strong>
             </div>
             <a class="btn btn-outline btn-block" href="${bookingUrl({ serviceId: interior.id })}">Записаться на химчистку</a>
           </div>` : ''}

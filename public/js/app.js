@@ -8,6 +8,7 @@ import { pricesPage } from './pages/prices.js';
 import { catalogPage } from './pages/catalog.js';
 import { carPage } from './pages/car.js';
 import { bookingPage } from './pages/booking.js';
+import { carsharingPage } from './pages/carsharing.js';
 import { adminPage } from './pages/admin.js';
 import { creditsPage } from './pages/credits.js';
 import { privacyPage } from './pages/privacy.js';
@@ -50,7 +51,8 @@ function resolveRoute(pathname) {
     if (segs.length <= 4) return { type: 'car', brandId: segs[1], modelId: segs[2] || '', genId: segs[3] || '' };
     return { type: 'notfound' };
   }
-  if ((head === 'booking' || head === 'zapis') && segs.length === 1) return { type: 'booking' };
+  if (head === 'booking' || head === 'zapis') return segs.length === 1 ? { type: 'booking' } : { type: 'notfound' };
+  if (head === 'carsharing' && segs.length === 1) return { type: 'carsharing' };
   if (head === 'admin' && segs.length === 1) return { type: 'admin' };
   if (head === 'credits' && segs.length === 1) return { type: 'credits' };
   if (head === 'privacy' && segs.length === 1) return { type: 'privacy' };
@@ -140,6 +142,7 @@ function render() {
     else if (route.type === 'catalog') page = catalogPage();
     else if (route.type === 'car') page = carPage(route);
     else if (route.type === 'booking') page = bookingPage();
+    else if (route.type === 'carsharing') page = carsharingPage();
     else if (route.type === 'admin') page = adminPage();
     else if (route.type === 'credits') page = creditsPage();
     else if (route.type === 'privacy') page = privacyPage();

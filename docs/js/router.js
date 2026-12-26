@@ -4,17 +4,32 @@ export function navigate(to, options = {}) {
   if (options.replace) location.replace(url); else location.hash = clean;
 }
 
+function pathRoutePath() {
+  let p = location.pathname || '/';
+  try { p = decodeURI(p); } catch {}
+  p = p.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+  const m = p.match(/^(.*)\/(catalog|prices|booking|zapis|credits|privacy|admin|carsharing)(?:\/(.*))?$/);
+  if (!m) return '/';
+  const rest = (m[3] || '').replace(/\/+$/, '');
+  return '/' + m[2] + (rest ? '/' + rest : '');
+}
+
 export function currentLocation() {
   const hash = location.hash || '';
   if (hash.startsWith('#locations') || hash.startsWith('#faq') || hash.startsWith('#before-after') || hash.startsWith('#gallery')) {
     const id = hash.slice(1).split('?')[0];
     return { pathname: '/', search: '', hash: '#' + id };
   }
-  const raw = location.hash.startsWith('#/') ? location.hash.slice(1) : '/';
-  const split = raw.indexOf('?');
-  const pathname = split >= 0 ? raw.slice(0, split) : raw;
-  const search = split >= 0 ? raw.slice(split) : '';
-  return { pathname, search, hash: split >= 0 ? '' : '' };
+  if (hash.startsWith('#/')) {
+    const raw = hash.slice(1);
+    const split = raw.indexOf('?');
+    const pathname = split >= 0 ? raw.slice(0, split) : raw;
+    const search = split >= 0 ? raw.slice(split) : '';
+    return { pathname, search, hash: '' };
+  }
+  const path = pathRoutePath();
+  if (path !== '/') return { pathname: path, search: location.search || '', hash: '' };
+  return { pathname: '/', search: '', hash: '' };
 }
 
 export function initRouter() {

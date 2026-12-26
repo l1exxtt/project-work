@@ -1,18 +1,32 @@
 import { icon } from '../icons.js';
 import {
   state, esc, apiSend, apiGet, refreshPrices, refreshSettings, groups, fromPrice, formatDateShort,
-  formatDateTimeShort,
+  formatDateTimeShort, catalogStats, popularGeneration, carsharingTariffs, carsharingCities,
+  carsharingEntry, carsharingEntryAvailable, groupInfo, money, getBrand, modelImage, bodyKind, imgSrc,
 } from '../store.js';
 import { breadcrumbsHtml, toast } from '../ui.js';
 
 const STATUS = { new: 'Новая', confirmed: 'Подтверждена', done: 'Выполнена', canceled: 'Отменена' };
 const STATUS_ORDER = ['new', 'confirmed', 'done', 'canceled'];
+const CAR_GROUPS = ['ab', 'c', 'de', 'suv', 'premium'];
 
 let rootEl = null;
 let adminState = {
   bookings: null, loading: false, error: '', loginError: '', filter: 'all',
   search: '', cityFilter: 'all', dateFilter: '', saving: false,
+  carsQuery: '', carsFilter: 'all', carsLimit: 40, carsDraft: null,
 };
+
+function emptyCarsDraft() {
+  return {
+    mode: 'add', editKey: '', editBrandId: '', editModelId: '', isAdded: false,
+    brandId: '', brandNew: '', country: '',
+    model: '', generation: 'I поколение', yearFrom: '', yearTo: '',
+    body: 'седан', group: 'ab',
+    photo: '', photoChanged: false,
+    csEnabled: false, cityMakh: true, cityKaspi: true, csNote: '',
+  };
+}
 
 function token() { return state.admin.token; }
 
@@ -66,6 +80,7 @@ function collectBackupData() {
   let bookings = adminState.bookings || [];
   let prices = state.prices || null;
   let settings = state.settings || null;
+  let catalog = state.catalog || null;
   if (isStaticDemo()) {
     bookings = readStaticBookings();
     try {
@@ -76,16 +91,21 @@ function collectBackupData() {
       const raw = localStorage.getItem('lazur_static_settings');
       if (raw) settings = JSON.parse(raw);
     } catch { /* ignore */ }
+    try {
+      const raw = localStorage.getItem('lazur_static_catalog');
+      if (raw) catalog = JSON.parse(raw);
+    } catch { /* ignore */ }
   }
   return {
     app: 'Lazur Detail',
     format: 'lazur-demo-backup',
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     demo: true,
     bookings,
     prices,
     settings,
+    catalog,
   };
 }
 
@@ -120,6 +140,22 @@ function validateBackupData(data) {
   for (const b of data.bookings) {
     if (!b || typeof b !== 'object' || typeof b.id !== 'string' || !b.id.trim()) {
       throw new Error('В списке заявок есть запись без номера');
+    }
+  }
+  if (data.catalog !== undefined) {
+    const c = data.catalog;
+    if (!c || typeof c !== 'object' || !Array.isArray(c.brands) || !Array.isArray(c.groups)) {
+      throw new Error('Раздел каталога повреждён: нужны brands и groups');
+    }
+    for (const brand of c.brands) {
+      if (!brand || typeof brand.id !== 'string' || typeof brand.name !== 'string' || !Array.isArray(brand.models)) {
+        throw new Error('В каталоге есть марка без id, названия или списка моделей');
+      }
+      for (const model of brand.models) {
+        if (!model || typeof model.id !== 'string' || typeof model.name !== 'string' || !Array.isArray(model.generations) || !model.generations.length) {
+          throw new Error(`Повреждена модель в марке ${brand.name}`);
+        }
+      }
     }
   }
   return true;
@@ -162,15 +198,23 @@ async function importDemoFile(file) {
     localStorage.setItem('lazur_static_settings', JSON.stringify(settings));
     state.prices = prices;
     state.settings = settings;
+    if (data.catalog) {
+      localStorage.setItem('lazur_static_catalog', JSON.stringify(data.catalog));
+      state.catalog = data.catalog;
+    }
     adminState.bookings = readStaticBookings();
     adminState.error = '';
     adminState.filter = 'all';
     adminState.search = '';
     adminState.cityFilter = 'all';
     adminState.dateFilter = '';
+    adminState.carsDraft = null;
+    adminState.carsQuery = '';
+    adminState.carsFilter = 'all';
+    adminState.carsLimit = 40;
     window.dispatchEvent(new CustomEvent('app:settings-changed'));
     render();
-    toast(`Импортировано: заявок — ${data.bookings.length}, цены и настройки обновлены`);
+    toast(`Импортировано: заявок — ${data.bookings.length}, цены, настройки${data.catalog ? ' и каталог' : ''} обновлены`);
   } catch {
     toast('Не удалось сохранить импорт: возможно, переполнено хранилище браузера', 'error');
   }
@@ -280,6 +324,10 @@ async function doLogin(passcode) {
   adminState.search = '';
   adminState.cityFilter = 'all';
   adminState.dateFilter = '';
+  adminState.carsDraft = null;
+  adminState.carsQuery = '';
+  adminState.carsFilter = 'all';
+  adminState.carsLimit = 40;
   render();
 }
 
@@ -650,11 +698,552 @@ async function saveSettings() {
   }
 }
 
+/* ------------------------------------------------------------------ cars tab */
+
+const CAR_FILTERS = [
+  ['all', 'Все автомобили'],
+  ['cs', 'В каршеринге'],
+  ['available', 'Доступны в городе'],
+  ['unavailable', 'Включены, но недоступны'],
+  ['added', 'Добавлены в админке'],
+];
+
+function carPhotoSrc(src) {
+  return imgSrc(src);
+}
+
+function slugifyRu(value) {
+  const map = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const base = String(value || '').toLowerCase().split('').map((ch) => (Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch)).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return base || 'car';
+}
+
+function uniqueId(base, taken) {
+  if (!taken.has(base)) return base;
+  for (let i = 2; i < 1000; i += 1) {
+    const id = `${base}-${i}`;
+    if (!taken.has(id)) return id;
+  }
+  return `${base}-${Date.now()}`;
+}
+
+function allCatalogCars() {
+  const out = [];
+  for (const brand of state.catalog?.brands || []) {
+    for (const model of brand.models || []) out.push({ brand, model, key: `${brand.id}/${model.id}` });
+  }
+  return out;
+}
+
+function carsCounts() {
+  const all = allCatalogCars();
+  const csCars = all.filter((x) => carsharingEntry(x.brand.id, x.model.id)?.enabled);
+  return {
+    total: all.length,
+    brands: (state.catalog?.brands || []).length,
+    cs: csCars.length,
+    available: csCars.filter((x) => {
+      const entry = carsharingEntry(x.brand.id, x.model.id);
+      return carsharingEntryAvailable(entry, 'makhachkala') || carsharingEntryAvailable(entry, 'kaspiysk');
+    }).length,
+    added: all.filter((x) => x.model.added === 'admin').length,
+  };
+}
+
+function filteredAdminCars() {
+  const q = String(adminState.carsQuery || '').trim().toLowerCase();
+  const filter = adminState.carsFilter || 'all';
+  return allCatalogCars().filter((x) => {
+    const entry = carsharingEntry(x.brand.id, x.model.id);
+    const enabled = Boolean(entry?.enabled);
+    const anyCity = enabled && (carsharingEntryAvailable(entry, 'makhachkala') || carsharingEntryAvailable(entry, 'kaspiysk'));
+    if (filter === 'cs' && !enabled) return false;
+    if (filter === 'available' && !anyCity) return false;
+    if (filter === 'unavailable' && !(enabled && !anyCity)) return false;
+    if (filter === 'added' && x.model.added !== 'admin') return false;
+    if (!q) return true;
+    const gen = x.model.generations?.[0] || {};
+    const hay = [x.brand.name, x.model.name, x.model.group, gen.name, gen.years, gen.body, groupInfo(x.model.group).name, entry?.note || ''].join(' ').toLowerCase();
+    return q.split(/\s+/).every((w) => hay.includes(w));
+  }).sort((a, b) => {
+    const aa = a.model.added === 'admin' ? 0 : 1;
+    const ba = b.model.added === 'admin' ? 0 : 1;
+    if (aa !== ba) return aa - ba;
+    return `${a.brand.name} ${a.model.name}`.localeCompare(`${b.brand.name} ${b.model.name}`, 'ru');
+  });
+}
+
+function adminCarRowHtml({ brand, model, key }) {
+  const entry = carsharingEntry(brand.id, model.id);
+  const enabled = Boolean(entry?.enabled);
+  const cityBits = carsharingCities().map((c) => {
+    const on = carsharingEntryAvailable(entry, c.id);
+    return `<span class="cs-city-chip${on ? ' is-on' : ''}">${esc(c.name)}: ${on ? 'в доступе' : 'недоступна'}</span>`;
+  }).join('');
+  const gen = model.generations?.[0] || {};
+  const group = groupInfo(model.group);
+  const img = modelImage(model, model.generations?.[model.generations.length - 1] || null);
+  return `<article class="admin-car-card" data-admin-car="${esc(key)}">
+    <div class="admin-car-card-media"><img src="${esc(carPhotoSrc(img.src))}" alt="${esc(`${brand.name} ${model.name}`)}" loading="lazy" decoding="async"></div>
+    <div class="admin-car-card-body">
+      <strong>${esc(brand.name)} ${esc(model.name)}</strong>
+      <div class="admin-car-card-meta">
+        <span>${esc(gen.years || gen.name || '—')}</span>
+        <span>${esc(gen.body || '')}</span>
+        <span>${esc(group.name)}</span>
+        ${model.added === 'admin' ? '<span class="admin-car-badge is-added">Из админки</span>' : ''}
+        <span class="admin-car-badge ${enabled ? 'is-on' : 'is-off'}">${enabled ? 'Каршеринг включён' : 'Каршеринг выключен'}</span>
+      </div>
+      ${enabled ? `<div class="cs-card-cities">${cityBits}</div>` : ''}
+      ${entry?.note ? `<div class="admin-car-card-meta"><span>${esc(entry.note)}</span></div>` : ''}
+      <div class="admin-car-card-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-action="car-edit" data-car-key="${esc(key)}">${model.added === 'admin' ? 'Изменить' : 'Каршеринг'}</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="car-cs-toggle" data-car-key="${esc(key)}">${enabled ? 'Выключить каршеринг' : 'Включить каршеринг'}</button>
+        ${model.added === 'admin' ? `<button class="btn btn-ghost btn-sm" type="button" data-action="car-delete" data-car-key="${esc(key)}">Удалить</button>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function carsListInnerHtml(shown) {
+  if (!shown.length) {
+    return `<div class="admin-empty">По выбранным фильтрам автомобилей нет. <button class="text-link" type="button" data-action="cars-reset">Сбросить фильтры</button></div>`;
+  }
+  return shown.map(adminCarRowHtml).join('');
+}
+
+function carsMetaHtml(list, shown) {
+  return `<span>Показано <strong>${shown.length}</strong> из ${list.length}</span>${list.length > shown.length ? '<button class="text-link" type="button" data-action="cars-more">Показать ещё</button>' : ''}`;
+}
+
+function carEditorHtml(d) {
+  const editing = d.mode === 'edit';
+  const editable = !editing || d.isAdded;
+  const dis = editable ? '' : ' disabled';
+  const brands = state.catalog?.brands || [];
+  const brandOptions = brands.map((b) => `<option value="${esc(b.id)}"${d.brandId === b.id ? ' selected' : ''}>${esc(b.name)}</option>`).join('');
+  const bodies = ['седан', 'хэтчбек', 'лифтбек', 'кроссовер', 'внедорожник', 'минивэн', 'универсал', 'купе', 'родстер', 'пикап'];
+  const cities = carsharingCities();
+  const makhName = cities.find((c) => c.id === 'makhachkala')?.name || 'Махачкала';
+  const kaspName = cities.find((c) => c.id === 'kaspiysk')?.name || 'Каспийск';
+  const photoBox = d.photo
+    ? `<img src="${esc(carPhotoSrc(d.photo))}" alt="Фото автомобиля">`
+    : '<span>Фото не загружено<br>будет показана заглушка по типу кузова</span>';
+  const title = !editing ? 'Новое авто в каталоге' : d.isAdded ? 'Редактировать добавленное авто' : 'Каршеринг и доступность';
+  const brandNewFields = editable && d.brandId === '__new__'
+    ? `<label class="field"><span class="field-label">Название новой марки *</span><input type="text" data-car-field="brandNew" maxlength="40" value="${esc(d.brandNew)}" placeholder="Например, Avatr"></label>
+       <label class="field"><span class="field-label">Страна марки</span><input type="text" data-car-field="country" maxlength="40" value="${esc(d.country)}" placeholder="Например, Китай"></label>`
+    : '';
+  return `<form class="admin-car-form" id="admin-car-editor" data-form="car-editor" novalidate>
+    <div>
+      <h3>${title}</h3>
+      <p class="admin-hint" style="margin-top:4px">${editable ? 'Изменения появятся на сайте сразу после сохранения.' : 'Марка, модель и фото базового каталога заблокированы — доступно управление каршерингом и доступностью.'} ${isStaticDemo() ? 'Демо-режим: изменения хранятся только в этом браузере.' : ''}</p>
+    </div>
+    <div class="admin-car-form-grid">
+      <label class="field"><span class="field-label">Марка *</span><span class="select-wrap"><select data-car-field="brandId"${dis}><option value="">Выберите марку</option>${brandOptions}${editable ? `<option value="__new__"${d.brandId === '__new__' ? ' selected' : ''}>+ Новая марка…</option>` : ''}</select>${icon('chevronDown', 16, 'select-arrow')}</span></label>
+      <label class="field"><span class="field-label">Модель *</span><input type="text" data-car-field="model" maxlength="60" value="${esc(d.model)}" placeholder="Например, Vesta"${dis}></label>
+      ${brandNewFields}
+      <label class="field"><span class="field-label">Поколение</span><input type="text" data-car-field="generation" maxlength="40" value="${esc(d.generation)}" placeholder="I поколение"${dis}></label>
+      <label class="field"><span class="field-label">Кузов</span><input type="text" list="admin-car-bodies" data-car-field="body" maxlength="30" value="${esc(d.body)}" placeholder="седан"${dis}><datalist id="admin-car-bodies">${bodies.map((b) => `<option value="${esc(b)}"></option>`).join('')}</datalist></label>
+      <label class="field"><span class="field-label">Год начала выпуска *</span><input type="number" inputmode="numeric" data-car-field="yearFrom" min="1950" max="2027" value="${esc(d.yearFrom)}" placeholder="2024"${dis}></label>
+      <label class="field"><span class="field-label">Год окончания (пусто — н.в.)</span><input type="number" inputmode="numeric" data-car-field="yearTo" min="1950" max="2027" value="${esc(d.yearTo)}" placeholder="н.в."${dis}></label>
+      <label class="field"><span class="field-label">Класс / ценовая группа</span><span class="select-wrap"><select data-car-field="group"${dis}>${groups().map((g) => `<option value="${esc(g.id)}"${d.group === g.id ? ' selected' : ''}>${esc(g.name)} — ${esc(g.title)}</option>`).join('')}</select>${icon('chevronDown', 16, 'select-arrow')}</span></label>
+    </div>
+    <div class="admin-car-photo-row">
+      <div class="admin-car-photo-preview">${photoBox}</div>
+      <div class="admin-car-photo-actions">
+        ${editable
+          ? `<label class="btn btn-ghost btn-sm" style="cursor:pointer">${icon('upload', 15)} Загрузить фото<input type="file" accept="image/*" data-car-photo-file hidden></label>
+             <button class="btn btn-ghost btn-sm" type="button" data-action="car-photo-clear"${d.photo ? '' : ' disabled'}>${icon('close', 15)} Убрать фото</button>
+             <span class="admin-hint" style="flex-basis:100%;margin:2px 0 0">JPG, PNG или WebP до 12 МБ. Фото сжимается в браузере до 960×720 и сохраняется как демо-фото.</span>`
+          : '<span class="admin-hint" style="margin:0">Фото из каталога. Чтобы добавить авто со своим фото, нажмите «Добавить авто».</span>'}
+      </div>
+    </div>
+    <div class="admin-car-checks">
+      <div class="admin-car-checks-title">Каршеринг</div>
+      <label class="admin-car-check"><input type="checkbox" data-car-field="csEnabled"${d.csEnabled ? ' checked' : ''}> Показывать на витрине каршеринга</label>
+      <div class="admin-car-checks-row">
+        <label class="admin-car-check"><input type="checkbox" data-car-field="cityMakh"${d.cityMakh ? ' checked' : ''}> ${esc(makhName)} — в доступе</label>
+        <label class="admin-car-check"><input type="checkbox" data-car-field="cityKaspi"${d.cityKaspi ? ' checked' : ''}> ${esc(kaspName)} — в доступе</label>
+      </div>
+      <label class="field" style="margin:0"><span class="field-label">Комментарий по доступности</span><textarea data-car-field="csNote" maxlength="200" placeholder="Например: Каспийск — по предварительному бронированию">${esc(d.csNote)}</textarea></label>
+    </div>
+    <div class="admin-car-form-foot">
+      <span class="admin-hint" style="margin-right:auto">${editable ? 'Если включить каршеринг, авто сразу появится на витрине.' : 'Изменения каршеринга сразу видны в каталоге и на витрине.'}</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="car-cancel">Отмена</button>
+      <button class="btn btn-primary btn-sm" type="submit"${adminState.saving ? ' disabled' : ''}>${icon('check', 16)} Сохранить</button>
+    </div>
+  </form>`;
+}
+
+function carsTabHtml() {
+  const stats = carsCounts();
+  const list = filteredAdminCars();
+  const limit = Math.max(20, adminState.carsLimit || 40);
+  const shown = list.slice(0, limit);
+  const draft = adminState.carsDraft;
+  const listBlock = `<div>
+      <div id="admin-cars-meta" class="admin-results-meta">${carsMetaHtml(list, shown)}</div>
+      <div class="admin-car-list" id="admin-cars-list">${carsListInnerHtml(shown)}</div>
+    </div>`;
+  return `<div class="price-group-note" style="margin-bottom:16px">${icon('info', 18)}<span>Добавляйте автомобили с фото и управляйте каршерингом: включайте показ на витрине, отмечайте доступность в Махачкале и Каспийске. ${isStaticDemo() ? 'На GitHub Pages изменения сохраняются <strong>только в этом браузере</strong> (localStorage). Для общей публикации перенесите их через экспорт JSON и пересборку.' : 'Изменения записываются в <strong>data/catalog.json</strong>.'}</span></div>
+    <div class="admin-stats">
+      <div class="admin-stat accent"><small>Авто в каталоге</small><strong>${stats.total}</strong></div>
+      <div class="admin-stat"><small>Марок</small><strong>${stats.brands}</strong></div>
+      <div class="admin-stat warn"><small>В каршеринге</small><strong>${stats.cs}</strong></div>
+      <div class="admin-stat"><small>Доступны в городе</small><strong>${stats.available}</strong></div>
+    </div>
+    <div class="admin-cars-toolbar">
+      <div class="admin-search-box">${icon('search', 18)}<input type="search" data-cars-search value="${esc(adminState.carsQuery || '')}" placeholder="Поиск: марка, модель, класс, кузов…" aria-label="Поиск по автомобилям" autocomplete="off"></div>
+      <select data-cars-filter aria-label="Фильтр автомобилей">${CAR_FILTERS.map(([id, label]) => `<option value="${id}"${adminState.carsFilter === id ? ' selected' : ''}>${label}</option>`).join('')}</select>
+      <button class="btn btn-primary btn-sm" type="button" data-action="car-new">${icon('plus', 16)} Добавить авто</button>
+    </div>
+    ${draft ? `<div class="admin-cars-layout">${carEditorHtml(draft)}${listBlock}</div>` : listBlock}`;
+}
+
+function renderCarsListOnly() {
+  const list = filteredAdminCars();
+  const limit = Math.max(20, adminState.carsLimit || 40);
+  const shown = list.slice(0, limit);
+  const metaEl = rootEl?.querySelector('#admin-cars-meta');
+  const listEl = rootEl?.querySelector('#admin-cars-list');
+  if (metaEl) metaEl.innerHTML = carsMetaHtml(list, shown);
+  if (listEl) listEl.innerHTML = carsListInnerHtml(shown);
+}
+
+function syncCarField(target) {
+  const d = adminState.carsDraft;
+  const field = target?.dataset?.carField;
+  if (!d || !field) return;
+  if (target.type === 'checkbox') d[field] = target.checked;
+  else d[field] = target.value;
+}
+
+function readCarDraftFromForm() {
+  const d = adminState.carsDraft;
+  if (!d) return d;
+  const form = rootEl?.querySelector('#admin-car-editor');
+  if (!form) return d;
+  form.querySelectorAll('[data-car-field]').forEach((el) => syncCarField(el));
+  return d;
+}
+
+function compressCarPhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//i.test(file.type || '')) { reject(new Error('Выберите файл изображения')); return; }
+    if (file.size > 12 * 1024 * 1024) { reject(new Error('Файл слишком большой — до 12 МБ')); return; }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Не удалось открыть изображение'));
+      img.onload = () => {
+        try {
+          const maxW = 960;
+          const maxH = 720;
+          const scale = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let data = canvas.toDataURL('image/webp', 0.78);
+          if (!/^data:image\/webp/i.test(data)) data = canvas.toDataURL('image/jpeg', 0.82);
+          if (data.length > 550000) data = canvas.toDataURL('image/jpeg', 0.68);
+          if (data.length > 900000) { reject(new Error('Фото слишком тяжёлое даже после сжатия — выберите другое')); return; }
+          resolve(data);
+        } catch {
+          reject(new Error('Не удалось обработать изображение'));
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openCarNew() {
+  adminState.carsDraft = emptyCarsDraft();
+  renderPanel();
+  requestAnimationFrame(() => rootEl?.querySelector('#admin-car-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
+
+function openCarEdit(key) {
+  const segs = String(key || '').split('/');
+  const brand = getBrand(segs[0]);
+  const model = brand?.models?.find((m) => m.id === segs[1]);
+  if (!brand || !model) { toast('Автомобиль не найден', 'error'); return; }
+  const gen = model.generations?.[0] || {};
+  const cs = carsharingEntry(brand.id, model.id) || {};
+  adminState.carsDraft = {
+    ...emptyCarsDraft(),
+    mode: 'edit',
+    editKey: key,
+    editBrandId: brand.id,
+    editModelId: model.id,
+    isAdded: model.added === 'admin',
+    brandId: brand.id,
+    country: brand.country || '',
+    model: model.name,
+    generation: gen.name || 'I поколение',
+    yearFrom: gen.yearFrom ?? '',
+    yearTo: gen.yearTo ?? '',
+    body: gen.body || 'седан',
+    group: model.group || 'ab',
+    photo: model.photo?.src || '',
+    photoChanged: false,
+    csEnabled: Boolean(cs.enabled),
+    cityMakh: cs.cities?.makhachkala !== false,
+    cityKaspi: cs.cities?.kaspiysk !== false,
+    csNote: cs.note || '',
+  };
+  renderPanel();
+  requestAnimationFrame(() => rootEl?.querySelector('#admin-car-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
+
+async function persistCatalog(next) {
+  if (isStaticDemo()) {
+    try {
+      localStorage.setItem('lazur_static_catalog', JSON.stringify(next));
+    } catch (err) {
+      const quota = err?.name === 'QuotaExceededError' || err?.code === 22 || err?.code === 1014;
+      throw new Error(quota ? 'Хранилище браузера переполнено: уменьшите фото или удалите часть добавленных авто' : 'Не удалось сохранить каталог в браузере');
+    }
+    state.catalog = next;
+    return next;
+  }
+  const data = await apiSend('PUT', '/api/admin/catalog', next, token());
+  state.catalog = data.catalog || next;
+  return state.catalog;
+}
+
+function applyPhotoToModel(model, d) {
+  if (!d.photoChanged) return;
+  const src = String(d.photo || '');
+  if (!src) { model.photo = null; return; }
+  if (/^data:image\//i.test(src)) {
+    model.photo = {
+      src,
+      source: '',
+      sourceLabel: 'Фото из админ-панели',
+      author: 'Администратор сайта',
+      license: 'Демо-фото (загружено в админке)',
+      licenseUrl: '',
+      level: 'model',
+      note: 'Фото загружено через админ-панель; при публикации проверьте права на изображение',
+    };
+  } else {
+    model.photo = { ...(model.photo || {}), src };
+  }
+}
+
+function applyEntryForSavedModel(catalogObj, key, d, existing) {
+  const note = String(d.csNote || '').trim();
+  if (d.csEnabled || note || existing) {
+    const entry = { ...(existing || {}) };
+    entry.enabled = Boolean(d.csEnabled);
+    entry.cities = { ...(entry.cities || {}), makhachkala: Boolean(d.cityMakh), kaspiysk: Boolean(d.cityKaspi) };
+    if (note) entry.note = note; else delete entry.note;
+    catalogObj.carsharing.items[key] = entry;
+  } else {
+    delete catalogObj.carsharing.items[key];
+  }
+}
+
+async function saveCarFromForm() {
+  const d = readCarDraftFromForm();
+  if (!d || adminState.saving) return;
+  const editing = d.mode === 'edit';
+  const editable = !editing || d.isAdded;
+  const targetBrandId = String(d.brandId || '');
+  const brandNewName = String(d.brandNew || '').trim();
+  const modelName = String(d.model || '').trim();
+  const yearFrom = Number(d.yearFrom);
+  const yearToRaw = String(d.yearTo ?? '').trim();
+  const yearTo = yearToRaw ? Number(yearToRaw) : null;
+  const maxYear = new Date().getFullYear() + 1;
+  if (editable) {
+    if (!targetBrandId) { toast('Выберите марку или создайте новую', 'error'); return; }
+    if (targetBrandId === '__new__' && brandNewName.length < 2) { toast('Укажите название новой марки', 'error'); return; }
+    if (!modelName) { toast('Укажите модель автомобиля', 'error'); return; }
+    if (!Number.isInteger(yearFrom) || yearFrom < 1950 || yearFrom > maxYear) { toast(`Укажите год начала выпуска (1950–${maxYear})`, 'error'); return; }
+    if (yearTo !== null && (!Number.isInteger(yearTo) || yearTo < yearFrom || yearTo > maxYear)) { toast(`Год окончания — от ${yearFrom} до ${maxYear} или оставьте пустым`, 'error'); return; }
+    if (!String(d.body || '').trim()) { toast('Укажите тип кузова', 'error'); return; }
+    if (!groups().some((g) => g.id === d.group)) { toast('Выберите класс автомобиля', 'error'); return; }
+  }
+  if (String(d.csNote || '').length > 200) { toast('Комментарий по доступности — не более 200 символов', 'error'); return; }
+
+  let next;
+  try { next = JSON.parse(JSON.stringify(state.catalog)); } catch { toast('Не удалось подготовить каталог', 'error'); return; }
+  if (!next.carsharing) next.carsharing = { items: {} };
+  if (!next.carsharing.items) next.carsharing.items = {};
+  const findBrandIn = (id) => (next.brands || []).find((b) => b.id === id);
+  const findOrCreateBrand = () => {
+    if (targetBrandId !== '__new__') {
+      const brand = findBrandIn(targetBrandId);
+      if (!brand) throw new Error('Марка не найдена');
+      return brand;
+    }
+    const byName = (next.brands || []).find((b) => b.name.toLowerCase() === brandNewName.toLowerCase());
+    if (byName) return byName;
+    const takenBrands = new Set((next.brands || []).map((b) => b.id));
+    const brand = {
+      id: uniqueId(slugifyRu(brandNewName), takenBrands),
+      name: brandNewName,
+      country: String(d.country || '').trim() || '—',
+      tier: 2,
+      models: [],
+      added: 'admin',
+    };
+    next.brands.push(brand);
+    return brand;
+  };
+  const makeGeneration = (oldGen) => ({
+    id: oldGen?.id || `g${yearFrom}`,
+    name: String(d.generation || '').trim() || 'I поколение',
+    yearFrom,
+    yearTo,
+    years: yearTo ? `${yearFrom}–${yearTo}` : `${yearFrom}–н.в.`,
+    body: String(d.body || '').trim(),
+  });
+  let savedKey = '';
+  try {
+    if (!editing) {
+      const brand = findOrCreateBrand();
+      if (brand.models.some((m) => m.name.toLowerCase() === modelName.toLowerCase())) {
+        throw new Error(`Модель «${modelName}» уже есть у марки ${brand.name}`);
+      }
+      const takenModels = new Set(brand.models.map((m) => m.id));
+      const model = {
+        id: uniqueId(slugifyRu(modelName), takenModels),
+        name: modelName,
+        group: d.group,
+        popular: false,
+        generations: [makeGeneration(null)],
+        photo: null,
+        added: 'admin',
+      };
+      applyPhotoToModel(model, d);
+      brand.models.push(model);
+      savedKey = `${brand.id}/${model.id}`;
+      applyEntryForSavedModel(next, savedKey, d, null);
+    } else {
+      const oldBrand = findBrandIn(d.editBrandId);
+      const oldModel = oldBrand?.models?.find((m) => m.id === d.editModelId);
+      if (!oldBrand || !oldModel) throw new Error('Автомобиль не найден в каталоге');
+      const oldKey = `${oldBrand.id}/${oldModel.id}`;
+      let targetBrand = oldBrand;
+      if (editable) {
+        targetBrand = findOrCreateBrand();
+        if (targetBrand.models.some((m) => m !== oldModel && m.name.toLowerCase() === modelName.toLowerCase())) {
+          throw new Error(`Модель «${modelName}» уже есть у марки ${targetBrand.name}`);
+        }
+        if (targetBrand !== oldBrand) oldBrand.models = oldBrand.models.filter((m) => m !== oldModel);
+        const takenModels = new Set(targetBrand.models.filter((m) => m !== oldModel).map((m) => m.id));
+        const baseSlug = slugifyRu(modelName);
+        oldModel.id = baseSlug === oldModel.id ? oldModel.id : uniqueId(baseSlug, takenModels);
+        oldModel.name = modelName;
+        oldModel.group = d.group;
+        oldModel.generations = [makeGeneration(oldModel.generations?.[0])];
+        applyPhotoToModel(oldModel, d);
+        if (targetBrand !== oldBrand) targetBrand.models.push(oldModel);
+      }
+      const newKey = `${targetBrand.id}/${oldModel.id}`;
+      const existingEntry = next.carsharing.items[oldKey] ? { ...next.carsharing.items[oldKey] } : null;
+      if (oldKey !== newKey) {
+        delete next.carsharing.items[oldKey];
+        if (existingEntry) next.carsharing.items[newKey] = existingEntry;
+      }
+      applyEntryForSavedModel(next, newKey, d, existingEntry);
+      if (targetBrand !== oldBrand && oldBrand.models.length === 0 && oldBrand.added === 'admin') {
+        next.brands = next.brands.filter((b) => b !== oldBrand);
+      }
+      savedKey = newKey;
+    }
+  } catch (err) {
+    toast(err.message || 'Не удалось сохранить автомобиль', 'error');
+    return;
+  }
+  adminState.saving = true;
+  renderPanel();
+  try {
+    next.generatedAt = new Date().toISOString();
+    await persistCatalog(next);
+    adminState.saving = false;
+    adminState.carsDraft = null;
+    adminState.carsLimit = Math.max(40, adminState.carsLimit || 40);
+    toast(editing ? 'Автомобиль сохранён' : 'Автомобиль добавлен в каталог');
+    renderPanel();
+  } catch (err) {
+    adminState.saving = false;
+    if (handleAuthError(err)) return;
+    toast(err.message || 'Не удалось сохранить каталог', 'error');
+    renderPanel();
+  }
+}
+
+async function deleteAdminCar(key) {
+  const segs = String(key || '').split('/');
+  let next;
+  try { next = JSON.parse(JSON.stringify(state.catalog)); } catch { return; }
+  const brand = (next.brands || []).find((b) => b.id === segs[0]);
+  const model = brand?.models?.find((m) => m.id === segs[1]);
+  if (!brand || !model) { toast('Автомобиль не найден', 'error'); return; }
+  if (model.added !== 'admin') { toast('Удалять можно только автомобили, добавленные через админку', 'error'); return; }
+  if (!window.confirm(`Удалить ${brand.name} ${model.name} из каталога?`)) return;
+  brand.models = brand.models.filter((m) => m !== model);
+  if (brand.models.length === 0) next.brands = next.brands.filter((b) => b !== brand);
+  if (next.carsharing?.items) delete next.carsharing.items[key];
+  adminState.saving = true;
+  try {
+    await persistCatalog(next);
+    adminState.saving = false;
+    if (adminState.carsDraft && `${adminState.carsDraft.editBrandId}/${adminState.carsDraft.editModelId}` === key) adminState.carsDraft = null;
+    toast(`Автомобиль ${brand.name} ${model.name} удалён`);
+    renderPanel();
+  } catch (err) {
+    adminState.saving = false;
+    if (handleAuthError(err)) return;
+    toast(err.message || 'Не удалось удалить автомобиль', 'error');
+    renderPanel();
+  }
+}
+
+async function toggleAdminCarCarsharing(key) {
+  let next;
+  try { next = JSON.parse(JSON.stringify(state.catalog)); } catch { return; }
+  if (!next.carsharing) next.carsharing = { items: {} };
+  if (!next.carsharing.items) next.carsharing.items = {};
+  const cur = next.carsharing.items[key];
+  if (cur?.enabled) {
+    cur.enabled = false;
+  } else {
+    next.carsharing.items[key] = {
+      ...(cur || {}),
+      enabled: true,
+      cities: { makhachkala: true, kaspiysk: true, ...(cur?.cities || {}) },
+    };
+  }
+  try {
+    await persistCatalog(next);
+    toast(cur?.enabled ? 'Каршеринг выключен' : 'Каршеринг включён');
+    renderPanel();
+  } catch (err) {
+    if (handleAuthError(err)) return;
+    toast(err.message || 'Не удалось обновить каршеринг', 'error');
+  }
+}
+
 /* ------------------------------------------------------------------ shell */
 
 function panelHtml() {
   const tab = state.admin.tab || 'bookings';
   if (tab === 'prices') return pricesTabHtml();
+  if (tab === 'cars') return carsTabHtml();
   if (tab === 'settings') return settingsTabHtml();
   return bookingsTabHtml();
 }
@@ -675,6 +1264,7 @@ function render() {
   const tabs = [
     ['bookings', 'Заявки', 'calendar', newCount],
     ['prices', 'Цены', 'wallet', null],
+    ['cars', 'Авто', 'car', null],
     ['settings', 'Настройки', 'refresh', null],
   ];
   rootEl.innerHTML = `<div class="admin-page">
@@ -684,7 +1274,7 @@ function render() {
         <div>
           <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>Панель управления</span>
           <h1 style="margin-top:10px">Админ-панель</h1>
-          <p>Заявки, цены и настройки сайта ${esc(state.settings?.brandName || 'Lazur Detail')}. Демо-режим: данные хранятся только в этом браузере.</p>
+          <p>Заявки, цены, автопарк и настройки сайта ${esc(state.settings?.brandName || 'Lazur Detail')}. Демо-режим: данные хранятся только в этом браузере.</p>
         </div>
         <div class="admin-top-actions">
           <button class="btn btn-ghost btn-sm" type="button" data-action="export-data">${icon('download', 16)} Экспорт JSON</button>
@@ -777,13 +1367,38 @@ async function onRootClick(event) {
   } else if (action === 'save-prices') savePrices();
   else if (action === 'reset-prices') { try { localStorage.removeItem('lazur_static_prices'); await refreshPrices(); } catch { /* ignore */ } toast('Цены сброшены к сохранённым'); renderPanel(); }
   else if (action === 'reset-settings') { try { localStorage.removeItem('lazur_static_settings'); await refreshSettings(); } catch { /* ignore */ } toast('Настройки сброшены к сохранённым'); render(); }
+  else if (action === 'car-new') openCarNew();
+  else if (action === 'car-edit') openCarEdit(target.dataset.carKey);
+  else if (action === 'car-delete') deleteAdminCar(target.dataset.carKey);
+  else if (action === 'car-cs-toggle') toggleAdminCarCarsharing(target.dataset.carKey);
+  else if (action === 'car-cancel') { adminState.carsDraft = null; renderPanel(); }
+  else if (action === 'car-photo-clear') {
+    const d = readCarDraftFromForm();
+    if (d) { d.photo = ''; d.photoChanged = true; renderPanel(); }
+  } else if (action === 'cars-more') {
+    adminState.carsLimit = Math.max(40, adminState.carsLimit || 40) + 40;
+    renderCarsListOnly();
+  } else if (action === 'cars-reset') {
+    adminState.carsQuery = '';
+    adminState.carsFilter = 'all';
+    adminState.carsLimit = 40;
+    renderPanel();
+  }
 }
 
 function onRootInput(event) {
-  const search = event.target.closest?.('[data-admin-search]');
-  if (search && rootEl?.contains(search)) {
+  const target = event.target;
+  if (!target || !rootEl?.contains(target)) return;
+  const search = target.closest?.('[data-admin-search]');
+  if (search) {
     adminState.search = search.value;
     renderBookingsListOnly();
+    return;
+  }
+  if (target.matches?.('[data-cars-search]')) {
+    adminState.carsQuery = target.value;
+    adminState.carsLimit = 40;
+    renderCarsListOnly();
   }
 }
 
@@ -798,6 +1413,31 @@ function onRootChange(event) {
   if (target.matches?.('[data-admin-date]')) {
     adminState.dateFilter = target.value;
     renderBookingsListOnly();
+    return;
+  }
+  if (target.matches?.('[data-cars-filter]')) {
+    adminState.carsFilter = target.value;
+    adminState.carsLimit = 40;
+    renderCarsListOnly();
+    return;
+  }
+  if (target.matches?.('[data-car-field]')) {
+    readCarDraftFromForm();
+    if (target.dataset.carField === 'brandId') renderPanel();
+    return;
+  }
+  if (target.matches?.('[data-car-photo-file]')) {
+    const file = target.files?.[0];
+    target.value = '';
+    if (!file) return;
+    readCarDraftFromForm();
+    compressCarPhoto(file).then((dataUrl) => {
+      if (!adminState.carsDraft) return;
+      adminState.carsDraft.photo = dataUrl;
+      adminState.carsDraft.photoChanged = true;
+      renderPanel();
+      toast('Фото готово к сохранению');
+    }).catch((err) => toast(err.message || 'Не удалось обработать фото', 'error'));
     return;
   }
   if (target.matches?.('#admin-import-file')) {
@@ -821,6 +1461,8 @@ function onRootSubmit(event) {
     doLogin(pass);
   } else if (form.dataset.form === 'settings') {
     saveSettings();
+  } else if (form.dataset.form === 'car-editor') {
+    saveCarFromForm();
   }
 }
 
@@ -832,6 +1474,7 @@ export function adminPage() {
       adminState = {
         bookings: null, loading: false, error: '', loginError: '', filter: 'all',
         search: '', cityFilter: 'all', dateFilter: '', saving: false,
+        carsQuery: '', carsFilter: 'all', carsLimit: 40, carsDraft: null,
       };
       rootEl.addEventListener('click', onRootClick);
       rootEl.addEventListener('submit', onRootSubmit);

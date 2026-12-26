@@ -1,7 +1,7 @@
 import { icon, logoMark } from './icons.js';
 import {
   state, esc, catalogUrl, getBrand, getModel, getGeneration, getCar, groups, popularGeneration,
-  bodyKind, fromPrice, servicePrice, findService, groupInfo, money, dateChipLabel, isoDate, addDays, parseIsoDate, plural,
+  bodyKind, fromPrice, servicePrice, findService, groupInfo, money, dateChipLabel, isoDate, addDays, parseIsoDate, plural, imgSrc,
 } from './store.js';
 import { navigate } from './router.js';
 
@@ -46,6 +46,7 @@ export function headerHtml(pathname = '/') {
       <nav class="main-nav" aria-label="Основная навигация">
         <a href="/prices" class="${isActive('/prices') ? 'is-active' : ''}">Услуги и цены</a>
         <a href="/catalog" class="${isActive('/catalog') ? 'is-active' : ''}">Каталог авто</a>
+        <a href="/carsharing" class="${isActive('/carsharing') ? 'is-active' : ''}">Каршеринг</a>
         <a href="/#locations">Студии</a>
         <a href="/#faq">Вопросы</a>
       </nav>
@@ -64,6 +65,7 @@ export function headerHtml(pathname = '/') {
     <nav class="mobile-nav" aria-label="Мобильная навигация">
       <a href="/prices"><span>Услуги и цены</span>${icon('arrowUpRight', 20)}</a>
       <a href="/catalog"><span>Каталог автомобилей</span>${icon('arrowUpRight', 20)}</a>
+      <a href="/carsharing"><span>Каршеринг</span>${icon('arrowUpRight', 20)}</a>
       <a href="/booking"><span>Онлайн-запись</span>${icon('arrowUpRight', 20)}</a>
       <a href="/#locations"><span>Студии</span>${icon('arrowUpRight', 20)}</a>
       <a href="/#faq"><span>Вопросы</span>${icon('arrowUpRight', 20)}</a>
@@ -114,6 +116,7 @@ export function footerHtml() {
         </div>
         <div class="footer-col">
           <h3>Студия</h3>
+          <a href="/carsharing">Каршеринг</a>
           <a href="/booking">Онлайн-запись</a>
           <a href="/#locations">Махачкала и Каспийск</a>
           <a href="/#faq">Частые вопросы</a>
@@ -320,8 +323,9 @@ export function carImageHtml({ brand, model, gen = null, className = '', showBad
   const photo = gen?.photo || model?.photo || null;
   const src = photo?.src || `/assets/placeholders/${bodyKind(gen?.body || model?.generations?.[0]?.body || 'седан')}.svg`;
   const isPlaceholder = !photo;
+  const attrHtml = `src="${esc(imgSrc(src))}"`;
   return `<div class="car-media ${className} ${isPlaceholder ? 'is-placeholder' : ''}">
-    <img src="/${esc(src.replace(/^\//, ''))}" alt="${esc(`${brand.name} ${model.name}${gen ? `, ${gen.name}` : ''}`)}" loading="lazy" decoding="async">
+    <img ${attrHtml} alt="${esc(`${brand.name} ${model.name}${gen ? `, ${gen.name}` : ''}`)}" loading="lazy" decoding="async">
     ${showBadge ? imageBadge(photo) : ''}
   </div>`;
 }
