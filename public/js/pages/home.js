@@ -74,7 +74,7 @@ export function homePage() {
 
   const featuredGallery = featured.map(({ brand, model, gen }, index) => {
     const size = index === 0 ? 'gallery-lead' : index === 3 ? 'gallery-wide' : '';
-    return `<a class="swiss-project ${size} reveal" href="${catalogUrl(brand.id, model.id, gen.id)}">
+    return `<a class="swiss-project ${size} reveal" href="${catalogUrl(brand.id, model.id, gen.id)}" draggable="false">
       <div class="swiss-project-media">
         ${carImageHtml({ brand, model, gen, showBadge: false })}
       </div>
@@ -151,6 +151,12 @@ export function homePage() {
     <section class="swiss-hero" aria-labelledby="hero-title">
       <div class="swiss-hero-image" aria-hidden="true">
         <img src="/assets/projects/asset-3-jpg.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="studio-hero-light" aria-hidden="true">
+        <div class="studio-hero-light-img">
+          <img src="/assets/projects/asset-3-jpg.jpg" alt="">
+          <span class="studio-hero-glow"></span>
+        </div>
       </div>
       <div class="swiss-hero-shade"></div>
       <div class="swiss-hero-grid container">

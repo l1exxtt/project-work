@@ -24,6 +24,7 @@ let index = fs.readFileSync(indexPath, 'utf8')
   .replace('href="/css/premium-effects.css"', 'href="./css/premium-effects.css"')
   .replace('href="/css/swiss-redesign.css"', 'href="./css/swiss-redesign.css"')
   .replace('href="/css/graphite.css"', 'href="./css/graphite.css"')
+  .replace('href="/css/studio-chrome.css"', 'href="./css/studio-chrome.css"')
   .replace('src="/js/app.js"', 'src="./js/app.js"');
 fs.writeFileSync(indexPath, index);
 fs.copyFileSync(indexPath, path.join(docsDir, '404.html'));

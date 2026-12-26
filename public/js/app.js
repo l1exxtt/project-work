@@ -14,7 +14,7 @@ import { creditsPage } from './pages/credits.js';
 import { privacyPage } from './pages/privacy.js';
 import { icon } from './icons.js';
 import { esc } from './store.js';
-import { initHeroLaser } from './hero-laser.js';
+import { initStudioEffects, refreshStudioEffects } from './studio-effects.js';
 
 const app = document.getElementById('app');
 let revealObserver = null;
@@ -168,13 +168,11 @@ function render() {
   initDefaultPickers(main);
   renderFooter();
   refreshReveals();
-  if (loc.pathname === '/') {
-    requestAnimationFrame(() => initHeroLaser());
-  }
 
   if (loc.hash) scrollToHash(loc.hash);
   else window.scrollTo({ top: 0, left: 0 });
   onScroll();
+  refreshStudioEffects();
 }
 
 function globalClick(event) {
@@ -215,7 +213,7 @@ async function boot() {
   window.addEventListener('scroll', onScroll, { passive: true });
   initReveal();
   initPremiumEffects();
-  if (document.querySelector('.hero')) initHeroLaser();
+  initStudioEffects();
   render();
 }
 
