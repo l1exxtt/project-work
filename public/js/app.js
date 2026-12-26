@@ -17,7 +17,16 @@ import { esc } from './store.js';
 import { initStudioEffects, refreshStudioEffects } from './studio-effects.js';
 
 const app = document.getElementById('app');
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
+const PAGE_LEAVE_MS = 180;
+const PAGE_ENTER_MS = 760;
+const REVEAL_STAGGER_MS = 70;
+const REVEAL_MAX_STEPS = 5;
 let revealObserver = null;
+let pageLeaveTimer = 0;
+let pageEnterTimer = 0;
+let renderToken = 0;
+let hasRendered = false;
 
 function notFoundPage() {
   const brand = state.settings?.brandName || 'Lazur Detail';
@@ -91,9 +100,15 @@ function onScroll() {
   }
 }
 
+function revealElement(el, delay = 0) {
+  el.style.setProperty('--reveal-delay', `${delay}ms`);
+  el.classList.add('is-visible');
+  window.setTimeout(() => el.classList.add('is-revealed'), REDUCED_MOTION.matches ? 0 : delay + 1300);
+}
+
 function refreshReveals() {
   if (!revealObserver) {
-    app.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => el.classList.add('is-visible'));
+    app.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => el.classList.add('is-visible', 'is-revealed'));
     return;
   }
   app.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
@@ -102,13 +117,15 @@ function refreshReveals() {
 function initReveal() {
   if (!('IntersectionObserver' in window)) return;
   revealObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    }
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    const incoming = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+    incoming.forEach((entry, index) => {
+      revealObserver.unobserve(entry.target);
+      const delay = REDUCED_MOTION.matches ? 0 : Math.min(index, REVEAL_MAX_STEPS) * REVEAL_STAGGER_MS;
+      revealElement(entry.target, delay);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
   const mo = new MutationObserver((mutations) => {
     for (const m of mutations) {
       for (const node of m.addedNodes) {
@@ -129,8 +146,9 @@ function scrollToHash(hash) {
   if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
-function render() {
-  const loc = currentLocation();
+function commitRender(loc, token) {
+  if (token !== renderToken) return;
+  hasRendered = true;
   const route = resolveRoute(loc.pathname);
   closeMobileMenu();
   renderHeader(loc.pathname);
@@ -154,6 +172,7 @@ function render() {
 
   const main = document.getElementById('main');
   if (!main) return;
+  main.classList.remove('is-leaving', 'is-entering');
   main.innerHTML = page.html;
   if (page.title) document.title = page.title;
   setMeta('description', page.description);
@@ -169,10 +188,39 @@ function render() {
   renderFooter();
   refreshReveals();
 
+  if (!REDUCED_MOTION.matches) {
+    // Force a clean start so the entrance animation always replays.
+    void main.offsetWidth;
+    main.classList.add('is-entering');
+    window.clearTimeout(pageEnterTimer);
+    pageEnterTimer = window.setTimeout(() => main.classList.remove('is-entering'), PAGE_ENTER_MS);
+  }
+
   if (loc.hash) scrollToHash(loc.hash);
   else window.scrollTo({ top: 0, left: 0 });
   onScroll();
   refreshStudioEffects();
+}
+
+function render() {
+  const token = ++renderToken;
+  const loc = currentLocation();
+  const main = document.getElementById('main');
+
+  if (!main || !hasRendered || REDUCED_MOTION.matches) {
+    window.clearTimeout(pageLeaveTimer);
+    commitRender(loc, token);
+    return;
+  }
+
+  // Fade the current page out softly, then swap content and fade the new one in.
+  closeMobileMenu();
+  window.clearTimeout(pageEnterTimer);
+  main.classList.remove('is-entering');
+  void main.offsetWidth;
+  main.classList.add('is-leaving');
+  window.clearTimeout(pageLeaveTimer);
+  pageLeaveTimer = window.setTimeout(() => commitRender(currentLocation(), token), PAGE_LEAVE_MS);
 }
 
 function globalClick(event) {
@@ -212,52 +260,8 @@ async function boot() {
   });
   window.addEventListener('scroll', onScroll, { passive: true });
   initReveal();
-  initPremiumEffects();
   initStudioEffects();
   render();
-}
-
-function initPremiumEffects() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (!document.getElementById('cursor-glow')) {
-    const glow = document.createElement('div');
-    glow.id = 'cursor-glow';
-    document.body.appendChild(glow);
-  }
-  const glow = document.getElementById('cursor-glow');
-  let rx = 0, ry = 0, gx = 0, gy = 0;
-  document.addEventListener('mousemove', (event) => {
-    rx = event.clientX; ry = event.clientY;
-    document.body.classList.add('pointer-ready');
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => document.body.classList.remove('pointer-ready'));
-  function glowLoop() {
-    gx += (rx - gx) * 0.14;
-    gy += (ry - gy) * 0.14;
-    glow.style.left = `${gx}px`;
-    glow.style.top = `${gy}px`;
-    requestAnimationFrame(glowLoop);
-  }
-  glowLoop();
-
-  const mo = new MutationObserver(() => {
-    app.querySelectorAll('.car-card, .service-card, .bento-card, .model-card, .brand-card, .location-card').forEach((card) => {
-      if (card.dataset.tiltReady) return;
-      card.dataset.tiltReady = '1';
-      card.addEventListener('pointermove', (event) => {
-        const r = card.getBoundingClientRect();
-        const px = (event.clientX - r.left) / r.width;
-        const py = (event.clientY - r.top) / r.height;
-        card.style.setProperty('--mx', `${Math.round(px * 100)}%`);
-        card.style.setProperty('--my', `${Math.round(py * 100)}%`);
-        const tx = (py - 0.5) * -4;
-        const ty = (px - 0.5) * 5;
-        card.style.transform = `perspective(900px) rotateX(${tx}deg) rotateY(${ty}deg) translateY(-3px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-  });
-  mo.observe(app, { childList: true, subtree: true });
 }
 
 boot();

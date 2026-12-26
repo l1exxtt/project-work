@@ -67,12 +67,8 @@ body::before {
     radial-gradient(46% 36% at 80% 4%, rgba(210, 218, 230, .075), transparent 70%),
     radial-gradient(36% 32% at 10% 30%, rgba(163, 170, 184, .055), transparent 72%),
     radial-gradient(50% 40% at 56% 100%, rgba(126, 134, 150, .05), transparent 75%);
-  animation: studioAmbient 24s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes studioAmbient {
-  0% { transform: translate3d(-1.2%, -.8%, 0) scale(1.01); }
-  100% { transform: translate3d(1.2%, 1.4%, 0) scale(1.035); }
+  animation: none;
+  transform: none;
 }
 ::selection { background: #f4f5f7; color: #090a0d; }
 :focus-visible { outline-color: #ffffff; }
@@ -91,8 +87,8 @@ body:has(.swiss-home) .site-header.is-scrolled {
 }
 .site-header::after {
   background: var(--chrome-line);
-  opacity: .32;
-  animation: headerSheen 9s linear infinite;
+  opacity: .26;
+  animation: none;
 }
 body:has(.swiss-home) .header-cta,
 .header-cta {
@@ -117,11 +113,7 @@ body:has(.swiss-home) .header-cta:hover,
   background: var(--chrome-grad);
   box-shadow: 0 0 12px rgba(255, 255, 255, .35);
 }
-#cursor-glow {
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(255, 255, 255, .075), transparent 68%);
-}
+#cursor-glow { display: none !important; }
 
 /* ---------- typography: Unbounded display + Manrope UI ---------- */
 .swiss-home,
@@ -290,6 +282,43 @@ select option, optgroup { background: #111318; color: #f4f5f7; }
 }
 .admin-search-row select, .admin-search-row input, .admin-search-box input { background-color: #0b0d11; }
 .admin-search-row select option { background: #111318; }
+
+/* ---------- motion: cinematic reveals & page transitions ---------- */
+/* Sections enter slowly and softly, with a short cascade for elements that
+   appear together. After the reveal finishes the element returns to its own
+   hover transitions (`.is-revealed` removes the reveal transition). */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: none;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+.reveal.is-visible:not(.is-revealed) {
+  transition:
+    opacity .9s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms),
+    transform 1.08s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+#main {
+  transition: opacity .18s cubic-bezier(.4, 0, .6, 1), transform .18s cubic-bezier(.4, 0, .6, 1);
+}
+#main.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  pointer-events: none;
+}
+#main.is-entering {
+  animation: studioPageIn .68s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes studioPageIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ---------- cards: #111318 + thin border + cursor glow + specular ---------- */
 .service-card, .car-card, .model-card, .brand-card, .car-single,
@@ -948,7 +977,9 @@ body:has(.swiss-home) { background: var(--studio-bg); color: var(--studio-text);
   .price-category:hover, .service-card:hover, .car-card:hover {
     transform: none !important;
   }
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; will-change: auto !important; }
+  #main { transition: none !important; animation: none !important; }
+  #main.is-leaving { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
   #cursor-glow { display: none !important; }
   body::before { animation: none !important; }
 }
